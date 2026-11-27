@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 import secrets
+from django.core.exceptions import ImproperlyConfigured
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -24,6 +25,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Defaults to False so production is safe unless DEBUG=True is set explicitly.
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
+
+def _environment_list(name, default):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return [item.strip() for item in value.split(',') if item.strip()]
+
 # SECURITY WARNING: keep the secret key used in production secret!
 # Read from the environment first, then fall back to a persisted local file so
 # management commands can still run in hosted shells that do not export it.
@@ -31,13 +39,15 @@ _secret_key_file = BASE_DIR / '.secret_key'
 SECRET_KEY = os.environ.get('SECRET_KEY')
 
 if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('Set SECRET_KEY in the production environment.')
     if _secret_key_file.exists():
         SECRET_KEY = _secret_key_file.read_text(encoding='utf-8').strip()
     else:
         SECRET_KEY = secrets.token_urlsafe(50)
         _secret_key_file.write_text(SECRET_KEY, encoding='utf-8')
 
-ALLOWED_HOSTS = [
+ALLOWED_HOSTS = _environment_list('ALLOWED_HOSTS', [
     'dabrahamsson.pythonanywhere.com',
     'pedrolopezmorales.pythonanywhere.com', 
     'localhost', 
@@ -46,7 +56,7 @@ ALLOWED_HOSTS = [
     '.render.com',   # For Render deployment
     '.vercel.app',   # If deploying Django on Vercel
     '.herokuapp.com' # For Heroku deployment
-]
+])
 
 # Application definition
 
@@ -148,9 +158,6 @@ STATIC_URL = '/static/'
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'networkviewer', 'static'),
-]
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # Let WhiteNoise compress static files and add cache-busting hashes.
@@ -181,9 +188,17 @@ CORS_ALLOWED_ORIGINS = [
     "https://chemnet.vercel.app",
     "https://chemnet-project-frontend.vercel.app",  # Replace with your actual Vercel URL
 ]
+CORS_ALLOWED_ORIGINS = _environment_list('CORS_ALLOWED_ORIGINS', CORS_ALLOWED_ORIGINS)
+CSRF_TRUSTED_ORIGINS = _environment_list('CSRF_TRUSTED_ORIGINS', CORS_ALLOWED_ORIGINS)
 
 # For development only - disable in production
 CORS_ALLOW_ALL_ORIGINS = DEBUG
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', str(not DEBUG)).lower() == 'true'
+SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '0'))
 CORS_ALLOWED_HEADERS = [
     'accept',
     'accept-encoding',

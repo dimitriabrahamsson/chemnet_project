@@ -36,6 +36,7 @@ from .network_functions import (
     get_pubchem_image_url,
     resolve_pubchem_alias_to_known_chemical,
     company_classification_dict,
+    company_classification_records,
     main,
     get_category_color,
     get_category_display_name,
@@ -45,6 +46,7 @@ from .utils.search_helpers import (
     resolve_case_insensitive_name,
     get_close_matches_custom,
 )
+from .utils.company_classifications import get_company_classification_details, get_relationship_key
 import random
 import pandas as pd
 
@@ -517,6 +519,8 @@ class CompanySearchAPI(APIView):
                 'company': company,
                 'connections': connections,
                 'description': description,
+                'classification': get_company_classification_details(company, company_classification_records),
+                'relationship_key': get_relationship_key(),
             })
         
         found = show_company_network_pyvis(company, category=category, 
@@ -557,11 +561,15 @@ class CompanySearchAPI(APIView):
                 'iframe_url': iframe_url,
                 'graph_html': load_graph_html(iframe_url) if mode == 'graph' else None,
                 'connections': connections,
-                'description': description
+                'description': description,
+                'classification': get_company_classification_details(company, company_classification_records),
+                'relationship_key': get_relationship_key(),
             }
             if mode == 'graph':
                 payload.pop('connections', None)
                 payload.pop('description', None)
+                payload.pop('classification', None)
+                payload.pop('relationship_key', None)
             return Response(payload)
         else:
             suggestions = get_close_matches_custom(

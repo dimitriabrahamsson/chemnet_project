@@ -1,0 +1,96 @@
+from unittest import TestCase
+from unittest.mock import patch
+
+import pandas as pd
+
+from networkviewer.utils.company_classifications import ROLE_LABELS, get_company_classification_details, get_relationship_key
+
+
+class CompanyClassificationDetailsTests(TestCase):
+    def test_relationship_key_covers_every_supported_label(self):
+        key = get_relationship_key()
+        self.assertEqual({entry["relation_type"] for entry in key}, set(ROLE_LABELS))
+        self.assertTrue(all(entry["label"] and entry["description"] for entry in key))
+        tri = next(entry for entry in key if entry["relation_type"] == "tri_reporter")
+        self.assertIn("does not establish a specific role", tri["description"])
+
+    def test_reads_structured_record_case_insensitively(self):
+        relationships = [{"relation_type": "importer", "data_source": "EPA CDR", "record_count": 2}]
+        classifications = {"3m": {"category": "Company", "chemical_relationships": relationships}}
+        details = get_company_classification_details("  3M  ", classifications)
+        self.assertEqual(details["category"], "Company")
+        self.assertEqual(details["chemical_relationships"], [{**relationships[0], "label": "Importer"}])
+        self.assertNotIn("label", relationships[0])
+
+    def test_supports_string_categories_and_unknown_names(self):
+        classifications = {"agency": "Government"}
+        self.assertEqual(get_company_classification_details("Agency", classifications), {
+            "category": "Government", "chemical_relationships": [],
+        })
+        self.assertEqual(get_company_classification_details("Other", classifications), {
+            "category": "Unknown", "chemical_relationships": [],
+        })
+
+    def test_does_not_guess_between_case_collisions(self):
+        classifications = {"ABC": "Company", "abc": "Government"}
+        self.assertEqual(get_company_classification_details("Abc", classifications)["category"], "Unknown")
+
+
+class CompanySearchClassificationTests(TestCase):
+    def test_company_response_includes_classification_in_connections_and_full_modes(self):
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+
+        records = {"3m": {"category": "Company", "chemical_relationships": [{
+            "relation_type": "downstream_processor", "company_id": "c1",
+            "data_source": "EPA CDR", "record_count": 4,
+        }]}}
+        factory = APIRequestFactory()
+        with patch.object(api_views, "ALL_COMPANY_NAMES", ["3m"]), \
+             patch.object(api_views, "ALL_COMPANY_NAME_LOOKUP", {"3m": "3m"}), \
+             patch.object(api_views, "company_classification_records", records), \
+             patch.object(api_views, "get_company_funding_rows", return_value=pd.DataFrame({"DOI": ["test"]})), \
+             patch.object(api_views, "show_company_connections", return_value={"Chemicals": []}), \
+             patch.object(api_views, "get_wikipedia_description_fundingsource", return_value=None), \
+             patch.object(api_views, "show_company_network_pyvis", return_value=True), \
+             patch.object(api_views, "load_graph_html", return_value="<html></html>"):
+            for mode in ("connections", "full", "graph"):
+                with self.subTest(mode=mode):
+                    request = factory.post(f"/api/companies/?mode={mode}", {"company": "3M"}, format="json")
+                    response = api_views.CompanySearchAPI.as_view()(request)
+                    self.assertTrue(response.data["success"])
+                    if mode == "graph":
+                        self.assertNotIn("classification", response.data)
+                        self.assertNotIn("relationship_key", response.data)
+                    else:
+                        classification = response.data["classification"]
+                        self.assertEqual(classification["category"], "Company")
+                        self.assertEqual(classification["chemical_relationships"][0]["label"], "Reported downstream processing")
+                        self.assertEqual(classification["chemical_relationships"][0]["data_source"], "EPA CDR")
+                        self.assertEqual(len(response.data["relationship_key"]), len(ROLE_LABELS))
+
+    def test_server_rendered_company_page_shows_sourced_relationships(self):
+        from django.test import RequestFactory, override_settings
+        from networkviewer import views
+
+        request = RequestFactory().post("/company/", {"company": "3M"})
+        records = {"3m": {"category": "Company", "chemical_relationships": [{
+            "relation_type": "importer", "company_id": "c1",
+            "data_source": "EPA CDR", "record_count": 4,
+        }]}}
+        with override_settings(DEBUG=True), \
+             patch.object(views, "no_dup_comp", ["3m"]), \
+             patch.object(views, "company_classification_records", records), \
+             patch.object(views, "get_company_funding_rows", return_value=pd.DataFrame({"DOI": ["test"]})), \
+             patch.object(views, "show_company_network_pyvis", return_value=True), \
+             patch.object(views, "show_company_connections", return_value={"Chemicals": []}), \
+             patch.object(views, "get_wikipedia_description_fundingsource", return_value=None):
+            response = views.company_view(request)
+        content = response.content.decode("utf-8")
+        self.assertIn("Classification: Company", content)
+        self.assertIn('<details open style="margin-top:16px;">', content)
+        self.assertIn("Reported chemical relationships", content)
+        self.assertIn("Importer", content)
+        self.assertIn("EPA CDR", content)
+        self.assertIn("Relationship key", content)
+        self.assertIn("does not establish a specific role", content)

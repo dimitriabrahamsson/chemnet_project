@@ -29,11 +29,13 @@ from .network_functions import (
     obtain_inchikey_from_pubchem,
     resolve_pubchem_alias_to_known_chemical,
     get_company_funding_rows,
+    company_classification_records,
     get_university_rows,
     get_researcher_matches,
     get_researcher_rows,
     get_chemical_row
 )
+from .utils.company_classifications import get_company_classification_details, get_relationship_key
 
 # Directory where network_functions writes the generated pyvis graphs.
 _GRAPH_DIR = os.path.join(settings.BASE_DIR, 'staticfiles')
@@ -227,6 +229,7 @@ def company_view(request):
     message = None
     connections = None
     description = None
+    classification = None
 
 
     category_options = ['Affiliations', 'Chemicals', 'Researchers', 'Universities']
@@ -263,6 +266,7 @@ def company_view(request):
         company_funding_rows = get_company_funding_rows(company)
         found = show_company_network_pyvis(company, category=category, chemical_group=chemical_group, sep_country = sep_country, company_funding_rows=company_funding_rows)
         if found:
+            classification = get_company_classification_details(company, company_classification_records)
             safe_company = company.replace(' ', '_').replace('/', '_').replace('\\', '_').replace('.', '_')
             safe_category = category.replace(' ', '_')
             
@@ -293,6 +297,8 @@ def company_view(request):
         'message': message, 
         'category': category, 
         'description' : description,
+        'classification': classification,
+        'relationship_key': get_relationship_key(),
         'sep_country': sep_country,
         'chemical_group': chemical_group,
         'category_options': category_options,

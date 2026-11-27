@@ -12,8 +12,41 @@ import requests
 import time
 from functools import lru_cache
 import logging
+import xml.etree.ElementTree as ET
 from html import escape as html_escape
 from rapidfuzz import fuzz
+os.environ.setdefault("CHEMNET_PROJECT_ROOT", str(settings.BASE_DIR))
+from chemnet_data_pipeline.classification import (
+    CORPORATE_SUFFIXES,
+    KNOWN_ALIASES,
+    _COMPANY_PATTERNS,
+    _FOUNDATION_PATTERNS,
+    _GOVERNMENT_PATTERNS,
+    _UNIVERSITY_PATTERNS,
+    _load_australia_gov_organizations,
+    _load_globalgiving_organization_names,
+    _load_sec_company_tickers,
+    _registry_get,
+    _registry_name,
+    _registry_name_matches,
+    categorize_funding_source,
+    check_australia_gov_directory_api,
+    check_college_scorecard_api,
+    check_companies_house_api,
+    check_globalgiving_api,
+    check_government_databases,
+    check_govuk_organisations_api,
+    check_hipo_universities_api,
+    check_opencorporates_api,
+    check_propublica_nonprofit_api,
+    check_ror_api,
+    check_sec_edgar_api,
+    check_wikidata_sparql_api,
+    check_wikipedia_api,
+    normalize_entity_name,
+    regex_lookup,
+)
+from chemnet_data_pipeline.classification_updates import classification_category
 
 logger = logging.getLogger(__name__)
 
@@ -200,50 +233,13 @@ countries.update({'U.K.':'United Kingdom',
                  })
 university_keys = ['instituto','Universidad','Universita','Universit']
 
-_GOVERNMENT_PATTERNS = [
-    r'\bdepartment\s+of\b',
-    r'\bgovernment\b',
-    r'\bministry\s+of\b',
-    r'\bnational\s+institute(s)?\b',
-    r'\bnational\s+center(s)?\b',
-    r'\bnational\s+lab(oratory|oratories)\b',
-    r'\bnational\s+science\s+foundation\b',
-    r'\bscience\s+foundation\b',
-    r'\bscience\s+and\s+technology\b',
-    r'\bpublic\s+health\s+service\b',
-    r'\b(research\s+)?council\b',
-    r'\bagency\b',
-    r'\bbureau\b',
-    r'\boffice\b',
-]
 
-_FOUNDATION_PATTERNS = [
-    r'\bfoundation\b',
-    r'\btrust\b',
-    r'\bendowment\b',
-    r'\bcharity\b',
-]
 
-_COMPANY_PATTERNS = [
-    r'\binc\.?\b',
-    r'\bcorp\.?\b',
-    r'\bcorporation\b',
-    r'\bcompany\b',
-    r'\bco\.?\b',
-    r'\bllc\b',
-    r'\bltd\b',
-    r'\bpharmaceutical\b',
-]
 
-_UNIVERSITY_PATTERNS = [
-    r'\buniversity\b',
-    r'\bcollege\b',
-    r'\binstitute of\b',
-    r'\binstituto\b',
-    r'\buniversidad\b',
-    r'\buniversita\b',
-    r'\buniversit\b',
-]
+
+
+
+
 
 _AFFILIATION_UNIVERSITY_PATTERNS = [
     r'\buniversity\b',
@@ -284,164 +280,12 @@ _AFFILIATION_COMPANY_PATTERNS = [
     r'\bbiotech\b',
     r'\bpharma(ceutical)?\b',
 ]
-CORPORATE_SUFFIXES = {
 
-    "inc","inc.",
-    "corp","corp.",
-    "corporation",
-    "company","co","co.",
-    "limited","ltd","ltd.",
-    "llc",
-    "plc",
-    "gmbh",
-    "ag",
-    "sa",
-    "spa",
-    "s.p.a.",
-    "bv",
-    "b.v.",
-    "nv",
-    "n.v.",
-    "pty",
-    "pte",
-    "oy",
-    "ab",
-    "aps",
-    "sarl",
-    "kg",
-    "kgaa"
-}
 
-KNOWN_ALIASES = {
-    "nih": "National Institutes of Health",
-    "nsf": "National Science Foundation",
-    "nasa": "National Aeronautics and Space Administration",
-    "epa": "Environmental Protection Agency",
-    "cdc": "Centers for Disease Control and Prevention",
-    "fda": "Food and Drug Administration",
-    "doe": "Department of Energy",
-    "dod": "Department of Defense",
-    "erc": "European Research Council",
-    "mrc": "Medical Research Council",
-    "nih nci": "National Cancer Institute",
-    "nci": "National Cancer Institute",
-    "nsfc": "National Natural Science Foundation of China",
-    "dfg": "German Research Foundation",
-    "ukri": "UK Research and Innovation",
-    "wellcome": "Wellcome Trust",
 
-    "hhmi": "Howard Hughes Medical Institute",
 
-    "cihr": "Canadian Institutes of Health Research",
 
-    "nih niaid": "National Institute of Allergy and Infectious Diseases",
 
-    "nigms": "National Institute of General Medical Sciences",
-
-    "nia": "National Institute on Aging",
-
-    "nhlbi": "National Heart, Lung, and Blood Institute",
-
-    "cnrs": "French National Centre for Scientific Research",
-
-    "inserm": "French National Institute of Health and Medical Research",
-
-    "max planck": "Max Planck Society",
-
-    "embo": "European Molecular Biology Organization",
-
-    "arc": "Australian Research Council",
-
-    "nhmrc": "National Health and Medical Research Council",
-
-    "jsps": "Japan Society for the Promotion of Science",
-
-    "cnpq": "National Council for Scientific and Technological Development",
-
-    "fapesp": "São Paulo Research Foundation"
-}
-
-def normalize_entity_name(entity_name):
-
-    if entity_name is None or pd.isna(entity_name):
-        return ""
-
-    entity = str(entity_name).strip()
-
-    entity = re.sub(r"\s+", " ", entity)
-
-    entity = entity.replace("&", "and")
-    
-    entity = entity.replace("/", " ")
-    
-    entity = entity.replace("-", " ")
-
-    entity = entity.replace(",", " ")
-
-    entity = entity.replace("'", "")
-
-    entity = entity.replace('"', "")
-
-    entity = re.sub(r"\(.*?\)", "", entity)
-
-    entity = entity.lower()
-
-    entity = re.sub(r"\bthe\b", "", entity)
-
-    entity = re.sub(r"\s+", " ", entity)
-
-    entity = entity.strip(" ,.; ")
-
-    # Check aliases BEFORE removing company suffixes
-    alias = KNOWN_ALIASES.get(entity)
-    if alias:
-        return alias
-
-    words = entity.split()
-
-    if len(words) > 1 and words[-1] in CORPORATE_SUFFIXES:
-        words = words[:-1]
-
-    entity = " ".join(words)
-    entity = re.sub(r"\bgrant\b.*$", "", entity, flags=re.I)
-
-    entity = re.sub(r"\baward\b.*$", "", entity, flags=re.I)
-
-    entity = re.sub(r"\bproject\b.*$", "", entity, flags=re.I)
-
-    entity = re.sub(r"\bcontract\b.*$", "", entity, flags=re.I)
-    entity = re.sub(r"\bagreement\b.*$", "", entity, flags=re.I)
-    entity = re.sub(r"\bprogram(me)?\b.*$", "", entity, flags=re.I)
-    entity = re.sub(r"\bgrant no\.?.*$", "", entity, flags=re.I)
-    entity = re.sub(r"\bgrant number\b.*$", "", entity, flags=re.I)
-    entity = re.sub(r"\baward number\b.*$", "", entity, flags=re.I)
-    entity = re.sub(
-        r"\b[A-Z]{1,6}[- ]?\d{2,}[A-Z0-9-]*\b",
-        "",
-        entity,
-        flags=re.I
-    )
-
-    entity = re.sub(r"\s+", " ", entity)
-    entity = entity.strip()
-    return entity
-def regex_lookup(entity):
-
-    entity = entity.lower()
-
-    if any(re.search(p, entity) for p in _FOUNDATION_PATTERNS):
-        return "Foundation"
-
-    if any(re.search(p, entity) for p in _UNIVERSITY_PATTERNS):
-        return "University"
-
-    if any(re.search(p, entity) for p in _GOVERNMENT_PATTERNS):
-        return "Government"
-
-    if any(re.search(p, entity) for p in _COMPANY_PATTERNS):
-        return "Company"
-
-    return None
 
 
 def _classify_affiliation_segment(segment):
@@ -488,31 +332,55 @@ def categorize_affiliation_text(affiliation_text):
 
     return 'Unknown'
 
-@lru_cache(maxsize=1000)
-def categorize_funding_source(entity_name):
 
-    if not entity_name or pd.isna(entity_name):
-        return "Unknown"
 
-    entity = normalize_entity_name(entity_name)
 
-    result = check_government_databases(entity)
-    if result != "Unknown":
-        return result
 
-    result = regex_lookup(entity)
-    if result is not None:
-        return result
 
-    result = check_wikipedia_api(entity)
-    if result != "Unknown":
-        return result
 
-    result = check_opencorporates_api(entity)
-    if result != "Unknown":
-        return result
 
-    return "Unknown"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -520,151 +388,9 @@ def categorize_funding_source(entity_name):
 
 #function for categorizing funding sources
 
-@lru_cache(maxsize=1000)
-def check_opencorporates_api(entity_name):
-
-    try:
-
-        url = "https://api.opencorporates.com/v0.4/companies/search"
-
-        response = requests.get(
-            url,
-            params={
-                "q": entity_name,
-                "limit": 5,
-                "order": "score",
-                "format": "json"
-            },
-            timeout=10
-        )
-
-        if response.status_code != 200:
-            return "Unknown"
-
-        results = response.json().get("results", {}).get("companies", [])
-
-        entity = normalize_entity_name(entity_name)
-
-        for result in results:
-
-            company = result.get("company", {})
-
-            company_name = normalize_entity_name(
-                company.get("name", "")
-            )
-
-            if fuzz.ratio(company_name, entity) < 92:
-                continue
-
-            company_type = (
-                company.get("company_type", "")
-                .lower()
-            )
-
-            if any(x in company_type for x in [
-                "non-profit",
-                "nonprofit",
-                "foundation",
-                "charity"
-            ]):
-                return "Foundation"
-
-            return "Company"
-
-    except Exception as e:
-
-        print(f"OpenCorporates API error for {entity_name}: {e}")
-
-    finally:
-
-        time.sleep(0.2)
-
-    return "Unknown"
-
-@lru_cache(maxsize=1000)
-def check_wikipedia_api(entity_name):
-    try:
-        search_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
-        entity_encoded = entity_name.replace(" ", "_")
-
-        response = requests.get(
-            f"{search_url}{entity_encoded}",
-            timeout=10
-        )
-
-        if response.status_code != 200:
-            return "Unknown"
-
-        data = response.json()
-
-        summary = (
-            data.get("title", "") +
-            " " +
-            data.get("extract", "")
-        ).lower()
 
 
 
-        #
-        # Universities
-        #
-
-        if (
-            "university" in summary or
-            "college" in summary or
-            "higher education" in summary or
-            "medical school" in summary
-        ):
-            return "University"
-
-        #
-        # Government agencies
-        #
-
-        if (
-            "government agency" in summary or
-            "federal agency" in summary or
-            "government department" in summary or
-            "department of" in summary or
-            "ministry of" in summary or
-            "government of" in summary or
-            "public agency" in summary
-        ):
-            return "Government"
-
-        #
-        # Foundations / charities
-        #
-
-        if (
-            "charitable foundation" in summary or
-            "charity" in summary or
-            "philanthropic" in summary or
-            "nonprofit organization" in summary or
-            "non-profit organization" in summary
-        ):
-            return "Foundation"
-
-        #
-        # Companies
-        #
-
-        if (
-            "public company" in summary or
-            "private company" in summary or
-            "corporation" in summary or
-            "multinational" in summary or
-            "manufacturer" in summary or
-            "pharmaceutical company" in summary or
-            "biotechnology company" in summary
-        ):
-            return "Company"
-
-    except Exception as e:
-        print(e)
-    finally:
-        time.sleep(0.2)
-    return "Unknown"
 def obtain_inchikey_from_pubchem(chemical_name):
     if not chemical_name:
         return None
@@ -782,69 +508,7 @@ def resolve_pubchem_alias_to_known_chemical(chemical_name, known_chemical_names,
 
     return result
         
-def check_government_databases(entity_name):
-    entity_lower = normalize_entity_name(entity_name)
 
-    us_government = {
-        'national science foundation': 'Government',
-        'national institutes of health': 'Government',
-        'department of energy': 'Government',
-        'department of defense': 'Government',
-        'environmental protection agency': 'Government',
-        'nasa': 'Government',
-        'nih': 'Government',
-        'nsf': 'Government',
-        'doe': 'Government',
-        'dod': 'Government',
-        'epa': 'Government',
-        'cdc': 'Government',
-        'fda': 'Government',
-        "national cancer institute" : 'Government',
-        "national institute on aging" : 'Government',
-        "national institute of allergy and infectious diseases" : 'Government',
-        "national institute of general medical sciences": 'Government',
-        "uk research and innovation" : 'Government',
-        "medical research council" : 'Government',
-        "european research council" : 'Government',
-        "australian research council" : 'Government',
-        "canadian institutes of health research" : 'Government',
-        "national natural science foundation of china":"Government",
-        "german research foundation":"Government",
-        "french national centre for scientific research":"Government",
-        "french national institute of health and medical research":"Government",
-        "japan society for the promotion of science":"Government",
-        "national health and medical research council":"Government",
-        "engineering and physical sciences research council":"Government",
-        "biotechnology and biological sciences research council":"Government",
-        "economic and social research council":"Government",
-        "natural sciences and engineering research council":"Government",
-        "social sciences and humanities research council":"Government",
-        "academy of finland":"Government",
-        "swedish research council":"Government",
-        "research council of norway":"Government",
-        "irish research council":"Government",
-        "national research foundation of korea":"Government",
-        "national research foundation":"Government",
-        "scientific and technological research council of turkey":"Government",
-        "consejo nacional de investigaciones cientificas y tecnicas":"Government",
-        "national council for scientific and technological development":"Government",
-    }
-    for agency, classification in us_government.items():
-        if agency in entity_lower:
-            return classification
-    government_patterns = [
-        r'\b(u\.?s\.?|united states)\s+(department|agency|office)\b',
-        r'\bnational\s+(institute|institutes|center|centers|laboratory|laboratories)\b',
-        r'\bministry\s+of\b',
-        r'\bscience\s+foundation\b',
-        r'\bresearch\s+council\b',
-        r'\bpublic\s+health\s+service\b',
-    ]
-
-    if any(re.search(pattern, entity_lower) for pattern in government_patterns):
-            return 'Government'
-    
-    return 'Unknown'
 
 
 #graphing funding source function to get category color
@@ -3539,11 +3203,16 @@ def show_chem_connections(chemical=None, inchikey=None, row=None):
 classification_file_path = os.path.join(settings.BASE_DIR, 'data', 'company_classifications.json')
 try:
     with open(classification_file_path, 'r', encoding='utf-8') as f:
-        company_classification_dict = json.load(f)
+        company_classification_records = json.load(f)
+        company_classification_dict = {
+            name: classification_category(value) for name, value in company_classification_records.items()
+        }
 except FileNotFoundError:
+    company_classification_records = {}
     company_classification_dict = {}
     print(f"Company classifications file not found at {classification_file_path}; using empty cache")
 except Exception as e:
+    company_classification_records = {}
     company_classification_dict = {}
     print(f"Error loading company classifications: {e}; using empty cache")
 
@@ -4599,33 +4268,10 @@ company_counts = {}
 #             company_counts[company] = count
 
 
-def _compute_company_counts_from_all_studies():
-    """Count funding-source occurrences directly from all studies in main dataframe."""
-    if 'Funding Sources' not in main.columns:
-        return {}
-
-    counts_series = (
-        main['Funding Sources']
-        .dropna()
-        .astype(str)
-        .str.split(r'[;]')
-        .explode()
-        .astype(str)
-        .str.strip()
-    )
-    counts_series = counts_series[counts_series != '']
-    counts_series = counts_series[~counts_series.apply(_is_placeholder_funding_source)]
-    return counts_series.value_counts().to_dict()
-
-
-def _normalized_classification(value):
-    text = str(value or '').strip().lower()
-    return text if text else 'unknown'
-
-
 def _is_placeholder_funding_source(value):
     normalized = str(value or '').strip().lower()
     return normalized in {'not found', 'not found.'}
+
 
 def create_funding_source_dataframe(
     chem_limit=5,
@@ -4634,80 +4280,19 @@ def create_funding_source_dataframe(
     counts_override=None,
     auto_build_category_csvs=True,
 ):
-    """
-    Build funding table dataframe from the same company_assoc pipeline used by company search.
-    This keeps funding table popup chemicals/counts consistent with company page results.
-    """
-    category_key = _normalize_funding_table_category(category)
-    company_assoc_names = set(company_assoc['Company'].dropna().astype(str).str.strip())
-    source_counts = counts_override if counts_override is not None else (company_counts if company_counts else _compute_company_counts_from_all_studies())
+    """Compatibility wrapper for the standalone funding-table builder."""
+    from importlib import import_module
+    from chemnet_data_pipeline import create_funding_source_dataframe as build_table
 
-    sorted_companies = sorted(source_counts.items(), key=lambda x: x[1], reverse=True)
-    top_companies = []
-    for name, count in sorted_companies:
-        if _is_placeholder_funding_source(name):
-            continue
-        if name not in company_assoc_names:
-            continue
-        if category_key != 'all':
-            classification = _normalized_classification(company_classification_dict.get(name, 'Unknown'))
-            if classification != category_key:
-                continue
-        top_companies.append((name, count))
-        if top_n is not None and len(top_companies) >= max(1, int(top_n)):
-            break
-
-    rows = []
-    total = len(top_companies)
-
-    for i, (company, study_count) in enumerate(top_companies, 1):
-        print(f"Processing {i}/{total}: {company}")
-
-        try:
-            classification = company_classification_dict.get(company, 'Unknown')
-
-            connections = show_company_connections(company)
-            chem_entries = []
-            if isinstance(connections, dict):
-                chem_entries = connections.get('Chemicals', []) or []
-
-            chem_entries_sorted = sorted(chem_entries, key=count_key, reverse=True)
-            top_chemicals = ";".join(chem_entries_sorted[:chem_limit])
-
-            wiki = get_wikipedia_description_fundingsource(company)
-            description = wiki.get('description', '') if isinstance(wiki, dict) else ""
-            wiki_url = wiki.get('url', '') if isinstance(wiki, dict) else ""
-
-            rows.append({
-                "company": company,
-                "study_count": int(study_count),
-                "classification": classification,
-                "top_chemicals": top_chemicals,
-                "description": description,
-                "wiki_url": wiki_url,
-            })
-        except Exception as e:
-            print(f"⚠️ Error processing {company}: {e}")
-            rows.append({
-                "company": company,
-                "study_count": int(study_count),
-                "classification": company_classification_dict.get(company, 'Unknown'),
-                "top_chemicals": "",
-                "description": "",
-                "wiki_url": "",
-            })
-
-    print(f"✓ Completed! Processed {len(rows)} companies")
-    result_df = pd.DataFrame(rows)
-
-    # Keep category tables in sync whenever the main/all funding table is rebuilt.
-    if auto_build_category_csvs and category_key == 'all' and counts_override is None:
-        try:
-            create_funding_source_category_dataframes(top_n=top_n, source_counts=source_counts)
-        except Exception as exc:
-            logger.warning("Failed to auto-build funding source category CSVs: %s", exc)
-
-    return result_df
+    return build_table(
+        chem_limit=chem_limit,
+        top_n=top_n,
+        category=category,
+        counts_override=counts_override,
+        auto_build_category_csvs=auto_build_category_csvs,
+        data_dir=os.path.join(settings.BASE_DIR, 'data'),
+        helpers=import_module(__name__),
+    )
 
 FUNDING_SOURCE_TABLE_URL = "https://ucsf.box.com/shared/static/ghk9hv5p7fuzoquqa54xjyaiwyp0za8g.csv"
 funding_source_table_df = load_remote_csv(FUNDING_SOURCE_TABLE_URL, 'funding_source_table.csv')
@@ -4745,22 +4330,16 @@ def _prepare_funding_table_rows(df, category='all', top_n=50):
 
 
 def create_funding_source_category_dataframes(top_n=50, source_counts=None):
-    """Create per-category funding source CSVs from raw study-level counts."""
-    if source_counts is None:
-        source_counts = _compute_company_counts_from_all_studies()
-    created_files = {}
-    for category in _FUNDING_TABLE_CATEGORIES:
-        rows = create_funding_source_dataframe(
-            top_n=top_n,
-            category=category,
-            counts_override=source_counts,
-            auto_build_category_csvs=False,
-        )
-        output_path = _funding_table_category_path(category)
-        os.makedirs(os.path.dirname(output_path), exist_ok=True)
-        rows.to_csv(output_path, index=False)
-        created_files[category] = output_path
-    return created_files
+    """Compatibility wrapper for the standalone category-table builder."""
+    from importlib import import_module
+    from chemnet_data_pipeline import create_funding_source_category_dataframes as build_tables
+
+    return build_tables(
+        top_n=top_n,
+        source_counts=source_counts,
+        data_dir=os.path.join(settings.BASE_DIR, 'data'),
+        helpers=import_module(__name__),
+    )
 
 
 def load_funding_source_table_for_category(category='all', top_n=50):
@@ -4775,8 +4354,7 @@ def load_funding_source_table_for_category(category='all', top_n=50):
             logger.warning("Failed to load category table %s: %s", category_path, exc)
 
     # Build on demand using raw study-level counts when prebuilt files are unavailable.
-    source_counts = _compute_company_counts_from_all_studies()
-    return create_funding_source_dataframe(top_n=top_n, category=category_key, counts_override=source_counts)
+    return create_funding_source_dataframe(top_n=top_n, category=category_key)
 
 
 def parse_list_cell(value):

@@ -7,9 +7,12 @@ class NetworkviewerConfig(AppConfig):
 
 
     def ready(self):
+        import os
+        if os.environ.get("CHEMNET_DATA_PIPELINE_SKIP_STARTUP_TABLES") == "1":
+            return
+
         from .network_functions import create_funding_source_category_dataframes
         from django.conf import settings
-        import os
         import shutil
         try:
             print("🔄 Building funding source tables (all + categories)...")
@@ -31,39 +34,3 @@ class NetworkviewerConfig(AppConfig):
             import traceback
             traceback.print_exc()
 
-    # def ready(self):
-    #     import os
-    #     if os.environ.get("RUN_MAIN") != "true":
-    #         return
-
-    #     try:
-    #         from .dataframes_creation import create_company_assoc_dataframe
-    #         create_company_assoc_dataframe()
-
-    #     except Exception as e:
-    #         print(f"Error creating company assoc dataframe: {e}")
-
-
-    # def ready(self):
-    #     import os
-    #     if os.environ.get("RUN_MAIN") != "true":
-    #         return
-
-    #     try:
-    #         from .dataframes_creation import create_main_dataframe, create_filtered_main_dataframe
-    #         # create_main_dataframe()
-    #         # create_filtered_main_dataframe()
-    #     except Exception as e:
-    #         print(f"Error creating main dataframe: {e}")
-
-    
-    # def ready(self):
-    #     import os
-    #     if os.environ.get("RUN_MAIN") != "true":
-    #         return
-
-    #     try:
-    #         from .dataframes_creation import create_company_classifications
-    #         create_company_classifications()
-    #     except Exception as e:
-    #         print(f"Error creating main dataframe: {e}")

@@ -274,5 +274,11 @@
     "title": "Environmental Defense Fund",
     "url": "https://en.wikipedia.org/wiki/Environmental_Defense_Fund",
     "thumbnail": null
+  },
+  "3m": {
+    "description": "The 3M Company is an American multinational conglomerate operating in the fields of industry, worker safety, and consumer goods. Based in the Saint Paul suburb of Maplewood, the company produces over 60,000 products, including adhesives, abrasives, laminates, passive fire protection, personal protective equipment, window films, paint protection film, electrical, electronic connecting, insulating materials, car-care products, electronic circuits, and optical films. Among its best-known consumer brands are Scotch Tape, Scotchgard surface protectants, Post-it notes, and Nexcare adhesive bandages. 3M's stock ticker symbol is MMM and is listed on the New York Stock Exchange, Inc. (NYSE), and the SIX Swiss Exchange.",
+    "title": "3M",
+    "url": "https://en.wikipedia.org/wiki/3M",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/3M_wordmark.svg/330px-3M_wordmark.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   }
 }

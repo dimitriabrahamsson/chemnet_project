@@ -69,6 +69,32 @@
 
         <div id="company-async-description" style="display:none;"></div>
 
+        <div id="company-async-classification" style="display:none;"></div>
+        {% if classification %}
+            <section style="margin:20px 0; padding:16px; background:white; color:#1f2937; border-radius:6px;">
+                <h2 style="color:#0b4e86; margin-top:0;">Classification: {{ classification.category }}</h2>
+                <details open style="margin-top:16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0b4e86;">Reported chemical relationships</summary>
+                {% if classification.chemical_relationships %}
+                    <p>Downstream uses may describe customers rather than this funding source.</p>
+                    <div style="overflow-x:auto;"><table style="width:100%; text-align:left; border-collapse:collapse;">
+                        <thead><tr><th>Relationship</th><th>Source</th><th>Relation rows</th></tr></thead>
+                        <tbody>{% for relationship in classification.chemical_relationships %}
+                            <tr><td>{{ relationship.label }}</td><td>{{ relationship.data_source }}</td><td>{{ relationship.record_count }}</td></tr>
+                        {% endfor %}</tbody>
+                    </table></div>
+                {% else %}<p>No reported chemical relationships available.</p>{% endif %}
+                </details>
+                <details style="margin-top:16px; border-top:1px solid #d1d5db; padding-top:12px;">
+                    <summary style="cursor:pointer; font-weight:700; color:#0b4e86;">Relationship key</summary>
+                    <dl>{% for role in relationship_key %}
+                        <dt style="font-weight:700; margin-top:10px;">{{ role.label }}</dt>
+                        <dd style="margin:2px 0 0;">{{ role.description }}</dd>
+                    {% endfor %}</dl>
+                </details>
+            </section>
+        {% endif %}
+
         {% if description %}
             <div style="margin: 20px 0; padding: 20px; background: #e8f5e8; border-radius: 8px; border-left: 4px solid #28a745;">                <h3 style="color: #0b4e86; margin-top: 0;">About {{ description.title }}</h3>
                 <p style="color: #155724; margin: 0; line-height: 1.5;">{{ description.description }}</p>
@@ -122,6 +148,7 @@
         var statusEl = document.getElementById('company-graph-status');
         var msgEl = document.getElementById('company-async-message');
         var descEl = document.getElementById('company-async-description');
+        var classificationEl = document.getElementById('company-async-classification');
         var graphWrap = document.getElementById('company-async-graph');
         var graphTitle = document.getElementById('company-graph-title');
         var graphIframe = document.getElementById('company-graph-iframe');
@@ -176,6 +203,42 @@
             connWrap.style.display = 'block';
         }
 
+        function renderClassification(classification, relationshipKey) {
+            if (!classification) {
+                classificationEl.style.display = 'none';
+                classificationEl.innerHTML = '';
+                return;
+            }
+            var relationships = Array.isArray(classification.chemical_relationships) ? classification.chemical_relationships : [];
+            var html = '<section style="margin:20px 0; padding:16px; background:white; color:#1f2937; border-radius:6px;">' +
+                '<h2 style="color:#0b4e86; margin-top:0;">Classification: ' + esc(classification.category) + '</h2>' +
+                '<details open style="margin-top:16px;"><summary style="cursor:pointer; font-weight:700; color:#0b4e86;">Reported chemical relationships</summary>';
+            if (relationships.length) {
+                html += '<p>Downstream uses may describe customers rather than this funding source.</p>' +
+                    '<div style="overflow-x:auto;"><table style="width:100%; text-align:left; border-collapse:collapse;">' +
+                    '<thead><tr><th>Relationship</th><th>Source</th><th>Relation rows</th></tr></thead><tbody>';
+                relationships.forEach(function (relationship) {
+                    html += '<tr><td>' + esc(relationship.label) + '</td><td>' + esc(relationship.data_source) +
+                        '</td><td>' + esc(relationship.record_count) + '</td></tr>';
+                });
+                html += '</tbody></table></div>';
+            } else {
+                html += '<p>No reported chemical relationships available.</p>';
+            }
+            html += '</details>';
+            if (Array.isArray(relationshipKey) && relationshipKey.length) {
+                html += '<details style="margin-top:16px; border-top:1px solid #d1d5db; padding-top:12px;">' +
+                    '<summary style="cursor:pointer; font-weight:700; color:#0b4e86;">Relationship key</summary><dl>';
+                relationshipKey.forEach(function (role) {
+                    html += '<dt style="font-weight:700; margin-top:10px;">' + esc(role.label) + '</dt>' +
+                        '<dd style="margin:2px 0 0;">' + esc(role.description) + '</dd>';
+                });
+                html += '</dl></details>';
+            }
+            classificationEl.innerHTML = html + '</section>';
+            classificationEl.style.display = 'block';
+        }
+
         function extractCount(item) {
             var text = String(item || '');
             var match = text.match(/\((\d+)\)\s*$/);
@@ -222,6 +285,7 @@
             msgEl.textContent = '';
             descEl.style.display = 'none';
             descEl.innerHTML = '';
+            renderClassification(null);
             graphWrap.style.display = 'none';
             graphIframe.src = '';
             connWrap.style.display = 'none';
@@ -249,6 +313,7 @@
                 }
 
                 if (connectionsData.success) {
+                    renderClassification(connectionsData.classification, connectionsData.relationship_key);
                     if (connectionsData.description && connectionsData.description.description) {
                         var descHtml = '' +
                             '<div style="margin: 20px 0; padding: 20px; background: #e8f5e8; border-radius: 8px; border-left: 4px solid #28a745;">' +
