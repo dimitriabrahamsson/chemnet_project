@@ -1,0 +1,170 @@
+"""Fast "rows whose text contains X" lookups for repeated searches.
+
+Connection lists check hundreds or thousands of names (researchers,
+affiliations, universities) against the same set of studies. Running
+``Series.str.contains`` once per name rescans every row each time, which for a
+large funder took minutes. Here a column's text is joined into one string
+once per DataFrame, and each name is found with ``str.find`` on that string.
+The matching rule is unchanged: plain substring, case-sensitive unless a
+``normalize`` function is given.
+"""
+
+import weakref
+from bisect import bisect_right
+
+_SEPARATOR = '\n'
+
+
+class SubstringIndex:
+    def __init__(self, values, normalize=None):
+        texts = []
+        self.missing = set()
+        for position, value in enumerate(values):
+            if normalize is not None:
+                text = normalize(value)
+            elif isinstance(value, str):
+                text = value
+            else:
+                # str.contains(..., na=False) never matches a missing value.
+                text = ''
+                self.missing.add(position)
+            texts.append(text)
+        self.normalize = normalize
+        # Rows whose text contains the separator can't be searched in the
+        # joined string without risking a match across rows; check them
+        # one by one instead.
+        self.special = {i for i, text in enumerate(texts) if _SEPARATOR in text}
+        self.texts = texts
+        self.text = _SEPARATOR.join('' if i in self.special else t for i, t in enumerate(texts))
+        self.starts = []
+        offset = 0
+        for i, text in enumerate(texts):
+            self.starts.append(offset)
+            offset += (0 if i in self.special else len(text)) + 1
+        self.row_count = len(texts)
+        self._token_rows = None
+
+    def _word_indexes(self):
+        if self._token_rows is None:
+            exact, prefixes, suffixes = {}, {}, {}
+            for i, text in enumerate(self.texts):
+                if i in self.missing:
+                    continue
+                for word in set(text.split(' ')):
+                    exact.setdefault(word, []).append(i)
+                    if len(word) >= 3:
+                        prefix_rows = prefixes.setdefault(word[:3], [])
+                        if not prefix_rows or prefix_rows[-1] != i:
+                            prefix_rows.append(i)
+                        suffix_rows = suffixes.setdefault(word[-3:], [])
+                        if not suffix_rows or suffix_rows[-1] != i:
+                            suffix_rows.append(i)
+            self._token_rows = (exact, prefixes, suffixes)
+        return self._token_rows
+
+    def _candidates(self, target):
+        """Rows that can contain ``target``, or None if no shortcut applies.
+
+        Split on spaces, a target's inner words must appear as whole words
+        in a matching row, its first word must end a word of the row, and
+        its last word must start one. The smallest set of rows meeting one
+        of these is enough to check.
+        """
+        words = target.split(' ')
+        if len(words) < 2:
+            return None
+        exact, prefixes, suffixes = self._word_indexes()
+        options = [exact.get(word, []) for word in words[1:-1] if word]
+        first, last = words[0], words[-1]
+        if len(first) >= 3:
+            options.append(suffixes.get(first[-3:], []))
+        if len(last) >= 3:
+            options.append(prefixes.get(last[:3], []))
+        if not options:
+            return None
+        return min(options, key=len)
+
+    def positions(self, target):
+        if self.normalize is not None:
+            target = self.normalize(target)
+        elif not isinstance(target, str):
+            target = str(target)
+        if not target or _SEPARATOR in target:
+            found = [
+                i for i, text in enumerate(self.texts)
+                if i not in self.missing and target in text
+            ]
+            return found
+        candidates = self._candidates(target)
+        if candidates is not None:
+            texts = self.texts
+            return [i for i in candidates if target in texts[i]]
+        found = set(i for i in self.special if target in self.texts[i])
+        text, starts = self.text, self.starts
+        position = text.find(target)
+        while position != -1:
+            row = bisect_right(starts, position) - 1
+            found.add(row)
+            next_row = row + 1
+            if next_row >= self.row_count:
+                break
+            position = text.find(target, starts[next_row])
+        return sorted(found)
+
+
+_CACHE = {}
+
+
+def _index_for(df, column, normalize):
+    cache_key = (id(df), column, normalize)
+    cached = _CACHE.get(cache_key)
+    if cached is not None and cached[0]() is df:
+        return cached[1]
+    index = SubstringIndex(df[column].tolist(), normalize=normalize)
+    if len(_CACHE) > 128:
+        _CACHE.clear()
+    _CACHE[cache_key] = (weakref.ref(df), index)
+    return index
+
+
+def rows_containing(df, column, target, normalize=None):
+    """Rows of ``df`` whose ``column`` contains ``target`` as a substring."""
+    return df.iloc[_index_for(df, column, normalize).positions(target)]
+
+
+def count_unique_dois(df, positions):
+    """Number of distinct DOIs among rows at ``positions``.
+
+    Same result as ``len(df.iloc[positions].drop_duplicates(subset=['DOI']))``
+    (missing DOIs count once), without building the intermediate DataFrame.
+    """
+    dois = _doi_list(df)
+    seen = set()
+    has_missing = False
+    for position in positions:
+        doi = dois[position]
+        if doi is None or doi != doi:  # None or NaN
+            has_missing = True
+        else:
+            seen.add(doi)
+    return len(seen) + (1 if has_missing else 0)
+
+
+_DOI_CACHE = {}
+
+
+def _doi_list(df):
+    cache_key = id(df)
+    cached = _DOI_CACHE.get(cache_key)
+    if cached is not None and cached[0]() is df:
+        return cached[1]
+    dois = df['DOI'].tolist()
+    if len(_DOI_CACHE) > 128:
+        _DOI_CACHE.clear()
+    _DOI_CACHE[cache_key] = (weakref.ref(df), dois)
+    return dois
+
+
+def count_studies_containing(df, column, target, normalize=None):
+    """Distinct DOIs among rows whose ``column`` contains ``target``."""
+    return count_unique_dois(df, _index_for(df, column, normalize).positions(target))

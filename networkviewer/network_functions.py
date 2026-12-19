@@ -47,11 +47,14 @@ from chemnet_data_pipeline.classification import (
     regex_lookup,
 )
 from chemnet_data_pipeline.classification_updates import classification_category
+from .utils.author_matching import author_rows, count_author_studies
+from .utils.substring_index import count_studies_containing, rows_containing
 from .utils.chemical_matching import (
     add_chemical_tokens,
     parse_chemical_cell,
     canonical_names_by_inchikey,
     chemical_rows,
+    count_chemical_studies,
     is_generic_chemical,
 )
 
@@ -797,17 +800,6 @@ def normalize_comma_name(name):
         ])
 
     return f"{smart_title(last)}, {smart_title(first)}"
-def normalize_author_text(text):
-    if pd.isna(text):
-        return ""
-    text = str(text).lower()
-    text = re.sub(r'[\u2010-\u2015-]', ' ', text)
-    text = re.sub(r'\s+', ' ', text).strip()
-    return text
-def author_match_mask(authors_series, target_name):
-    normalized_authors = authors_series.apply(normalize_author_text)
-    normalized_target = normalize_author_text(target_name)
-    return normalized_authors.str.contains(normalized_target, na=False, regex=False)
 def normalize_funding_source_text(text):
     if pd.isna(text):
         return ""
@@ -1258,9 +1250,14 @@ def _format_study_entries_html(studies, empty_message="No studies found for this
         )
 
     items = []
-    for _, study_row in studies.iterrows():
-        title = _render_study_title_html(study_row.get('Title', ''))
-        doi = str(study_row.get('DOI', '')).strip()
+    # Read the two columns as lists; iterrows builds a Series per row, which
+    # was a large share of graph build time for big funders.
+    row_count = len(studies)
+    titles = studies['Title'].tolist() if 'Title' in studies.columns else [None] * row_count
+    dois = studies['DOI'].tolist() if 'DOI' in studies.columns else [''] * row_count
+    for raw_title, raw_doi in zip(titles, dois):
+        title = _render_study_title_html(raw_title)
+        doi = str(raw_doi).strip()
         doi_html = f'<div class="study-doi">DOI: {html_escape(doi)}</div>' if doi and doi.lower() != 'nan' else ''
         items.append(f'<li class="study-item"><div class="study-title">{title}</div>{doi_html}</li>')
 
@@ -1566,7 +1563,7 @@ def get_company_funding_rows(company_name):
 
 
 def get_university_rows(university):
-    return main[main['Affiliations'].str.contains(university, na=False, regex=False)]
+    return rows_containing(main, 'Affiliations', university)
 
 
 def get_researcher_matches(researcher):
@@ -1574,7 +1571,7 @@ def get_researcher_matches(researcher):
 
 
 def get_researcher_rows(researcher):
-    return main[author_match_mask(main['Authors'], researcher)]
+    return author_rows(main, researcher)
 
 
 def get_chemical_row(chemical=None, inchikey=None):
@@ -1709,13 +1706,11 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                         inchikey = node_title.replace('InChIKey:', '').strip()
                         if inchikey and inchikey != 'Not Found':
                             # Count studies mentioning this InChIKey
-                            studies = chemical_rows(company_funding_rows, inchikey)
-                            study_count = len(studies.drop_duplicates(subset=['DOI']))
+                            study_count = count_chemical_studies(company_funding_rows, inchikey)
                         else:
                             # Fallback to chemical name for chemicals without InChIKey
                             chemical_name = node.get('label', '')
-                            studies = chemical_rows(company_funding_rows, chemical_name)
-                            study_count = len(studies.drop_duplicates(subset=['DOI']))
+                            study_count = count_chemical_studies(company_funding_rows, chemical_name)
                         
                         study_counts[node['id']] = study_count
                         net.add_edge(
@@ -1758,13 +1753,11 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                         inchikey = node_title.replace('InChIKey:', '').strip()
                         if inchikey and inchikey != 'Not Found':
                             # Count studies mentioning this InChIKey
-                            studies = chemical_rows(company_funding_rows, inchikey)
-                            study_count = len(studies.drop_duplicates(subset=['DOI']))
+                            study_count = count_chemical_studies(company_funding_rows, inchikey)
                         else:
                             # Fallback to chemical name
                             chemical_name = node.get('label', '')
-                            studies = chemical_rows(company_funding_rows, chemical_name)
-                            study_count = len(studies.drop_duplicates(subset=['DOI']))
+                            study_count = count_chemical_studies(company_funding_rows, chemical_name)
                         
                         study_counts[node['id']] = study_count
                         net.add_edge(
@@ -1799,10 +1792,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                     affiliation = node.get('title', '')  # Full affiliation is in title
                     if affiliation:
                         # Count studies mentioning this affiliation
-                        studies = company_funding_rows[
-                            company_funding_rows['Affiliations'].str.contains(affiliation, na=False, regex=False)
-                        ]
-                        study_count = len(studies.drop_duplicates(subset=['DOI']))
+                        study_count = count_studies_containing(company_funding_rows, 'Affiliations', affiliation)
                         
                         study_counts[node['id']] = study_count
                         net.add_edge(
@@ -1853,10 +1843,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                     net.add_node(affil, label=short_label, title=affil, color='lightblue',shape='ellipse',size=15)
                 
                 # REPLACE affiliation counting with study counting
-                studies = company_funding_rows[
-                    company_funding_rows['Affiliations'].str.contains(affil, na=False, regex=False)
-                ]
-                study_count = len(studies.drop_duplicates(subset=['DOI']))
+                study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil)
                 
                 net.add_edge(
                     country, 
@@ -1878,10 +1865,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                 university = node.get('title', '')  # University name is in title
                 if university:
                     # Count studies mentioning this university
-                    studies = company_funding_rows[
-                        company_funding_rows['Affiliations'].str.contains(university, na=False, regex=False)
-                    ]
-                    study_count = len(studies.drop_duplicates(subset=['DOI']))
+                    study_count = count_studies_containing(company_funding_rows, 'Affiliations', university)
                     
                     study_counts[node['id']] = study_count
                     net.add_edge(
@@ -1917,10 +1901,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                 researcher = node.get('label', '')  # Researcher name is the label
                 if researcher:
                     # Count studies mentioning this researcher
-                    studies = company_funding_rows[
-                        company_funding_rows['Authors'].str.contains(researcher, na=False, regex=False)
-                    ]
-                    study_count = len(studies.drop_duplicates(subset=['DOI']))
+                    study_count = count_studies_containing(company_funding_rows, 'Authors', researcher)
                     
                     study_counts[node['id']] = study_count
                     net.add_edge(
@@ -1985,9 +1966,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
             # Map studies for affiliation nodes (use full affiliation string as key)
             for affil in affiliations:
                 affil_str = str(affil)
-                studies = company_funding_rows[
-                    company_funding_rows['Affiliations'].str.contains(affil_str, na=False, regex=False)
-                ]
+                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[affil_str] = study_info
 
@@ -1995,32 +1974,24 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
             # Optionally, map studies for country nodes (use country name as key)
             for country in countries:
                 country_str = str(country)
-                studies = company_funding_rows[
-                    company_funding_rows['Affiliations'].str.contains(country_str, na=False, regex=False)
-                ]
+                studies = rows_containing(company_funding_rows, 'Affiliations', country_str)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[country_str] = study_info
         else:
             for affil in data:
                 affil_str = str(affil)
-                studies = company_funding_rows[
-                    company_funding_rows['Affiliations'].str.contains(affil_str, na=False, regex=False)
-                ]
+                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[affil_str] = study_info
     elif category =='Universities':
         for uni in data:
-            studies = company_funding_rows[
-                company_funding_rows['Affiliations'].str.contains(uni, na=False, regex=False)
-            ]
+            studies = rows_containing(company_funding_rows, 'Affiliations', uni)
             study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
             company_study_map[uni] = study_info
     elif category == 'Researchers':
         res_list = row.iloc[0]['Researchers']
         for res in res_list:
-            studies = company_funding_rows[
-                author_match_mask(company_funding_rows['Authors'], res)
-            ]
+            studies = author_rows(company_funding_rows, res)
             study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
             company_study_map[res] = study_info
     company_study_map[company_name] = _format_study_entries_html(
@@ -2202,13 +2173,11 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
                         inchikey = node_title.replace('InChIKey:', '').strip()
                         if inchikey and inchikey != 'Not Found':
                             # Count studies mentioning this InChIKey at this university
-                            studies = chemical_rows(uni_rows, inchikey)
-                            study_count = len(studies.drop_duplicates(subset=['DOI']))
+                            study_count = count_chemical_studies(uni_rows, inchikey)
                         else:
                             # Fallback to chemical name
                             chemical_name = node.get('label', '')
-                            studies = chemical_rows(uni_rows, chemical_name)
-                            study_count = len(studies.drop_duplicates(subset=['DOI']))
+                            study_count = count_chemical_studies(uni_rows, chemical_name)
                         
                         study_counts[node['id']] = study_count
                         net.add_edge(
@@ -2249,13 +2218,11 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
                         inchikey = node_title.replace('InChIKey:', '').strip()
                         if inchikey and inchikey != 'Not Found':
                             # Count studies mentioning this InChIKey
-                            studies = chemical_rows(uni_rows, inchikey)
-                            study_count = len(studies.drop_duplicates(subset=['DOI']))
+                            study_count = count_chemical_studies(uni_rows, inchikey)
                         else:
                             # Fallback to chemical name
                             chemical_name = node.get('label', '')
-                            studies = chemical_rows(uni_rows, chemical_name)
-                            study_count = len(studies.drop_duplicates(subset=['DOI']))
+                            study_count = count_chemical_studies(uni_rows, chemical_name)
                         
                         study_counts[node['id']] = study_count
                         net.add_edge(
@@ -2291,10 +2258,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
                 company = node['id']  # Company name is in title
                 if company:
                     # Count studies mentioning this company at this university
-                    studies = uni_rows[
-                        uni_rows['Funding Sources'].str.contains(company, na=False, regex=False)
-                    ]
-                    study_count = len(studies.drop_duplicates(subset=['DOI']))
+                    study_count = count_studies_containing(uni_rows, 'Funding Sources', company)
                     
                     study_counts[node['id']] = study_count
                     net.add_edge(
@@ -2341,9 +2305,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
     if category =='Funding Sources':
         for comp in data:
             original_name, _ = extract_name_and_class(comp)
-            studies = uni_rows[
-                uni_rows['Funding Sources'].str.contains(original_name, na=False, regex=False)
-            ]
+            studies = rows_containing(uni_rows, 'Funding Sources', original_name)
             study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
             company_study_map[original_name] = study_info
     elif category == 'Chemicals':
@@ -2518,10 +2480,7 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
         if node['id'] != chemical:  # Skip the chemical node itself
             company = node.get('id')  # Company name is the id
             if company:
-                studies = chem_rows[
-                    chem_rows['Funding Sources'].str.contains(company, na=False, regex=False)
-                ]
-                study_count = len(studies.drop_duplicates(subset=['DOI']))
+                study_count = count_studies_containing(chem_rows, 'Funding Sources', company)
 
                 study_counts[node['id']] = study_count
                 net.add_edge(
@@ -2573,9 +2532,7 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
         original_name, entity_category = extract_name_and_class(comp)
         if original_name in company_study_map:
             continue
-        studies = chem_rows[
-            chem_rows['Funding Sources'].str.contains(original_name, na=False, regex=False)
-        ]
+        studies = rows_containing(chem_rows, 'Funding Sources', original_name)
         study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
         company_study_map[original_name] = study_info
     company_study_map[chemical] = _format_study_entries_html(
@@ -2711,15 +2668,10 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
             company = node.get('id')  # Company name is the label
             if company:
                 if category_key == 'collaborators':
-                    studies = researcher_rows[
-                        author_match_mask(researcher_rows['Authors'], company)
-                    ]
+                    studies = author_rows(researcher_rows, company)
                 else:
                     # Count studies mentioning this researcher with this company
-                    studies = researcher_rows[
-                        researcher_rows['Funding Sources'].str.contains(company, na=False, regex=False)
-                    ]
-                study_count = len(studies.drop_duplicates(subset=['DOI']))
+                    study_count = count_studies_containing(researcher_rows, 'Funding Sources', company)
                 
                 study_counts[node['id']] = study_count
                 net.add_edge(
@@ -2763,9 +2715,7 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
     company_study_map = {}
     # Pre-filter once with the same predicate the original loop used
     # (substring match on Authors), instead of scanning all of `main` per company.
-    researcher_main = main[
-        main['Authors'].str.contains(researcher, na=False, regex=False)
-    ]
+    researcher_main = rows_containing(main, 'Authors', researcher)
     for comp in data:
         if category_key == 'collaborators':
             original_name, _ = parse_collaborator_entry(comp)
@@ -2774,13 +2724,9 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
         else:
             original_name, _ = extract_name_and_class(comp)
         if category_key == 'collaborators':
-            studies = researcher_main[
-                author_match_mask(researcher_main['Authors'], original_name)
-            ]
+            studies = author_rows(researcher_main, original_name)
         else:
-            studies = researcher_main[
-                researcher_main['Funding Sources'].str.contains(original_name, na=False, regex=False)
-            ]
+            studies = rows_containing(researcher_main, 'Funding Sources', original_name)
         study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
         company_study_map[original_name] = study_info
     company_study_map[researcher] = _format_study_entries_html(
@@ -2920,16 +2866,14 @@ def show_company_connections(company_name, company_funding_rows=None):
         if inchikey and inchikey != 'Not Found':
             if inchikey not in processed_inchikeys:
                 # Chemicals with InChIKey
-                studies = chemical_rows(company_funding_rows, inchikey)
-                study_count = len(studies.drop_duplicates(subset=['DOI']))
+                study_count = count_chemical_studies(company_funding_rows, inchikey)
                 label = canonical_names.get(inchikey.upper(), name)
                 labeled_chemicals.append(f"{label} ({study_count})")
                 processed_inchikeys.add(inchikey)
         else:
             # Chemicals without InChIKey
             if name not in unique_no_inch_chemicals:
-                studies = chemical_rows(company_funding_rows, name)
-                study_count = len(studies.drop_duplicates(subset=['DOI']))
+                study_count = count_chemical_studies(company_funding_rows, name)
                 labeled_chemicals.append(f"{name} ({study_count})")
                 unique_no_inch_chemicals.append(name)
     labeled_chemicals = sort_chemicals_specific_first(labeled_chemicals)
@@ -2955,10 +2899,7 @@ def show_company_connections(company_name, company_funding_rows=None):
     
     for affil in affiliations:
         if affil not in unique_affiliations:
-            studies = company_funding_rows[
-                (company_funding_rows['Affiliations'].str.contains(affil, na=False, regex=False))
-            ]
-            study_count = len(studies.drop_duplicates(subset=['DOI']))
+            study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil)
             labeled_affiliations.append(f"{affil} ({study_count})")
             unique_affiliations.append(affil)
     labeled_affiliations = sorted(labeled_affiliations, key=count_key, reverse=True)
@@ -2981,10 +2922,7 @@ def show_company_connections(company_name, company_funding_rows=None):
     for res in res_list:
         researcher_key = normalize_name(res)
         if researcher_key not in unique_researchers:
-            studies = company_funding_rows[
-                (author_match_mask(company_funding_rows['Authors'], res))
-            ]
-            study_count = len(studies.drop_duplicates(subset=['DOI']))
+            study_count = count_author_studies(company_funding_rows, res)
 
             category_label = researcher_categories.get(researcher_key, 'Unknown')
             labeled_researchers.append(f"{res} [{category_label}] ({study_count})")
@@ -2997,10 +2935,7 @@ def show_company_connections(company_name, company_funding_rows=None):
     for uni in universities:
         if uni not in unique_universities:
             # Count studies mentioning this university
-            studies = company_funding_rows[
-                (company_funding_rows['Affiliations'].str.contains(uni, na=False, regex=False))
-            ]
-            study_count = len(studies.drop_duplicates(subset=['DOI']))
+            study_count = count_studies_containing(company_funding_rows, 'Affiliations', uni)
             labeled_universities.append(f"{uni} ({study_count})")
             unique_universities.append(uni)
     labeled_universities = sorted(labeled_universities, key=count_key, reverse=True)
@@ -3029,24 +2964,20 @@ def show_uni_connections(university, uni_rows=None):
     unique_no_inch_chemicals = []
     # Pre-filter to this university's rows once instead of scanning all of
     # `main` for every chemical.
-    uni_main = main[
-        main['Affiliations'].str.contains(university, na=False, regex=False)
-    ]
+    uni_main = rows_containing(main, 'Affiliations', university)
     canonical_names = canonical_names_by_inchikey(uni_main)
     for name, inchikey in parsed_chems:
         if inchikey and inchikey != 'Not Found':
             if inchikey not in processed_inchikeys:
                 # Chemicals with InChIKey
-                studies = chemical_rows(uni_main, inchikey)
-                study_count = len(studies.drop_duplicates(subset=['DOI']))
+                study_count = count_chemical_studies(uni_main, inchikey)
                 label = canonical_names.get(inchikey.upper(), name)
                 labeled_chemicals.append(f"{label} ({study_count})")
                 processed_inchikeys.add(inchikey)
         else:
             # Chemicals without InChIKey
             if name not in unique_no_inch_chemicals:
-                studies = chemical_rows(uni_main, name)
-                study_count = len(studies.drop_duplicates(subset=['DOI']))
+                study_count = count_chemical_studies(uni_main, name)
                 labeled_chemicals.append(f"{name} ({study_count})")
                 unique_no_inch_chemicals.append(name)
     labeled_chemicals = sort_chemicals_specific_first(labeled_chemicals)
@@ -3115,10 +3046,7 @@ def show_res_connections(researcher, matches=None, researcher_rows=None, categor
         if company_key not in collaborator_categories or collaborator_categories[company_key] == 'Unknown':
             collaborator_categories[company_key] = collaborator_category or 'Unknown'
         if company_key not in seen_collaborator_keys:
-            studies = researcher_rows[
-                author_match_mask(researcher_rows["Authors"], original_name)
-            ]
-            study_count = len(studies.drop_duplicates(subset=['DOI']))
+            study_count = count_author_studies(researcher_rows, original_name)
             category_label = collaborator_categories.get(company_key, 'Unknown')
             labeled_collaborators.append(f"{original_name} [{category_label}] ({study_count})")
             seen_collaborator_keys.add(company_key)

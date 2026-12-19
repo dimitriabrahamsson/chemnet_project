@@ -131,3 +131,54 @@ class ChemicalMatchingTests(TestCase):
     def test_generic_terms(self):
         self.assertTrue(self.cm.is_generic_chemical(" Carbon "))
         self.assertFalse(self.cm.is_generic_chemical("pfos"))
+
+
+class AuthorMatchingTests(TestCase):
+    def setUp(self):
+        from networkviewer.utils import author_matching
+        self.am = author_matching
+        self.df = pd.DataFrame({
+            "DOI": ["a", "b", "c", "d"],
+            "Authors": ["Smith, Jane; Li, Wei", "Jean\u2013Luc Picard; Smith,   John", None, "Wei Li"],
+        })
+
+    def _dois(self, name):
+        return list(self.am.author_rows(self.df, name)["DOI"])
+
+    def test_matches_substring_case_insensitively(self):
+        self.assertEqual(self._dois("SMITH"), ["a", "b"])
+        self.assertEqual(self._dois("li, wei"), ["a"])
+
+    def test_normalizes_dashes_and_spaces(self):
+        self.assertEqual(self._dois("jean-luc picard"), ["b"])
+        self.assertEqual(self._dois("smith, john"), ["b"])
+
+    def test_no_match_and_empty_name(self):
+        self.assertEqual(self._dois("nobody"), [])
+        self.assertEqual(self._dois(""), ["a", "b", "c", "d"])
+
+    def test_same_as_original_rule(self):
+        for name in ["wei", "li", "smith, j", "picard; smith", "d"]:
+            expected = [
+                doi for doi, authors in zip(self.df["DOI"], self.df["Authors"])
+                if self.am.normalize_author_text(name) in self.am.normalize_author_text(authors)
+            ]
+            self.assertEqual(self._dois(name), expected, name)
+
+
+class SubstringIndexTests(TestCase):
+    def test_matches_plain_substring_search(self):
+        import random
+        from networkviewer.utils.substring_index import rows_containing
+
+        random.seed(0)
+        words = ["dept", "of", "chem", "univ", "a", "ab", "b c", "x"]
+        values = [" ".join(random.choice(words) for _ in range(random.randint(0, 6))) for _ in range(200)]
+        values += [None, float("nan"), "line\nbreak of chem", "  double  space of x "]
+        df = pd.DataFrame({"Affiliations": values})
+        targets = ["of chem", "dept of chem univ", "a", "b c", "", "of", "chem univ a", "break of",
+                   "line\nbreak", "double  space", " of ", "univ a ab", "nothing here"]
+        for target in targets:
+            expected = df[df["Affiliations"].str.contains(target, na=False, regex=False)]
+            got = rows_containing(df, "Affiliations", target)
+            self.assertEqual(list(got.index), list(expected.index), repr(target))
