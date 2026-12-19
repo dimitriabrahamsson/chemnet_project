@@ -149,3 +149,13 @@ def chemical_rows(df, value):
     if token in ('name:', 'key:'):
         return df.iloc[0:0]
     return df.iloc[_row_index(df).get(token, [])]
+
+
+def count_chemical_studies(df, value):
+    """Distinct DOIs among rows that mention the chemical exactly."""
+    from .substring_index import count_unique_dois
+
+    token = chemical_lookup_token(value)
+    if token in ('name:', 'key:'):
+        return 0
+    return count_unique_dois(df, _row_index(df).get(token, []))
