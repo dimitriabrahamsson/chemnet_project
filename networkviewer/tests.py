@@ -94,3 +94,40 @@ class CompanySearchClassificationTests(TestCase):
         self.assertIn("EPA CDR", content)
         self.assertIn("Relationship key", content)
         self.assertIn("does not establish a specific role", content)
+
+class ChemicalMatchingTests(TestCase):
+    CELLS = [
+        "arsenic (Error); fe (XEEYBQQBJWHFJM-UHFFFAOYSA-N); h (UFHFLCQGNIYNRP-UHFFFAOYSA-N)",
+        "hydrogen (UFHFLCQGNIYNRP-UHFFFAOYSA-N); e (Error); sulfate (QAOWNCQODCNURD-UHFFFAOYSA-L)",
+        "Hydrogen (UFHFLCQGNIYNRP-UHFFFAOYSA-N); arsenic trioxide (Error)",
+    ]
+
+    def setUp(self):
+        from networkviewer.utils import chemical_matching
+        self.cm = chemical_matching
+        self.df = pd.DataFrame({"DOI": ["a", "b", "c"], "Chemicals with InChIKey": self.CELLS})
+
+    def test_short_names_do_not_match_inside_other_text(self):
+        # "e" and "sa" appear inside almost every InChIKey; only exact entries count.
+        self.assertEqual(list(self.cm.chemical_rows(self.df, "e")["DOI"]), ["b"])
+        self.assertTrue(self.cm.chemical_rows(self.df, "sa").empty)
+
+    def test_names_match_whole_entries_ignoring_case(self):
+        self.assertEqual(list(self.cm.chemical_rows(self.df, "Arsenic")["DOI"]), ["a"])
+
+    def test_inchikey_lookup_matches_any_name_with_that_key(self):
+        rows = self.cm.chemical_rows(self.df, "UFHFLCQGNIYNRP-UHFFFAOYSA-N")
+        self.assertEqual(list(rows["DOI"]), ["a", "b", "c"])
+
+    def test_works_without_precomputed_tokens_and_with_them(self):
+        tokenized = self.cm.add_chemical_tokens(self.df.copy())
+        self.assertIn(self.cm.TOKENS_COLUMN, tokenized.columns)
+        self.assertEqual(list(self.cm.chemical_rows(tokenized, "sulfate")["DOI"]), ["b"])
+
+    def test_canonical_name_is_most_common_name_for_key(self):
+        names = self.cm.canonical_names_by_inchikey(self.df)
+        self.assertEqual(names["UFHFLCQGNIYNRP-UHFFFAOYSA-N"], "hydrogen")
+
+    def test_generic_terms(self):
+        self.assertTrue(self.cm.is_generic_chemical(" Carbon "))
+        self.assertFalse(self.cm.is_generic_chemical("pfos"))
