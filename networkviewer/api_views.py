@@ -1087,3 +1087,37 @@ class FundingSourceStudiesAPI(APIView):
                 'error': str(e)
             }, status=500)
 
+
+
+class DataInfoAPI(APIView):
+    """Which data and code this server is running, for citing and comparing results."""
+
+    _cached = None
+
+    def get(self, request):
+        from django.conf import settings
+        from .utils.data_info import DATA_SOURCES, code_version, file_fingerprint, pipeline_version
+
+        if DataInfoAPI._cached is None:
+            years = pd.to_numeric(main['Year'], errors='coerce').dropna() if 'Year' in main.columns else pd.Series(dtype=float)
+            classification_counts = Counter(company_classification_dict.values())
+            category_totals, _ = build_funding_stats_cache()
+            DataInfoAPI._cached = {
+                'success': True,
+                'code_commit': code_version(settings.BASE_DIR),
+                'pipeline': pipeline_version(),
+                'studies': {
+                    'rows': int(len(main)),
+                    'unique_dois': int(main['DOI'].nunique()) if 'DOI' in main.columns else None,
+                    'first_year': int(years.min()) if not years.empty else None,
+                    'last_year': int(years.max()) if not years.empty else None,
+                },
+                'funding_mentions_by_category': {category: int(category_totals[category]) for category in CATEGORY_ORDER},
+                'classifications': {
+                    'file_fingerprint': file_fingerprint(Path(settings.BASE_DIR) / 'data' / 'company_classifications.json'),
+                    'sources': int(len(company_classification_dict)),
+                    'by_category': {category: int(classification_counts.get(category, 0)) for category in CATEGORY_ORDER},
+                },
+                'data_sources': DATA_SOURCES,
+            }
+        return Response(DataInfoAPI._cached)

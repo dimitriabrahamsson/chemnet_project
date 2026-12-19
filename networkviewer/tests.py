@@ -182,3 +182,27 @@ class SubstringIndexTests(TestCase):
             expected = df[df["Affiliations"].str.contains(target, na=False, regex=False)]
             got = rows_containing(df, "Affiliations", target)
             self.assertEqual(list(got.index), list(expected.index), repr(target))
+
+
+class DataInfoTests(TestCase):
+    def test_fingerprint_depends_on_content_only(self):
+        from networkviewer.utils.data_info import dataframe_fingerprint
+
+        a = pd.DataFrame({"DOI": ["x", "y"], "Year": [2020, 2021]})
+        b = pd.DataFrame({"DOI": ["x", "y"], "Year": [2020, 2021]}, index=[5, 6])
+        c = pd.DataFrame({"DOI": ["x", "z"], "Year": [2020, 2021]})
+        self.assertEqual(dataframe_fingerprint(a), dataframe_fingerprint(b))
+        self.assertNotEqual(dataframe_fingerprint(a), dataframe_fingerprint(c))
+
+    def test_endpoint_reports_studies_and_sources(self):
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+
+        api_views.DataInfoAPI._cached = None
+        response = api_views.DataInfoAPI.as_view()(APIRequestFactory().get("/api/data-info/"))
+        self.assertEqual(response.status_code, 200)
+        data = response.data
+        self.assertTrue(data["success"])
+        self.assertGreater(data["studies"]["rows"], 0)
+        self.assertIn("main.csv", data["data_sources"])
+        self.assertEqual(set(data["funding_mentions_by_category"]), set(api_views.CATEGORY_ORDER))
