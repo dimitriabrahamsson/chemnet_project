@@ -180,3 +180,6 @@ cython_debug/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Local copies of the remote data files
+data/cache/*.csv

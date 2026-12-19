@@ -47,6 +47,13 @@ from chemnet_data_pipeline.classification import (
     regex_lookup,
 )
 from chemnet_data_pipeline.classification_updates import classification_category
+from .utils.chemical_matching import (
+    add_chemical_tokens,
+    parse_chemical_cell,
+    canonical_names_by_inchikey,
+    chemical_rows,
+    is_generic_chemical,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -216,6 +223,9 @@ main = main.dropna(subset=['Authors'])
 for column in ['Title', 'Authors', 'Affiliations', 'Funding Sources', 'Chemicals with InChIKey', 'Chemicals Mentioned', 'Abstract']:
     if column in main.columns:
         main[column] = main[column].fillna('').map(lambda value: normalize_dataframe_string_value(value) if isinstance(value, str) else value)
+
+# Parse each study's chemical list once so lookups match whole entries.
+main = add_chemical_tokens(main)
 
 countries = dict(countries_for_language('en'))
 country_names = list(countries.values())
@@ -1699,16 +1709,12 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                         inchikey = node_title.replace('InChIKey:', '').strip()
                         if inchikey and inchikey != 'Not Found':
                             # Count studies mentioning this InChIKey
-                            studies = company_funding_rows[
-                                company_funding_rows['Chemicals with InChIKey'].str.contains(inchikey, na=False, regex=False)
-                            ]
+                            studies = chemical_rows(company_funding_rows, inchikey)
                             study_count = len(studies.drop_duplicates(subset=['DOI']))
                         else:
                             # Fallback to chemical name for chemicals without InChIKey
                             chemical_name = node.get('label', '')
-                            studies = company_funding_rows[
-                                company_funding_rows['Chemicals with InChIKey'].str.contains(chemical_name, na=False, regex=False)
-                            ]
+                            studies = chemical_rows(company_funding_rows, chemical_name)
                             study_count = len(studies.drop_duplicates(subset=['DOI']))
                         
                         study_counts[node['id']] = study_count
@@ -1752,16 +1758,12 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                         inchikey = node_title.replace('InChIKey:', '').strip()
                         if inchikey and inchikey != 'Not Found':
                             # Count studies mentioning this InChIKey
-                            studies = company_funding_rows[
-                                company_funding_rows['Chemicals with InChIKey'].str.contains(inchikey, na=False, regex=False)
-                            ]
+                            studies = chemical_rows(company_funding_rows, inchikey)
                             study_count = len(studies.drop_duplicates(subset=['DOI']))
                         else:
                             # Fallback to chemical name
                             chemical_name = node.get('label', '')
-                            studies = company_funding_rows[
-                                company_funding_rows['Chemicals with InChIKey'].str.contains(chemical_name, na=False, regex=False)
-                            ]
+                            studies = chemical_rows(company_funding_rows, chemical_name)
                             study_count = len(studies.drop_duplicates(subset=['DOI']))
                         
                         study_counts[node['id']] = study_count
@@ -1968,14 +1970,10 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
             key = name  # node label
             if inchikey and inchikey != 'Not Found':
                 # Search by InChIKey if available
-                studies = company_funding_rows[
-                    company_funding_rows['Chemicals with InChIKey'].str.contains(inchikey, na=False, regex=False)
-                ]
+                studies = chemical_rows(company_funding_rows, inchikey)
             else:
                 # Fallback to chemical name search
-                studies = company_funding_rows[
-                    company_funding_rows['Chemicals with InChIKey'].str.contains(name, na=False, regex=False)
-                ]
+                studies = chemical_rows(company_funding_rows, name)
             study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
             company_study_map[key] = study_info
     elif category == 'Affiliations':
@@ -2204,16 +2202,12 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
                         inchikey = node_title.replace('InChIKey:', '').strip()
                         if inchikey and inchikey != 'Not Found':
                             # Count studies mentioning this InChIKey at this university
-                            studies = uni_rows[
-                                uni_rows['Chemicals with InChIKey'].str.contains(inchikey, na=False, regex=False)
-                            ]
+                            studies = chemical_rows(uni_rows, inchikey)
                             study_count = len(studies.drop_duplicates(subset=['DOI']))
                         else:
                             # Fallback to chemical name
                             chemical_name = node.get('label', '')
-                            studies = uni_rows[
-                                uni_rows['Chemicals with InChIKey'].str.contains(chemical_name, na=False, regex=False)
-                            ]
+                            studies = chemical_rows(uni_rows, chemical_name)
                             study_count = len(studies.drop_duplicates(subset=['DOI']))
                         
                         study_counts[node['id']] = study_count
@@ -2255,16 +2249,12 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
                         inchikey = node_title.replace('InChIKey:', '').strip()
                         if inchikey and inchikey != 'Not Found':
                             # Count studies mentioning this InChIKey
-                            studies = uni_rows[
-                                uni_rows['Chemicals with InChIKey'].str.contains(inchikey, na=False, regex=False)
-                            ]
+                            studies = chemical_rows(uni_rows, inchikey)
                             study_count = len(studies.drop_duplicates(subset=['DOI']))
                         else:
                             # Fallback to chemical name
                             chemical_name = node.get('label', '')
-                            studies = uni_rows[
-                                uni_rows['Chemicals with InChIKey'].str.contains(chemical_name, na=False, regex=False)
-                            ]
+                            studies = chemical_rows(uni_rows, chemical_name)
                             study_count = len(studies.drop_duplicates(subset=['DOI']))
                         
                         study_counts[node['id']] = study_count
@@ -2362,14 +2352,10 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
             key = name  # node label is the chemical name
             if inchikey and inchikey != 'Not Found':
                 # Search by InChIKey if available
-                studies = uni_rows[
-                    uni_rows['Chemicals with InChIKey'].str.contains(inchikey, na=False, regex=False)
-                ]
+                studies = chemical_rows(uni_rows, inchikey)
             else:
                 # Fallback to chemical name search
-                studies = uni_rows[
-                    uni_rows['Chemicals with InChIKey'].str.contains(name, na=False, regex=False)
-                ]
+                studies = chemical_rows(uni_rows, name)
             study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
             company_study_map[key] = study_info
     company_study_map[uni_name] = _format_study_entries_html(
@@ -2527,9 +2513,7 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
     # counts here and the study tooltips below, instead of scanning all of
     # `main` for every company node.
     chem_key = inch if (inch and inch != 'Error' and inch != 'Not Found') else chemical
-    chem_rows = main[
-        main['Chemicals with InChIKey'].str.contains(chem_key, na=False, regex=False)
-    ]
+    chem_rows = chemical_rows(main, chem_key)
     for node in net.nodes:
         if node['id'] != chemical:  # Skip the chemical node itself
             company = node.get('id')  # Company name is the id
@@ -2900,6 +2884,19 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
 def count_key(number):
     num = re.match(r'^.+\((\d+)\)$', number.strip())
     return int(num.group(1)) if num else 0
+
+
+def sort_chemicals_specific_first(labeled_chemicals):
+    """Sort "name (count)" labels by count, with generic terms last.
+
+    Elements and broad classes such as carbon or oxygen appear in most
+    studies; keeping them after specific chemicals makes the first entries
+    (used as "top chemicals") informative without hiding any data.
+    """
+    def _key(label):
+        name = re.sub(r'\s*\(\d+\)$', '', label.strip())
+        return (is_generic_chemical(name), -count_key(label))
+    return sorted(labeled_chemicals, key=_key)
 def show_company_connections(company_name, company_funding_rows=None):
     row = company_assoc[company_assoc['Company'] == company_name]
     if row.empty:
@@ -2918,26 +2915,24 @@ def show_company_connections(company_name, company_funding_rows=None):
     labeled_chemicals = []
     processed_inchikeys = set()
     unique_no_inch_chemicals = []
+    canonical_names = canonical_names_by_inchikey(company_funding_rows)
     for name, inchikey in parsed_chems:
         if inchikey and inchikey != 'Not Found':
             if inchikey not in processed_inchikeys:
                 # Chemicals with InChIKey
-                studies = company_funding_rows[
-                    (company_funding_rows['Chemicals with InChIKey'].str.contains(inchikey, na=False, regex=False))
-                ]
+                studies = chemical_rows(company_funding_rows, inchikey)
                 study_count = len(studies.drop_duplicates(subset=['DOI']))
-                labeled_chemicals.append(f"{name} ({study_count})")
+                label = canonical_names.get(inchikey.upper(), name)
+                labeled_chemicals.append(f"{label} ({study_count})")
                 processed_inchikeys.add(inchikey)
         else:
             # Chemicals without InChIKey
             if name not in unique_no_inch_chemicals:
-                studies = company_funding_rows[
-                    (company_funding_rows['Chemicals with InChIKey'].str.contains(name, na=False,regex=False))
-                ]
+                studies = chemical_rows(company_funding_rows, name)
                 study_count = len(studies.drop_duplicates(subset=['DOI']))
                 labeled_chemicals.append(f"{name} ({study_count})")
                 unique_no_inch_chemicals.append(name)
-    labeled_chemicals = sorted(labeled_chemicals, key=count_key, reverse=True)
+    labeled_chemicals = sort_chemicals_specific_first(labeled_chemicals)
 
     # Countries
     unique_countries = []
@@ -3037,26 +3032,24 @@ def show_uni_connections(university, uni_rows=None):
     uni_main = main[
         main['Affiliations'].str.contains(university, na=False, regex=False)
     ]
+    canonical_names = canonical_names_by_inchikey(uni_main)
     for name, inchikey in parsed_chems:
         if inchikey and inchikey != 'Not Found':
             if inchikey not in processed_inchikeys:
                 # Chemicals with InChIKey
-                studies = uni_main[
-                    uni_main['Chemicals with InChIKey'].str.contains(inchikey, na=False, regex=False)
-                ]
+                studies = chemical_rows(uni_main, inchikey)
                 study_count = len(studies.drop_duplicates(subset=['DOI']))
-                labeled_chemicals.append(f"{name} ({study_count})")
+                label = canonical_names.get(inchikey.upper(), name)
+                labeled_chemicals.append(f"{label} ({study_count})")
                 processed_inchikeys.add(inchikey)
         else:
             # Chemicals without InChIKey
             if name not in unique_no_inch_chemicals:
-                studies = uni_main[
-                    uni_main['Chemicals with InChIKey'].str.contains(name, na=False, regex=False)
-                ]
+                studies = chemical_rows(uni_main, name)
                 study_count = len(studies.drop_duplicates(subset=['DOI']))
                 labeled_chemicals.append(f"{name} ({study_count})")
                 unique_no_inch_chemicals.append(name)
-    labeled_chemicals = sorted(labeled_chemicals, key=count_key, reverse=True)
+    labeled_chemicals = sort_chemicals_specific_first(labeled_chemicals)
     # Companies
     seen_company_keys = set()
     labeled_companies = []
@@ -3180,9 +3173,7 @@ def show_chem_connections(chemical=None, inchikey=None, row=None):
     # Pre-filter to this chemical's rows once instead of scanning all of `main`
     # for every company.
     chem_key = inchikey_val if (inchikey_val and inchikey_val != 'Not Found') else chemical
-    chem_main = main[
-        main['Chemicals with InChIKey'].str.contains(chem_key, na=False, regex=False)
-    ]
+    chem_main = chemical_rows(main, chem_key)
     for comp in data:
         original_name, _ = extract_name_and_class(comp)
         company_key = original_name.strip().lower()
@@ -3417,21 +3408,18 @@ def get_top_chemicals_for_company(company_name, limit=5):
         if company_studies.empty:
             return []
         
-        all_chemicals = []
+        # Count each chemical once per study, merging names that share an
+        # InChIKey under their most common name, and skip generic terms.
+        canonical_names = canonical_names_by_inchikey(company_studies)
+        chemical_counts = Counter()
         for chemicals_str in company_studies['Chemicals with InChIKey'].dropna():
-            chemicals = chemicals_str.split(';')
-            for chemical in chemicals:  
-                chemical = chemical.strip()  
-                if chemical and '(' in chemical:
-                    name = chemical.split('(')[0].strip()
-                    if name:
-                        all_chemicals.append(name)
-                elif chemical:
-                    all_chemicals.append(chemical)
-        chemical_counts = Counter(all_chemicals)
-        top_chemicals = chemical_counts.most_common(limit)
-        
-        return top_chemicals
+            study_chemicals = set()
+            for name, key in parse_chemical_cell(chemicals_str):
+                label = canonical_names.get(key, name) if key else name
+                if label and not is_generic_chemical(label):
+                    study_chemicals.add(label)
+            chemical_counts.update(study_chemicals)
+        return chemical_counts.most_common(limit)
     except Exception as e:
         print(f"Error getting top chemicals for company {company_name}: {e}")
         return []
