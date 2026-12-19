@@ -206,3 +206,26 @@ class DataInfoTests(TestCase):
         self.assertGreater(data["studies"]["rows"], 0)
         self.assertIn("main.csv", data["data_sources"])
         self.assertEqual(set(data["funding_mentions_by_category"]), set(api_views.CATEGORY_ORDER))
+
+
+class FundingStatsTests(TestCase):
+    def test_counts_each_funder_once_per_study_and_skips_placeholders(self):
+        from networkviewer.api_views import compute_funding_stats
+
+        sources = [
+            "nsf; nsf; dow",          # nsf listed twice for two grants
+            "nsf; mystery fund",
+            "not found",
+            "",
+        ]
+        classifications = {"nsf": "Government", "dow": "Company"}
+        totals, by_category, summary = compute_funding_stats(sources, classifications)
+        self.assertEqual(by_category["Government"]["nsf"], 2)
+        self.assertEqual(totals["Government"], 2)
+        self.assertEqual(totals["Company"], 1)
+        self.assertEqual(totals["Unknown"], 1)
+        self.assertNotIn("not found", by_category["Unknown"])
+        self.assertEqual(summary["studiesWithFunding"], 2)
+        self.assertEqual(summary["studiesWithoutFunding"], 2)
+        self.assertEqual(summary["studiesByCategory"]["Government"], 2)
+        self.assertEqual(summary["studiesByCategory"]["Company"], 1)
