@@ -8,6 +8,7 @@ from .api_views import (
     FundingSourceStatsAPI,
     FundingSourceHierarchyAPI,
     FundingSourceStudiesAPI,
+    DataInfoAPI,
 )
 
 urlpatterns = [
@@ -18,5 +19,6 @@ urlpatterns = [
     path('funding-table/', FundingTableAPI.as_view(), name='funding-table-api'),
     path('funding-stats/', FundingSourceStatsAPI.as_view(), name='funding-stats-api'),
     path('funding-hierarchy/', FundingSourceHierarchyAPI.as_view(), name='funding-hierarchy-api'),
+    path('data-info/', DataInfoAPI.as_view(), name='data-info-api'),
     path('funding-source-studies/', FundingSourceStudiesAPI.as_view(), name='funding-source-studies-api'),
 ]

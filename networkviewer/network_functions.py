@@ -47,6 +47,7 @@ from chemnet_data_pipeline.classification import (
     regex_lookup,
 )
 from chemnet_data_pipeline.classification_updates import classification_category
+from .utils.data_info import record_data_source
 from .utils.author_matching import author_rows, count_author_studies
 from .utils.substring_index import count_studies_containing, rows_containing
 from .utils.chemical_matching import (
@@ -201,13 +202,16 @@ def load_remote_csv(url, cache_name, **read_csv_kwargs):
             df.to_csv(cache_path, index=False)
         except Exception as exc:  # caching is best-effort, never fatal
             logger.warning("Could not write cache file %s: %s", cache_path, exc)
+        record_data_source(cache_name, url, 'remote', df)
         return df
     except Exception as exc:
         logger.warning(
             "Failed to fetch %s (%s). Falling back to local cache.", url, exc
         )
         if os.path.exists(cache_path):
-            return pd.read_csv(cache_path, **read_csv_kwargs)
+            df = pd.read_csv(cache_path, **read_csv_kwargs)
+            record_data_source(cache_name, url, 'local cache', df)
+            return df
         raise RuntimeError(
             f"Could not load '{cache_name}' from {url} and no cached copy "
             f"exists at {cache_path}."

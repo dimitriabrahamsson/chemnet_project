@@ -10,4 +10,7 @@ gunicorn>=21.0
 whitenoise>=6.5
 psycopg2-binary>=2.9
 dj-database-url>=2.1
-chemnet-data-pipeline @ git+https://github.com/pedrolopezmorales/chemnet-project-dataframecreation.git@main
+rapidfuzz>=3.0
+# Pinned to a commit so a push to the pipeline cannot change the deployed site.
+# To upgrade, replace the hash with the newer commit and reinstall.
+chemnet-data-pipeline @ git+https://github.com/pedrolopezmorales/chemnet-project-dataframecreation.git@474e8a839f1a23e00b16913c7c61304498e02023
