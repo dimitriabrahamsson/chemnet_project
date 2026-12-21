@@ -59,7 +59,7 @@ ALL_UNIVERSITY_NAMES = sorted(comparing_unis['University'].dropna().unique())
 ALL_UNIVERSITY_NAME_LOOKUP = build_normalized_lookup(ALL_UNIVERSITY_NAMES)
 ALL_RESEARCHER_NAMES = sorted(comparing_researchers['Researcher'].dropna().unique())
 ALL_RESEARCHER_NAME_LOOKUP = build_normalized_lookup(ALL_RESEARCHER_NAMES)
-CATEGORY_ORDER = ('Government', 'University', 'Foundation', 'Company', 'Unknown')
+CATEGORY_ORDER = ('Government', 'University', 'Foundation', 'Company', 'Industry Nonprofit', 'Unknown')
 
 
 FUNDING_PLACEHOLDERS = frozenset({'not found', 'not found.'})

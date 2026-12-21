@@ -11,11 +11,13 @@ def colorize_categories(text):
         'University': '#96CEB4', 
         'Foundation': '#4ECDC4',
         'Company': '#FFEAA7',
+        'Industry Nonprofit': '#C9CCE8',
         'Unknown': '#DDD6FE'
     }
 
     display_map = {
         'Unknown': 'Not Recognized',
+        'Industry Nonprofit': 'Industry-funded nonprofit',
     }
     
     for category, color in color_map.items():
