@@ -50,7 +50,7 @@ from chemnet_data_pipeline.classification_updates import classification_category
 from .utils.data_info import record_data_source
 from .utils.author_matching import author_rows, count_author_studies
 from .utils.substring_index import count_studies_containing, rows_containing
-from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text
+from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text, refresh_funder_categories
 from .utils.chemical_matching import (
     add_chemical_tokens,
     parse_chemical_cell,
@@ -3153,6 +3153,13 @@ except Exception as e:
     company_classification_records = {}
     company_classification_dict = {}
     print(f"Error loading company classifications: {e}; using empty cache")
+
+# The funder lists above were built by the pipeline with the categories of
+# that time; label them with the current classifications.
+for _frame, _column in ((comparing_unis, 'Companies'), (comparing_researchers, 'Companies'), (chem_per_row, 'company')):
+    _frame[_column] = _frame[_column].apply(
+        lambda items: refresh_funder_categories(items, company_classification_dict)
+    )
 
 def get_pubchem_image_url(chemical_name, inchikey=None):
     return _get_chemical_image(chemical_name, inchikey=inchikey, include_source=False)

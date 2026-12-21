@@ -308,3 +308,12 @@ class FunderAliasTests(TestCase):
             canonicalize_classified_funders(items),
             ["national science foundation [Government]", "shell [Company]"],
         )
+
+    def test_funder_lists_use_current_classifications(self):
+        from networkviewer.utils.funder_aliases import refresh_funder_categories
+
+        items = ["health effects institute [Unknown]", "mystery fund [Unknown]"]
+        self.assertEqual(
+            refresh_funder_categories(items, {"health effects institute": "Industry Nonprofit"}),
+            ["health effects institute [Industry Nonprofit]", "mystery fund [Unknown]"],
+        )

@@ -116,3 +116,27 @@ def canonicalize_classified_funders(items):
         seen.add(key)
         cleaned.append(f"{name} [{category}]" if category else name)
     return cleaned
+
+
+def refresh_funder_categories(items, classifications):
+    """Re-label "name [Category]" entries with the current classifications.
+
+    The per-chemical, per-university and per-researcher lists come from CSVs
+    built by the pipeline, so their categories can be older than
+    data/company_classifications.json (e.g. funders later classified as
+    industry-funded nonprofits).
+    """
+    if not isinstance(items, list) or not classifications:
+        return items
+    refreshed = []
+    for item in items:
+        text = str(item or '').strip()
+        if text.endswith(']') and ' [' in text:
+            name, category = text[:-1].rsplit(' [', 1)
+            current = classifications.get(name) or classifications.get(name.strip().lower())
+            if isinstance(current, str) and current:
+                category = current
+            refreshed.append(f"{name} [{category}]")
+        else:
+            refreshed.append(item)
+    return refreshed
