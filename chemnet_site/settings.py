@@ -186,7 +186,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
     # Add your production URLs here
     "https://chemnet.vercel.app",
-    "https://chemnet-project-frontend.vercel.app",  # Replace with your actual Vercel URL
+    "https://chemnet-project-frontend.vercel.app",
+    "https://chemnet-db.vercel.app",  # Dimitri's own frontend deployment
 ]
 CORS_ALLOWED_ORIGINS = _environment_list('CORS_ALLOWED_ORIGINS', CORS_ALLOWED_ORIGINS)
 CSRF_TRUSTED_ORIGINS = _environment_list('CSRF_TRUSTED_ORIGINS', CORS_ALLOWED_ORIGINS)
