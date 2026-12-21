@@ -229,3 +229,27 @@ class FundingStatsTests(TestCase):
         self.assertEqual(summary["studiesWithoutFunding"], 2)
         self.assertEqual(summary["studiesByCategory"]["Government"], 2)
         self.assertEqual(summary["studiesByCategory"]["Company"], 1)
+
+
+class IndustryNonprofitCategoryTests(TestCase):
+    def test_industry_nonprofits_are_their_own_category(self):
+        from networkviewer.api_views import compute_funding_stats
+        from networkviewer.network_functions import (
+            company_classification_dict,
+            get_category_color,
+            get_category_display_name,
+        )
+
+        self.assertEqual(company_classification_dict["health effects institute"], "Industry Nonprofit")
+        self.assertEqual(company_classification_dict["american chemistry council"], "Industry Nonprofit")
+        self.assertEqual(get_category_display_name("Industry Nonprofit"), "Industry-funded nonprofit")
+        self.assertNotEqual(get_category_color("Industry Nonprofit"), get_category_color("Unknown-ish"))
+
+        totals, by_category, summary = compute_funding_stats(
+            ["nsf; health effects institute", "health effects institute"],
+            {"nsf": "Government", "health effects institute": "Industry Nonprofit"},
+        )
+        self.assertEqual(totals["Industry Nonprofit"], 2)
+        self.assertEqual(summary["studiesByCategory"]["Industry Nonprofit"], 2)
+        # The drill-down endpoint looks categories up with str.title().
+        self.assertEqual("industry nonprofit".title(), "Industry Nonprofit")

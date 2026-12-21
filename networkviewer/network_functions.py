@@ -535,15 +535,22 @@ def get_category_color(category):
         'University': '#7B4B94',      # Deep Lilac
         'Foundation': '#B7E3CC',      # Celadon
         'Company': '#7D82B8',         # Blue Gray
+        'Industry Nonprofit': '#3E4A89',  # Dark indigo, next to Company
         'Unknown': '#FFC145'          # Gold
       }
     return color_map.get(category, "#DDD6FE")
 
 
+CATEGORY_DISPLAY_NAMES = {
+    'Unknown': 'Not Recognized',
+    # Nonprofits funded mainly by an industry (trade associations, industry
+    # research institutes, corporate foundations), which can act as its proxy.
+    'Industry Nonprofit': 'Industry-funded nonprofit',
+}
+
+
 def get_category_display_name(category):
-    if category == 'Unknown':
-        return 'Not Recognized'
-    return category
+    return CATEGORY_DISPLAY_NAMES.get(category, category)
 
 def add_classification_to_funding_sources(funding_sources_list):
     classified_sources = []
@@ -1530,6 +1537,7 @@ def _build_funding_category_legend_html(title='Funding Source Categories:', inte
         ('University', '#7B4B94'),
         ('Foundation', '#B7E3CC'),
         ('Company', '#7D82B8'),
+        ('Industry-funded nonprofit', '#3E4A89'),
         ('Not Recognized', '#FFC145'),
     ]
 
