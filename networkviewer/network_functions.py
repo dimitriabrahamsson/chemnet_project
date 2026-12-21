@@ -4225,17 +4225,12 @@ def create_funding_source_dataframe(
 FUNDING_SOURCE_TABLE_URL = "https://ucsf.box.com/shared/static/ghk9hv5p7fuzoquqa54xjyaiwyp0za8g.csv"
 funding_source_table_df = load_remote_csv(FUNDING_SOURCE_TABLE_URL, 'funding_source_table.csv')
 
-_FUNDING_TABLE_CATEGORIES = ('all', 'government', 'university', 'foundation', 'company', 'unknown')
+_FUNDING_TABLE_CATEGORIES = ('all', 'government', 'university', 'foundation', 'company', 'industry nonprofit', 'unknown')
 
 
 def _normalize_funding_table_category(category):
     normalized = str(category or 'all').strip().lower()
     return normalized if normalized in _FUNDING_TABLE_CATEGORIES else 'all'
-
-
-def _funding_table_category_path(category):
-    category_key = _normalize_funding_table_category(category)
-    return os.path.join(settings.BASE_DIR, 'data', f'funding_source_table_{category_key}.csv')
 
 
 def _prepare_funding_table_rows(df, category='all', top_n=50):
@@ -4270,19 +4265,38 @@ def create_funding_source_category_dataframes(top_n=50, source_counts=None):
     )
 
 
-def load_funding_source_table_for_category(category='all', top_n=50):
-    """Load prebuilt per-category funding table CSV; fallback to in-memory table when missing."""
-    category_key = _normalize_funding_table_category(category)
-    category_path = _funding_table_category_path(category_key)
-    if os.path.exists(category_path):
-        try:
-            df = pd.read_csv(category_path)
-            return _prepare_funding_table_rows(df, category='all', top_n=top_n)
-        except Exception as exc:
-            logger.warning("Failed to load category table %s: %s", category_path, exc)
+_LIVE_FUNDING_TABLE = None
 
-    # Build on demand using raw study-level counts when prebuilt files are unavailable.
-    return create_funding_source_dataframe(top_n=top_n, category=category_key)
+
+def live_funding_table():
+    """One row per funder: studies that list it, and its current classification.
+
+    Built from the loaded studies and data/company_classifications.json, so it
+    always matches the charts. It replaces the prebuilt funding_source_table_*
+    CSVs, which went stale whenever the data or the classifications changed.
+    """
+    global _LIVE_FUNDING_TABLE
+    if _LIVE_FUNDING_TABLE is None:
+        from .utils.funding_stats import compute_funding_stats
+
+        _, source_counts_by_category, _ = compute_funding_stats(
+            main['Funding Sources'].fillna(''), company_classification_dict
+        )
+        rows = [
+            {'company': source, 'study_count': int(count), 'classification': category}
+            for category, counter in source_counts_by_category.items()
+            for source, count in counter.items()
+        ]
+        table = pd.DataFrame(rows, columns=['company', 'study_count', 'classification'])
+        _LIVE_FUNDING_TABLE = table.sort_values(
+            by=['study_count', 'company'], ascending=[False, True]
+        ).reset_index(drop=True)
+    return _LIVE_FUNDING_TABLE
+
+
+def load_funding_source_table_for_category(category='all', top_n=50):
+    """Top funders by number of studies, optionally for one category."""
+    return _prepare_funding_table_rows(live_funding_table(), category=category, top_n=top_n)
 
 
 def parse_list_cell(value):
@@ -4310,28 +4324,37 @@ def parse_chemicals_list(chemicals_str):
         return []
     items = parse_list_cell(chemicals_str)
     return [parse_chemical_with_count(item) for item in items]
+def _stored_funding_description(company_name):
+    """Description and Wikipedia link from the descriptions table or local cache, without network calls."""
+    target = str(company_name or '').strip().lower()
+    if 'company' in funding_source_table_df.columns:
+        matches = funding_source_table_df[
+            funding_source_table_df['company'].fillna('').astype(str).str.strip().str.lower() == target
+        ]
+        for _, record in matches.iterrows():
+            description = record.get('description')
+            if isinstance(description, str) and description.strip():
+                wiki_url = record.get('wiki_url')
+                return description, wiki_url if isinstance(wiki_url, str) else ''
+    cached = _get_funding_desc_cache().get(_funding_cache_key(company_name))
+    if isinstance(cached, dict) and cached.get('description'):
+        return cached['description'], cached.get('url') or ''
+    return '', ''
+
+
 def get_funding_source_row(company_name):
-    table_df = load_funding_source_table_for_category('all', top_n=1000000)
+    table_df = live_funding_table()
     row = table_df[table_df["company"] == company_name]
-    if row.empty:
-        row = funding_source_table_df[funding_source_table_df["company"] == company_name]
     if row.empty:
         return None
     record = row.iloc[0]
-    
-    description = record["description"]
-    if pd.isna(description):
-        description = ""
-    
-    wiki_url = record["wiki_url"]
-    if pd.isna(wiki_url):
-        wiki_url = ""
-    
+    description, wiki_url = _stored_funding_description(record["company"])
+    top_chemicals = get_top_chemicals_for_company(record["company"], limit=5)
     return {
         "company": record["company"],
         "study_count": int(record["study_count"]),
         "classification": record["classification"],
-        "top_chemicals": record["top_chemicals"],
+        "top_chemicals": ";".join(f"{name} ({count})" for name, count in top_chemicals),
         "description": description,
         "wiki_url": wiki_url,
     }

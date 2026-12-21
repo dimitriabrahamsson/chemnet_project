@@ -481,7 +481,7 @@ def contact_view(request):
 
 def funding_table_view(request):
     category = (request.GET.get('category') or 'all').strip().lower()
-    allowed_categories = ['all', 'government', 'university', 'foundation', 'company', 'unknown']
+    allowed_categories = ['all', 'government', 'university', 'foundation', 'company', 'industry nonprofit', 'unknown']
     if category not in allowed_categories:
         category = 'all'
 
@@ -507,6 +507,7 @@ def funding_table_view(request):
         'university': 'University',
         'foundation': 'Foundation',
         'company': 'Company',
+        'industry nonprofit': 'Industry-funded nonprofit',
         'unknown': 'Not Recognized',
     }
 
@@ -521,6 +522,7 @@ def funding_table_view(request):
             {'value': 'university', 'label': 'University'},
             {'value': 'foundation', 'label': 'Foundation'},
             {'value': 'company', 'label': 'Company'},
+            {'value': 'industry nonprofit', 'label': 'Industry-funded nonprofit'},
             {'value': 'unknown', 'label': 'Not Recognized'},
         ],
         'show_main_nav': True

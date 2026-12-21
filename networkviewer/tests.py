@@ -253,3 +253,27 @@ class IndustryNonprofitCategoryTests(TestCase):
         self.assertEqual(summary["studiesByCategory"]["Industry Nonprofit"], 2)
         # The drill-down endpoint looks categories up with str.title().
         self.assertEqual("industry nonprofit".title(), "Industry Nonprofit")
+
+
+class LiveFundingTableTests(TestCase):
+    def test_table_matches_classifications_and_counts_studies(self):
+        from networkviewer.network_functions import (
+            company_classification_dict,
+            get_funding_source_row,
+            load_funding_source_table_for_category,
+        )
+
+        table = load_funding_source_table_for_category('all', top_n=1000000)
+        self.assertGreater(len(table), 0)
+        self.assertTrue((table['study_count'].diff().dropna() <= 0).all())
+        self.assertNotIn('not found', set(table['company'].str.lower()))
+        for _, row in table.head(200).iterrows():
+            self.assertEqual(row['classification'], company_classification_dict.get(row['company'], 'Unknown'))
+
+        industry = load_funding_source_table_for_category('industry nonprofit', top_n=10)
+        self.assertTrue((industry['classification'] == 'Industry Nonprofit').all())
+
+        top = table.iloc[0]
+        details = get_funding_source_row(top['company'])
+        self.assertEqual(details['study_count'], top['study_count'])
+        self.assertIsInstance(details['top_chemicals'], str)
