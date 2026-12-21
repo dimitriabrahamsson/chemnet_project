@@ -50,6 +50,7 @@ from chemnet_data_pipeline.classification_updates import classification_category
 from .utils.data_info import record_data_source
 from .utils.author_matching import author_rows, count_author_studies
 from .utils.substring_index import count_studies_containing, rows_containing
+from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text
 from .utils.chemical_matching import (
     add_chemical_tokens,
     parse_chemical_cell,
@@ -230,6 +231,9 @@ main = main.dropna(subset=['Authors'])
 for column in ['Title', 'Authors', 'Affiliations', 'Funding Sources', 'Chemicals with InChIKey', 'Chemicals Mentioned', 'Abstract']:
     if column in main.columns:
         main[column] = main[column].fillna('').map(lambda value: normalize_dataframe_string_value(value) if isinstance(value, str) else value)
+
+# Merge NSF divisions etc. into their parent funder (see utils/funder_aliases.py).
+main['Funding Sources'] = main['Funding Sources'].map(canonicalize_funding_text)
 
 # Parse each study's chemical list once so lookups match whole entries.
 main = add_chemical_tokens(main)
@@ -2111,6 +2115,7 @@ comparing_unis = load_remote_csv(UNI_CSV_URL, 'comparing_unis.csv')
 comparing_unis['Companies'] = comparing_unis['Companies'].apply(
     lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
 )
+comparing_unis['Companies'] = comparing_unis['Companies'].apply(canonicalize_classified_funders)
 comparing_unis['Chemicals'] = comparing_unis['Chemicals'].apply(
     lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
 )
@@ -2410,6 +2415,7 @@ comparing_researchers = load_remote_csv(RESEARCHER_CSV_URL, 'comparing_researche
 comparing_researchers['Companies'] = comparing_researchers['Companies'].apply(
     lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
 )
+comparing_researchers['Companies'] = comparing_researchers['Companies'].apply(canonicalize_classified_funders)
 if 'Collaborators' in comparing_researchers.columns:
     comparing_researchers['Collaborators'] = comparing_researchers['Collaborators'].apply(parse_collaborators_cell)
 else:
@@ -2423,6 +2429,7 @@ chem_per_row = load_remote_csv(CHEM_CSV_URL, 'chem_per_row.csv')
 chem_per_row['company'] = chem_per_row['company'].apply(
     lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
 )
+chem_per_row['company'] = chem_per_row['company'].apply(canonicalize_classified_funders)
 chem_per_row['chemical'] = chem_per_row['chemical'].apply(
     lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
 )

@@ -277,3 +277,34 @@ class LiveFundingTableTests(TestCase):
         details = get_funding_source_row(top['company'])
         self.assertEqual(details['study_count'], top['study_count'])
         self.assertIsInstance(details['top_chemicals'], str)
+
+
+class FunderAliasTests(TestCase):
+    def test_nsf_divisions_merge_into_nsf_once_per_study(self):
+        from networkviewer.utils.funder_aliases import canonicalize_funding_text
+
+        text = "division of chemistry; national science foundation; dow; directorate for engineering"
+        self.assertEqual(canonicalize_funding_text(text), "national science foundation; dow")
+
+    def test_non_nsf_divisions_are_left_alone(self):
+        from networkviewer.utils.funder_aliases import canonical_funder
+
+        self.assertEqual(
+            canonical_funder("division of cancer prevention, national cancer institute"),
+            "division of cancer prevention, national cancer institute",
+        )
+
+    def test_classified_lists_drop_placeholders_and_merge_divisions(self):
+        from networkviewer.utils.funder_aliases import canonicalize_classified_funders
+
+        items = [
+            "not found [Unknown]",
+            "division of chemistry [Government]",
+            "national science foundation [Government]",
+            "nsf career [Unknown]",
+            "shell [Company]",
+        ]
+        self.assertEqual(
+            canonicalize_classified_funders(items),
+            ["national science foundation [Government]", "shell [Company]"],
+        )
