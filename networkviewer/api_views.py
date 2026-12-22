@@ -50,6 +50,7 @@ from .utils.search_helpers import (
     get_close_matches_custom,
 )
 from .utils.company_classifications import get_company_classification_details, get_relationship_key
+from .utils.funder_profiles import get_funder_profile
 import random
 import pandas as pd
 
@@ -526,6 +527,7 @@ class CompanySearchAPI(APIView):
                 'company': company,
                 'connections': connections,
                 'description': description,
+                'profile': get_funder_profile(company),
                 'classification': get_company_classification_details(company, company_classification_records),
                 'relationship_key': get_relationship_key(),
             })
@@ -569,12 +571,14 @@ class CompanySearchAPI(APIView):
                 'graph_html': load_graph_html(iframe_url) if mode == 'graph' else None,
                 'connections': connections,
                 'description': description,
+                'profile': get_funder_profile(company),
                 'classification': get_company_classification_details(company, company_classification_records),
                 'relationship_key': get_relationship_key(),
             }
             if mode == 'graph':
                 payload.pop('connections', None)
                 payload.pop('description', None)
+                payload.pop('profile', None)
                 payload.pop('classification', None)
                 payload.pop('relationship_key', None)
             return Response(payload)
@@ -869,7 +873,8 @@ class FundingTableAPI(APIView):
                         'success': True,
                         'company_name': company_name,
                         'top_chemicals': top_chemicals,
-                        'description': description
+                        'description': description,
+                        'profile': get_funder_profile(company_name),
                     })
 
                 top_chemicals = get_top_chemicals_for_company(company_name, limit=5)
@@ -879,7 +884,8 @@ class FundingTableAPI(APIView):
                     'success': True,
                     'company_name': company_name,
                     'top_chemicals': top_chemicals,
-                    'description': description
+                    'description': description,
+                    'profile': get_funder_profile(company_name),
                 })
             except Exception as e:
                 return Response({

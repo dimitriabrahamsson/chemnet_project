@@ -555,3 +555,70 @@ class FunderRuleTests(TestCase):
         self.assertEqual(records["acme ltd"]["chemical_relationships"], [{"relation_type": "importer"}])
         self.assertEqual(categories["stiftelsen x"], "Foundation")
         self.assertNotIn("Hauser Bears", categories)
+
+
+class FunderProfileTests(TestCase):
+    """The sourced track-record profiles in data/funder_profiles.json."""
+
+    def setUp(self):
+        import json
+        from networkviewer.utils import funder_profiles
+        self.module = funder_profiles
+        with open(funder_profiles.PROFILES_FILE, encoding='utf-8') as f:
+            self.data = json.load(f)
+
+    def test_every_entry_is_dated_and_sourced(self):
+        import datetime
+        for profile in self.data['profiles']:
+            with self.subTest(funder=profile['funder']):
+                self.assertTrue(profile['summary'].strip())
+                datetime.date.fromisoformat(profile['last_reviewed'])
+                for source in profile.get('summary_sources', []):
+                    self.assertTrue(source['label'].strip())
+                    self.assertTrue(source['url'].startswith('https://'), source['url'])
+                # A short profile (no dated entries) must still cite its summary.
+                self.assertTrue(profile['record'] or profile.get('summary_sources'))
+                for entry in profile['record']:
+                    self.assertTrue(entry['period'].strip())
+                    self.assertTrue(entry['what'].strip())
+                    self.assertTrue(entry['outcome'].strip())
+                    self.assertTrue(entry['sources'])
+                    for source in entry['sources']:
+                        self.assertTrue(source['label'].strip())
+                        self.assertTrue(source['url'].startswith('https://'), source['url'])
+
+    def test_aliases_are_unique_across_profiles(self):
+        seen = {}
+        for profile in self.data['profiles']:
+            for name in [profile['funder']] + profile.get('aliases', []):
+                key = ' '.join(name.split()).casefold()
+                self.assertNotIn(key, seen, f"{name} is in both {seen.get(key)} and {profile['funder']}")
+                seen[key] = profile['funder']
+
+    def test_lookup_ignores_case_and_spacing_and_hides_aliases(self):
+        profile = self.module.get_funder_profile('  The Dow  Chemical Company ')
+        self.assertEqual(profile['funder'], 'Dow Chemical')
+        self.assertNotIn('aliases', profile)
+        self.assertIsNone(self.module.get_funder_profile('Dow Corning Corporation'))
+
+    def test_company_search_returns_profile(self):
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+
+        factory = APIRequestFactory()
+        with patch.object(api_views, "ALL_COMPANY_NAMES", ["DuPont"]), \
+             patch.object(api_views, "ALL_COMPANY_NAME_LOOKUP", {"dupont": "DuPont"}), \
+             patch.object(api_views, "company_classification_records", {"DuPont": "Company"}), \
+             patch.object(api_views, "get_company_funding_rows", return_value=pd.DataFrame({"DOI": ["test"]})), \
+             patch.object(api_views, "show_company_connections", return_value={"Chemicals": []}), \
+             patch.object(api_views, "get_wikipedia_description_fundingsource", return_value=None), \
+             patch.object(api_views, "show_company_network_pyvis", return_value=True), \
+             patch.object(api_views, "load_graph_html", return_value="<html></html>"):
+            for mode in ("connections", "full", "graph"):
+                with self.subTest(mode=mode):
+                    request = factory.post(f"/api/companies/?mode={mode}", {"company": "dupont"}, format="json")
+                    response = api_views.CompanySearchAPI.as_view()(request)
+                    if mode == "graph":
+                        self.assertNotIn("profile", response.data)
+                    else:
+                        self.assertEqual(response.data["profile"]["funder"], "DuPont")
