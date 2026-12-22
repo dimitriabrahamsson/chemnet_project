@@ -1,0 +1,191 @@
+{
+  "policy_version": "2026-12-22",
+  "profiles": [
+    {
+      "funder": "Dow Chemical",
+      "aliases": [
+        "dow chemical company",
+        "the dow chemical company",
+        "dow"
+      ],
+      "summary": "Dow, based in Midland, Michigan, is one of the world's largest makers of plastics and industrial chemicals, and until 2019 of agricultural chemicals (Dow AgroSciences, now part of Corteva). The record below shows Dow paying penalties for withholding adverse-effect reports from EPA, over safety claims for a pesticide, and over payments to Indian officials who registered its pesticides. Dow's own records show early knowledge of reproductive and skin toxicity in products it made.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2007",
+          "what": "The SEC found that DE-Nocil, a Dow subsidiary in India, made about $200,000 in improper payments to Indian officials from 1996 to 2001. About $39,700 went to an official of India's Central Insecticides Board to speed the registration of three pesticides.",
+          "outcome": "Dow paid a $325,000 civil penalty, without admitting or denying the findings.",
+          "sources": [
+            {
+              "label": "SEC Litigation Release 20000 (2007)",
+              "url": "https://www.sec.gov/litigation/litreleases/2007/lr20000.htm"
+            }
+          ]
+        },
+        {
+          "period": "2003",
+          "what": "New York's Attorney General said Dow AgroSciences broke a 1994 agreement that barred it from advertising its pesticides as safe, through statements about Dursban (chlorpyrifos) such as \"no significant adverse health effects will likely result from exposures to Dursban.\"",
+          "outcome": "Under a consent order, Dow AgroSciences paid $2 million to New York. It said it disagreed with the Attorney General's position and admitted no wrongdoing.",
+          "sources": [
+            {
+              "label": "Dow AgroSciences release on the consent order, 15 Dec 2003",
+              "url": "https://seedquest.com/News/releases/2003/december/7265.htm"
+            },
+            {
+              "label": "CBS News, Dec 2003",
+              "url": "https://www.cbsnews.com/news/dow-to-pay-nyc-2m-for-faulty-ads"
+            }
+          ]
+        },
+        {
+          "period": "1995",
+          "what": "EPA found DowElanco (Dow's agricultural joint venture) had failed for about ten years to report adverse health effects of its pesticides, including chlorpyrifos. It reported 249 incidents late and did not report effects it learned of through injury claims and lawsuits. Reported effects included peripheral neuropathy, memory problems and a few birth defects.",
+          "outcome": "$732,000 penalty under FIFRA section 6(a)(2).",
+          "sources": [
+            {
+              "label": "EPA press release, May 1995",
+              "url": "https://www.epa.gov/archive/epapages/newsroom_archive/newsreleases/c242c22e55b84f5c8525644c005d4c85.html"
+            }
+          ]
+        },
+        {
+          "period": "1958–1977",
+          "what": "DBCP, a soil fumigant made by Dow and Shell, damaged rat testes in the companies' own 1958 studies. A 1958 Shell memo says Dow had \"similar data\" and was \"very upset by the effects noted on the testes.\" The label never warned of testicular harm. In 1977, half of 106 workers tested at Dow's Magnolia, Arkansas plant had low or no sperm counts.",
+          "outcome": "EPA suspended DBCP in 1977 and banned most uses in 1979. Thousands of Central American banana workers later sued; some cases settled.",
+          "sources": [
+            {
+              "label": "Bingham & Monforton, Late Lessons from Early Warnings II, ch. 9, European Environment Agency (2013)",
+              "url": "https://eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-9"
+            }
+          ]
+        },
+        {
+          "period": "1964–1968",
+          "what": "After 49 workers at Dow's 2,4,5-trichlorophenol plant (a herbicide ingredient later used in Agent Orange) developed chloracne, Dow traced it to dioxin (TCDD). Dow's toxicologist then arranged for dioxin to be applied to the skin of prisoner volunteers in tests run by Dr. Albert Kligman. In 1968, 8 of 10 subjects given the highest dose developed chloracne.",
+          "outcome": "Disclosed in sworn testimony by Dow's toxicologist to EPA in 1980.",
+          "sources": [
+            {
+              "label": "Direct testimony of V. K. Rowe, EPA FIFRA Docket 415, Oct 1980 (USDA National Agricultural Library)",
+              "url": "https://nal.usda.gov/sites/default/files/agent-orange/01025.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "DuPont",
+      "aliases": [
+        "e. i. du pont de nemours and company",
+        "e.i. du pont de nemours and company",
+        "e. i. dupont de nemours and company",
+        "dupont corporate remediation group",
+        "e.i. dupont canada co."
+      ],
+      "summary": "DuPont, founded in 1802 in Delaware, made Teflon and many other materials and chemicals. Its fluorochemicals business was spun off as Chemours in 2015, and its agriculture business became part of Corteva in 2019. The record shows DuPont held internal evidence of PFOA (C8) toxicity for decades without reporting it to EPA, which led to what was then the largest administrative penalty EPA had obtained.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2023",
+          "what": "A peer-reviewed analysis of DuPont and 3M internal documents found DuPont knew by 1961 that Teflon processing agents enlarged rat livers at low doses, and by 1970 that C8 was \"highly toxic when inhaled.\" In 1981 two of eight pregnancies among exposed DuPont workers ended in birth defects; the results were not published or shared with employees. In 1991 a draft DuPont press release said C8 had no known toxic effects at the levels detected.",
+          "outcome": "The authors conclude the companies delayed public awareness of PFAS toxicity.",
+          "sources": [
+            {
+              "label": "Gaber, Bero & Woodruff 2023, Annals of Global Health 89(1):37",
+              "url": "https://escholarship.org/content/qt8vb132s7/qt8vb132s7.pdf"
+            }
+          ]
+        },
+        {
+          "period": "2017",
+          "what": "About 3,550 personal-injury lawsuits over PFOA from DuPont's Washington Works plant in West Virginia were consolidated in federal court in Ohio.",
+          "outcome": "DuPont and Chemours settled for $670.7 million, denying wrongdoing.",
+          "sources": [
+            {
+              "label": "DuPont press release, Feb 2017",
+              "url": "https://www.dupont.com/news/dupont-reaches-global-settlement-of-multi-district-pfoa-litigation.html"
+            }
+          ]
+        },
+        {
+          "period": "2011–2012",
+          "what": "An independent science panel, set up under the settlement of a class action by residents near Washington Works, found a \"probable link\" between PFOA exposure and six diseases: kidney cancer, testicular cancer, thyroid disease, ulcerative colitis, high cholesterol and pregnancy-induced hypertension.",
+          "outcome": "The findings let class members bring personal-injury claims (see 2017).",
+          "sources": [
+            {
+              "label": "C8 Science Panel probable-link findings",
+              "url": "https://gc.nh.gov/statstudcomm/committees/1468/documents/C8%20Panel%20PFOA%20Probable%20Links.pdf"
+            }
+          ]
+        },
+        {
+          "period": "2005",
+          "what": "EPA found DuPont failed to report substantial-risk information about PFOA from as early as 1981 to 2004, covering human health, environmental contamination and animal toxicity.",
+          "outcome": "$10.25 million penalty, \"the largest civil administrative penalty EPA has ever obtained under any federal environmental statute\" at the time, plus $6.25 million in environmental projects.",
+          "sources": [
+            {
+              "label": "EPA press release, Dec 2005",
+              "url": "https://19january2021snapshot.epa.gov/enforcement/reference-news-release-epa-settles-pfoa-case-against-dupont-largest-environmental_.html"
+            }
+          ]
+        },
+        {
+          "period": "1924–1925",
+          "what": "DuPont made tetraethyl lead for leaded gasoline at its Deepwater, New Jersey plant, where workers died and hundreds were poisoned. After a 1925 Surgeon General's conference production was paused, then resumed. The follow-up federal studies never took place; the main later research was done by Robert Kehoe, who worked for the industry.",
+          "outcome": "Leaded gasoline stayed on the US market for decades.",
+          "sources": [
+            {
+              "label": "Rosner & Markowitz 1985, American Journal of Public Health 75(4):344",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1646253"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Chevron",
+      "aliases": [
+        "chevron corporation",
+        "chevron corp",
+        "chevron usa",
+        "chevron u.s.a. inc."
+      ],
+      "summary": "Chevron is one of the largest US oil and gas companies, and acquired Texaco in 2001. Its documented record on science is thinner than Dow's or DuPont's: the clearest item is a Chevron employee's place on the team that drafted a 1998 industry plan to promote uncertainty about climate science. The best-known case against it, in Ecuador, ended with US courts finding that the judgment against Chevron was obtained by fraud.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2012–2015",
+          "what": "A pipe in the crude unit of Chevron's Richmond, California refinery ruptured and caught fire on 6 August 2012, endangering 19 workers; more than 15,000 residents sought medical attention. The US Chemical Safety Board found Chevron \"did not effectively identify a likely piping damage mechanism and the possibility of catastrophic rupture.\"",
+          "outcome": "CSB final report approved January 2015, with recommendations on corporate safety oversight.",
+          "sources": [
+            {
+              "label": "US Chemical Safety Board, Jan 2015",
+              "url": "https://www.csb.gov/csb-board-approves-chevron-refinery-final-report-with-a-unanimous-vote/"
+            }
+          ]
+        },
+        {
+          "period": "2011–2016",
+          "what": "An Ecuadorian court ordered Chevron to pay about $8.6 billion for oil pollution in the Lago Agrio region, where Texaco operated before Chevron bought it. A US federal court then found the judgment was procured through bribery, coercion and fraud by the plaintiffs' lawyer, Steven Donziger.",
+          "outcome": "The Second Circuit affirmed in August 2016 and barred enforcement in the US. The courts did not decide whether Texaco caused the pollution; the trial court assumed there was pollution.",
+          "sources": [
+            {
+              "label": "Chevron Corp. v. Donziger, 2d Cir. 2016",
+              "url": "https://caselaw.findlaw.com/us-2nd-circuit/1745613.html"
+            }
+          ]
+        },
+        {
+          "period": "1998",
+          "what": "The American Petroleum Institute's \"Global Climate Science Communications Action Plan\" set out a campaign to have the public, media and industry leaders \"understand\" uncertainties in climate science, in order to oppose the Kyoto treaty. A Chevron Corp. employee, Sharon Kneiss, is listed on the team that drafted it, with Exxon and API staff.",
+          "outcome": "Internal industry document, leaked and published in 1998.",
+          "sources": [
+            {
+              "label": "API action plan, 3 April 1998 (scan)",
+              "url": "https://s3.documentcloud.org/documents/24445088/1998-api-global-climate-science-communications.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
