@@ -559,12 +559,12 @@ def resolve_pubchem_alias_to_known_chemical(chemical_name, known_chemical_names,
 #graphing funding source function to get category color
 def get_category_color(category):
     color_map = {
-        'Government': '#DD403A',      # Cinnabar
-        'University': '#7B4B94',      # Deep Lilac
-        'Foundation': '#B7E3CC',      # Celadon
-        'Company': '#7D82B8',         # Blue Gray
-        'Industry Nonprofit': '#3E4A89',  # Dark indigo, next to Company
-        'Unknown': '#FFC145'          # Gold
+        'Government': '#2F5D8C',      # Government blue
+        'University': '#6B4C9A',      # University purple
+        'Foundation': '#3E8E7E',      # Foundation teal
+        'Company': '#C8553D',         # Company red-orange
+        'Industry Nonprofit': '#E39B4B',  # Industry-funded nonprofit amber
+        'Unknown': '#A0A4AB'          # Unknown grey
       }
     return color_map.get(category, "#DDD6FE")
 
@@ -1159,14 +1159,14 @@ def inject_node_slider(html, center_node):
     Nodes are sorted by their edge weight to the center node; sliding left
     hides the weakest-connected nodes first.
     """
-    slider_html = '''    <div style="padding:8px 16px;background:#f8f9fa;border-radius:8px;margin:4px 0;">
-        <label style="font-size:13px;color:#555;font-weight:500;display:block;margin-bottom:4px;">
+    slider_html = '''    <div style="padding:10px 16px;background:#F7F5F0;border-radius:8px;margin:4px 0;font-family:Inter,Helvetica,Arial,sans-serif;">
+        <label style="font-size:13px;color:#14213D;font-weight:500;display:block;margin-bottom:6px;">
             Showing <strong id="slider-label">0 / 0</strong> nodes
             <span style="font-weight:normal;"> (sorted by connections)</span>
-            <div style="font-size:20px;color:#777;margin-top:4px;">Slide to show fewer nodes with more connections</div>
+            <div style="font-size:13px;font-weight:normal;color:#6B6E78;margin-top:2px;">Slide left to keep only the most connected</div>
                     </label>
         <input type="range" id="node-slider" min="1" max="1" value="1" step="1"
-               style="width:100%;cursor:pointer;accent-color:#007bff;display:block;">
+               style="width:100%;cursor:pointer;accent-color:#0F6E6E;display:block;">
     </div>
     '''
     slider_js = f'''<script type="text/javascript">
@@ -1500,13 +1500,13 @@ def _build_graph_study_panel_injection(
             transition: all 0.15s ease;
         }}
         .legend-filter-chip:hover {{
-            border-color: #94a3b8;
-            background: #f8fafc;
+            border-color: #A39E95;
+            background: #ffffff;
         }}
         .legend-filter-chip.active {{
-            border-color: #1d4ed8;
-            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
-            background: #eff6ff;
+            border-color: #14213D;
+            box-shadow: 0 0 0 1px #14213D;
+            background: #ffffff;
         }}
         .legend-dot {{
             width: 12px;
@@ -1589,12 +1589,12 @@ def _build_graph_study_panel_injection(
 
 def _build_funding_category_legend_html(title='Funding Source Categories:', interactive=False):
     category_items = [
-        ('Government', '#DD403A'),
-        ('University', '#7B4B94'),
-        ('Foundation', '#B7E3CC'),
-        ('Company', '#7D82B8'),
-        ('Industry-funded nonprofit', '#3E4A89'),
-        ('Not Recognized', '#FFC145'),
+        ('Government', '#2F5D8C'),
+        ('University', '#6B4C9A'),
+        ('Foundation', '#3E8E7E'),
+        ('Company', '#C8553D'),
+        ('Industry-funded nonprofit', '#E39B4B'),
+        ('Not Recognized', '#A0A4AB'),
     ]
 
     entries = []
@@ -1617,8 +1617,8 @@ def _build_funding_category_legend_html(title='Funding Source Categories:', inte
         reset_html = '<div><button type="button" class="legend-filter-reset" onclick="clearCategoryFilter()">Show all categories</button></div>'
 
     return (
-        '<div class="color-legend" style="flex: 1; padding: 10px; background: #f8f9fa; border-radius: 8px; margin-right: 10px;">'
-        f'<h4 style="margin-bottom: 10px; color: #333; font-size: 16px;">{title}</h4>'
+        '<div class="color-legend" style="flex: 1; padding: 10px; background: #F7F5F0; border-radius: 8px; margin-right: 10px;">'
+        f'<h4 style="margin: 0 0 10px; color: #14213D; font-size: 15px; font-weight: 600;">{title}</h4>'
         '<div style="display: flex; flex-wrap: wrap; gap: 8px 10px;">'
         + ''.join(entries) +
         '</div>' + reset_html +
@@ -2113,27 +2113,27 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
     color_legend = ""
     if category == 'Researchers':
         color_legend = """
-        <div class="color-legend" style="flex: 1; padding: 10px; background: #f8f9fa; border-radius: 8px; margin-right: 10px;">
+        <div class="color-legend" style="flex: 1; padding: 10px; background: #F7F5F0; border-radius: 8px; margin-right: 10px;">
             <h4 style="margin-bottom: 10px; color: #333; font-size: 16px;">Researcher Categories:</h4>
             <div style="display: flex; flex-wrap: wrap; gap: 12px;">
                 <div style="display: flex; align-items: center;">
-                    <div style="width: 16px; height: 16px; background: #DD403A; border-radius: 50%; margin-right: 8px;"></div>
+                    <div style="width: 16px; height: 16px; background: #2F5D8C; border-radius: 50%; margin-right: 8px;"></div>
                     <span style="font-size: 13px; color: #333;">Government</span>
                 </div>
                 <div style="display: flex; align-items: center;">
-                    <div style="width: 16px; height: 16px; background: #7B4B94; border-radius: 50%; margin-right: 8px;"></div>
+                    <div style="width: 16px; height: 16px; background: #6B4C9A; border-radius: 50%; margin-right: 8px;"></div>
                     <span style="font-size: 13px; color: #333;">University</span>
                 </div>
                 <div style="display: flex; align-items: center;">
-                    <div style="width: 16px; height: 16px; background: #B7E3CC; border-radius: 50%; margin-right: 8px;"></div>
+                    <div style="width: 16px; height: 16px; background: #3E8E7E; border-radius: 50%; margin-right: 8px;"></div>
                     <span style="font-size: 13px; color: #333;">Foundation</span>
                 </div>
                 <div style="display: flex; align-items: center;">
-                    <div style="width: 16px; height: 16px; background: #7D82B8; border-radius: 50%; margin-right: 8px;"></div>
+                    <div style="width: 16px; height: 16px; background: #C8553D; border-radius: 50%; margin-right: 8px;"></div>
                     <span style="font-size: 13px; color: #333;">Company</span>
                 </div>
                 <div style="display: flex; align-items: center;">
-                    <div style="width: 16px; height: 16px; background: #FFC145; border-radius: 50%; margin-right: 8px;"></div>
+                    <div style="width: 16px; height: 16px; background: #A0A4AB; border-radius: 50%; margin-right: 8px;"></div>
                     <span style="font-size: 13px; color: #333;">Not Recognized</span>
                 </div>
             </div>
@@ -2151,34 +2151,33 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
             flex: 0 0 auto;
             text-align: center;
             padding: 10px;
-            background: #f8f9fa;
+            background: #F7F5F0;
             border-radius: 8px;
             min-width:300px;
         }}
         .zoom-btn {{
-            padding: 10px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
             margin: 4px;
-            border: none;
+            border: 1px solid #D2CDC3;
             border-radius: 6px;
+            background: #ffffff;
+            color: #14213D;
             cursor: pointer;
-            font-weight: 500;
-            font-size: 14px;
-            transition: all 0.2s ease;
+            font: 500 14px Inter, Helvetica, Arial, sans-serif;
+            transition: border-color 0.15s ease, background 0.15s ease;
         }}
-        .zoom-btn:hover {{
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }}
-        .zoom-in {{ background: #007bff; color: white; }}
-        .zoom-out {{ background: #6c757d; color: white; }}
-        .zoom-reset {{ background: #28a745; color: white; }}
+        .zoom-btn:hover {{ border-color: #14213D; background: #F3F1EC; }}
+        .zoom-btn:focus-visible {{ outline: 2px solid #0F6E6E; outline-offset: 2px; }}
     </style>
     <div class="controls-container">
         {color_legend}
         <div class="zoom-controls">
-            <button class="zoom-btn zoom-in" onclick="zoomIn()">🔍+ Zoom In</button>
-            <button class="zoom-btn zoom-out" onclick="zoomOut()">🔍- Zoom Out</button>
-            <button class="zoom-btn zoom-reset" onclick="resetZoom()">🎯 Reset View</button>
+            <button class="zoom-btn zoom-in" onclick="zoomIn()" aria-label="Zoom in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom in</span></button>
+            <button class="zoom-btn zoom-out" onclick="zoomOut()" aria-label="Zoom out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom out</span></button>
+            <button class="zoom-btn zoom-reset" onclick="resetZoom()" aria-label="Reset view"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset view</span></button>
         </div>
     </div>
     """
@@ -2441,34 +2440,33 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
             flex: 0 0 auto;
             text-align: center;
             padding: 10px;
-            background: #f8f9fa;
+            background: #F7F5F0;
             border-radius: 8px;
             min-width:300px;
         }}
         .zoom-btn {{
-            padding: 10px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
             margin: 4px;
-            border: none;
+            border: 1px solid #D2CDC3;
             border-radius: 6px;
+            background: #ffffff;
+            color: #14213D;
             cursor: pointer;
-            font-weight: 500;
-            font-size: 14px;
-            transition: all 0.2s ease;
+            font: 500 14px Inter, Helvetica, Arial, sans-serif;
+            transition: border-color 0.15s ease, background 0.15s ease;
         }}
-        .zoom-btn:hover {{
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }}
-        .zoom-in {{ background: #007bff; color: white; }}
-        .zoom-out {{ background: #6c757d; color: white; }}
-        .zoom-reset {{ background: #28a745; color: white; }}
+        .zoom-btn:hover {{ border-color: #14213D; background: #F3F1EC; }}
+        .zoom-btn:focus-visible {{ outline: 2px solid #0F6E6E; outline-offset: 2px; }}
     </style>
     <div class="controls-container">
         {color_legend}
         <div class="zoom-controls">
-            <button class="zoom-btn zoom-in" onclick="zoomIn()">🔍+ Zoom In</button>
-            <button class="zoom-btn zoom-out" onclick="zoomOut()">🔍- Zoom Out</button>
-            <button class="zoom-btn zoom-reset" onclick="resetZoom()">🎯 Reset View</button>
+            <button class="zoom-btn zoom-in" onclick="zoomIn()" aria-label="Zoom in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom in</span></button>
+            <button class="zoom-btn zoom-out" onclick="zoomOut()" aria-label="Zoom out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom out</span></button>
+            <button class="zoom-btn zoom-reset" onclick="resetZoom()" aria-label="Reset view"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset view</span></button>
         </div>
     </div>
     """
@@ -2637,34 +2635,33 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
             flex: 0 0 auto;
             text-align: center;
             padding: 10px;
-            background: #f8f9fa;
+            background: #F7F5F0;
             border-radius: 8px;
             min-width:300px;
         }}
         .zoom-btn {{
-            padding: 10px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
             margin: 4px;
-            border: none;
+            border: 1px solid #D2CDC3;
             border-radius: 6px;
+            background: #ffffff;
+            color: #14213D;
             cursor: pointer;
-            font-weight: 500;
-            font-size: 14px;
-            transition: all 0.2s ease;
+            font: 500 14px Inter, Helvetica, Arial, sans-serif;
+            transition: border-color 0.15s ease, background 0.15s ease;
         }}
-        .zoom-btn:hover {{
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }}
-        .zoom-in {{ background: #007bff; color: white; }}
-        .zoom-out {{ background: #6c757d; color: white; }}
-        .zoom-reset {{ background: #28a745; color: white; }}
+        .zoom-btn:hover {{ border-color: #14213D; background: #F3F1EC; }}
+        .zoom-btn:focus-visible {{ outline: 2px solid #0F6E6E; outline-offset: 2px; }}
     </style>
     <div class="controls-container">
         {color_legend}
         <div class="zoom-controls">
-            <button class="zoom-btn zoom-in" onclick="zoomIn()">🔍+ Zoom In</button>
-            <button class="zoom-btn zoom-out" onclick="zoomOut()">🔍- Zoom Out</button>
-            <button class="zoom-btn zoom-reset" onclick="resetZoom()">🎯 Reset View</button>
+            <button class="zoom-btn zoom-in" onclick="zoomIn()" aria-label="Zoom in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom in</span></button>
+            <button class="zoom-btn zoom-out" onclick="zoomOut()" aria-label="Zoom out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom out</span></button>
+            <button class="zoom-btn zoom-reset" onclick="resetZoom()" aria-label="Reset view"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset view</span></button>
         </div>
     </div>
     """
@@ -2824,27 +2821,27 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
         color_legend = _build_funding_category_legend_html(interactive=True)
     elif category_key == 'collaborators':
         color_legend = """
-            <div class="color-legend" style="flex: 1; padding: 10px; background: #f8f9fa; border-radius: 8px; margin-right: 10px;">
+            <div class="color-legend" style="flex: 1; padding: 10px; background: #F7F5F0; border-radius: 8px; margin-right: 10px;">
                 <h4 style="margin-bottom: 10px; color: #333; font-size: 16px;">Collaborator Categories:</h4>
                 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
                     <div style="display: flex; align-items: center;">
-                        <div style="width: 16px; height: 16px; background: #DD403A; border-radius: 50%; margin-right: 8px;"></div>
+                        <div style="width: 16px; height: 16px; background: #2F5D8C; border-radius: 50%; margin-right: 8px;"></div>
                         <span style="font-size: 13px; color: #333;">Government</span>
                     </div>
                     <div style="display: flex; align-items: center;">
-                        <div style="width: 16px; height: 16px; background: #7B4B94; border-radius: 50%; margin-right: 8px;"></div>
+                        <div style="width: 16px; height: 16px; background: #6B4C9A; border-radius: 50%; margin-right: 8px;"></div>
                         <span style="font-size: 13px; color: #333;">University</span>
                     </div>
                     <div style="display: flex; align-items: center;">
-                        <div style="width: 16px; height: 16px; background: #B7E3CC; border-radius: 50%; margin-right: 8px;"></div>
+                        <div style="width: 16px; height: 16px; background: #3E8E7E; border-radius: 50%; margin-right: 8px;"></div>
                         <span style="font-size: 13px; color: #333;">Foundation</span>
                     </div>
                     <div style="display: flex; align-items: center;">
-                        <div style="width: 16px; height: 16px; background: #7D82B8; border-radius: 50%; margin-right: 8px;"></div>
+                        <div style="width: 16px; height: 16px; background: #C8553D; border-radius: 50%; margin-right: 8px;"></div>
                         <span style="font-size: 13px; color: #333;">Company</span>
                     </div>
                     <div style="display: flex; align-items: center;">
-                        <div style="width: 16px; height: 16px; background: #FFC145; border-radius: 50%; margin-right: 8px;"></div>
+                        <div style="width: 16px; height: 16px; background: #A0A4AB; border-radius: 50%; margin-right: 8px;"></div>
                         <span style="font-size: 13px; color: #333;">Not Recognized</span>
                     </div>
                 </div>
@@ -2862,33 +2859,32 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
             margin: 10px 0;
             text-align: center;
             padding: 10px;
-            background: #f8f9fa;
+            background: #F7F5F0;
             border-radius: 8px;
         }}
         .zoom-btn {{
-            padding: 10px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
             margin: 4px;
-            border: none;
+            border: 1px solid #D2CDC3;
             border-radius: 6px;
+            background: #ffffff;
+            color: #14213D;
             cursor: pointer;
-            font-weight: 500;
-            font-size: 14px;
-            transition: all 0.2s ease;
+            font: 500 14px Inter, Helvetica, Arial, sans-serif;
+            transition: border-color 0.15s ease, background 0.15s ease;
         }}
-        .zoom-btn:hover {{
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }}
-        .zoom-in {{ background: #007bff; color: white; }}
-        .zoom-out {{ background: #6c757d; color: white; }}
-        .zoom-reset {{ background: #28a745; color: white; }}
+        .zoom-btn:hover {{ border-color: #14213D; background: #F3F1EC; }}
+        .zoom-btn:focus-visible {{ outline: 2px solid #0F6E6E; outline-offset: 2px; }}
     </style>
     <div class="controls-container">
         {color_legend}
         <div class="zoom-controls">
-            <button class="zoom-btn zoom-in" onclick="zoomIn()">🔍+ Zoom In</button>
-            <button class="zoom-btn zoom-out" onclick="zoomOut()">🔍- Zoom Out</button>
-            <button class="zoom-btn zoom-reset" onclick="resetZoom()">🎯 Reset View</button>
+            <button class="zoom-btn zoom-in" onclick="zoomIn()" aria-label="Zoom in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom in</span></button>
+            <button class="zoom-btn zoom-out" onclick="zoomOut()" aria-label="Zoom out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom out</span></button>
+            <button class="zoom-btn zoom-reset" onclick="resetZoom()" aria-label="Reset view"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset view</span></button>
         </div>
     </div>
     """
