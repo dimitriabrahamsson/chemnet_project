@@ -52,8 +52,15 @@ from .utils.author_matching import author_rows, count_author_studies
 from .utils.researcher_names import matching_names, name_readings
 from .utils.display_case import CaseInsensitiveDict, unify_case
 from .utils.substring_index import casefold_text, count_studies_containing, rows_containing
-from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text, refresh_funder_categories
-from .utils.funder_rules import fill_unknown_categories
+from .utils.funder_aliases import (
+    canonicalize_classified_funders,
+    canonicalize_funding_text,
+    inherit_merged_categories,
+    merge_funder_variants,
+    refresh_funder_categories,
+    resolve_us_epa,
+)
+from .utils.funder_rules import classify_by_name, fill_unknown_categories
 from .utils.graph_style import style_network
 from .utils.derived_tables import build_all as build_derived_tables, merge_university_rows, with_collaborators
 from .utils.chemical_matching import (
@@ -256,8 +263,16 @@ for column in _CASEFOLDED_COLUMNS + _CASED_COLUMNS:
 for column in ('Authors', 'Affiliations', 'Funding Sources'):
     main[column] = unify_case(main[column], column)
 
-# Merge NSF divisions etc. into their parent funder (see utils/funder_aliases.py).
+# Merge NSF divisions into NSF, spellings of one funder into its most used
+# spelling, and hand-checked duplicates (see utils/funder_aliases.py and
+# utils/funder_merges.py).
+merge_funder_variants(main['Funding Sources'])
 main['Funding Sources'] = main['Funding Sources'].map(canonicalize_funding_text)
+# A bare "Environmental Protection Agency" is the U.S. EPA unless no author is in the US.
+main['Funding Sources'] = [
+    resolve_us_epa(text, affiliations)
+    for text, affiliations in zip(main['Funding Sources'], main['Affiliations'])
+]
 
 # Parse each study's chemical list once so lookups match whole entries.
 main = add_chemical_tokens(main)
@@ -3224,6 +3239,11 @@ if isinstance(company_classification_dict, CaseInsensitiveDict):
         {name.strip() for text in main['Funding Sources'].dropna() for name in str(text).split(';')},
     )
     print(f"Categorized {_filled} more funders by name")
+    # A merged funder takes the category of the spellings it absorbed.
+    _inherited = inherit_merged_categories(
+        company_classification_dict, company_classification_records, classify_by_name,
+    )
+    print(f"Categorized {_inherited} merged funders from their other spellings")
 
 # The funder lists above were built by the pipeline with the categories of
 # that time; label them with the current classifications.

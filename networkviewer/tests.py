@@ -280,6 +280,14 @@ class LiveFundingTableTests(TestCase):
 
 
 class FunderAliasTests(TestCase):
+    def setUp(self):
+        # Test the NSF rules alone, without the spellings learned from the data.
+        from unittest import mock
+        from networkviewer.utils import funder_aliases
+        patcher = mock.patch.dict(funder_aliases._PREFERRED, clear=True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_nsf_divisions_merge_into_nsf_once_per_study(self):
         from networkviewer.utils.funder_aliases import canonicalize_funding_text
 
@@ -306,7 +314,7 @@ class FunderAliasTests(TestCase):
         ]
         self.assertEqual(
             canonicalize_classified_funders(items),
-            ["National Science Foundation [Government]", "shell [Company]"],
+            ["National Science Foundation [Government]", "Shell [Company]"],
         )
 
     def test_funder_lists_use_current_classifications(self):
@@ -317,6 +325,95 @@ class FunderAliasTests(TestCase):
             refresh_funder_categories(items, {"health effects institute": "Industry Nonprofit"}),
             ["health effects institute [Industry Nonprofit]", "mystery fund [Unknown]"],
         )
+
+
+class FunderMergeTests(TestCase):
+    def setUp(self):
+        # Keep the spellings learned from the loaded data intact for other tests.
+        from unittest import mock
+        from networkviewer.utils import funder_aliases
+        for patcher in (mock.patch.dict(funder_aliases._PREFERRED), mock.patch.dict(funder_aliases._MEMBERS)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def test_spelling_variants_share_a_key(self):
+        from networkviewer.utils.funder_aliases import name_key
+
+        self.assertEqual(name_key('The Dow Chemical Company'), name_key('Dow Chemical Company'))
+        self.assertEqual(name_key('Total S.A.'), name_key('Total'))
+        self.assertEqual(
+            name_key('Department for Environment, Food and Rural Affairs (Defra)'),
+            name_key('Department for Environment, Food and Rural Affairs'),
+        )
+        self.assertEqual(name_key('Hydro-Québec'), name_key('Hydro-Quebec'))
+        self.assertEqual(name_key('Procter & Gamble'), name_key('Procter and Gamble'))
+
+    def test_different_funders_keep_different_keys(self):
+        from networkviewer.utils.funder_aliases import name_key
+
+        pairs = [
+            ('Ministry of Environment', 'Ministry of the Environment'),
+            ('Natural Resources Canada', 'Canadian Natural Resources Limited'),
+            ('Southern Marine Science and Engineering Guangdong Laboratory (Zhuhai)',
+             'Southern Marine Science and Engineering Guangdong Laboratory (Guangzhou)'),
+            ('Merck', 'Merck KGaA'),
+        ]
+        for a, b in pairs:
+            self.assertNotEqual(name_key(a), name_key(b), (a, b))
+
+    def test_studies_show_the_most_used_spelling_once(self):
+        from networkviewer.utils.funder_aliases import canonicalize_funding_text, merge_funder_variants
+
+        texts = [
+            'Dow Chemical Company; National Science Foundation',
+            'Dow Chemical Company',
+            'The Dow Chemical Company; Dow Chemical Company',
+        ]
+        merge_funder_variants(texts)
+        self.assertEqual(canonicalize_funding_text(texts[2]), 'Dow Chemical Company')
+
+    def test_hand_checked_merges(self):
+        from networkviewer.utils.funder_aliases import canonical_funder
+
+        self.assertEqual(canonical_funder('ExxonMobil Research and Engineering Company'), 'Exxon Mobil Corporation')
+        self.assertEqual(canonical_funder('Statoil'), 'Equinor')
+        self.assertEqual(canonical_funder('Total S.A.'), 'TotalEnergies')
+        # Corporate foundations stay separate from their company.
+        self.assertEqual(canonical_funder('ExxonMobil Foundation'), 'ExxonMobil Foundation')
+        self.assertEqual(canonical_funder('Dow Corning Corporation'), 'Dow Corning Corporation')
+
+    def test_hand_merge_lists_have_no_conflicts(self):
+        from networkviewer.utils.funder_aliases import name_key
+        from networkviewer.utils.funder_merges import FUNDER_MERGES
+
+        seen = {}
+        for canonical, variants in FUNDER_MERGES.items():
+            for name in (canonical,) + tuple(variants):
+                key = name_key(name)
+                self.assertIn(seen.setdefault(key, canonical), (canonical,), name)
+
+    def test_bare_epa_is_us_epa_unless_no_us_author(self):
+        from networkviewer.utils.funder_aliases import resolve_us_epa
+
+        us = 'Dept. of Civil Engineering, University of Minnesota, Minneapolis, Minnesota 55455'
+        irish = 'Ryan Institute, National University of Ireland Galway, Ireland'
+        self.assertEqual(resolve_us_epa('Environmental Protection Agency; NSF', us),
+                         'U.S. Environmental Protection Agency; NSF')
+        self.assertEqual(resolve_us_epa('Environmental Protection Agency', 'Not Found | Not Found'),
+                         'U.S. Environmental Protection Agency')
+        self.assertEqual(resolve_us_epa('Environmental Protection Agency', irish), 'Environmental Protection Agency')
+        self.assertEqual(resolve_us_epa('California Environmental Protection Agency', us),
+                         'California Environmental Protection Agency')
+
+    def test_merged_funder_inherits_category(self):
+        from networkviewer.utils.funder_aliases import inherit_merged_categories, merge_funder_variants
+
+        merge_funder_variants(['Total; Statoil', 'Total S.A.'])
+        categories = {'Total': 'Company', 'Statoil': 'Company'}
+        records = {}
+        self.assertEqual(inherit_merged_categories(categories, records), 2)
+        self.assertEqual(categories['TotalEnergies'], 'Company')
+        self.assertEqual(records['Equinor'], 'Company')
 
 
 class GraphStyleTests(TestCase):
