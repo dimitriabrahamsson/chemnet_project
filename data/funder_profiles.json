@@ -547,7 +547,7 @@
     {
       "funder": "Energy Biosciences Institute",
       "aliases": [],
-      "summary": "The EBI was created in 2007 with $500 million from BP over ten years ($50 million a year), shared by UC Berkeley, the University of Illinois and Lawrence Berkeley National Laboratory. About $35 million a year went to open academic research published in journals; about $15 million went to a separate, confidential BP research unit housed on the campuses, staffed only by BP and owned by BP. BP appointed four of the eight members of the board governing the open research and received a royalty-free licence to inventions in the energy field. This review found no court, agency or peer-reviewed finding of interference with EBI research. For BP's own record, see the BP entry in the Gulf of Mexico Research Initiative profile.",
+      "summary": "The EBI was created in 2007 with $500 million from BP over ten years ($50 million a year), shared by UC Berkeley, the University of Illinois and Lawrence Berkeley National Laboratory. About $35 million a year went to open academic research published in journals; about $15 million went to a separate, confidential BP research unit housed on the campuses, staffed only by BP and owned by BP. BP appointed four of the eight members of the board governing the open research and received a royalty-free licence to inventions in the energy field. This review found no court, agency or peer-reviewed finding of interference with EBI research. For BP's own record, see BP's profile.",
       "last_reviewed": "2026-12-22",
       "record": [],
       "summary_sources": [
@@ -660,6 +660,232 @@
         {
           "label": "IMI2 final evaluation, European Commission",
           "url": "https://www.ihi.europa.eu/sites/default/files/uploads/Documents/About/Reports/Evaluation_IMI2final_IHImidterm.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "BP",
+      "aliases": [
+        "bp global",
+        "bp international",
+        "bp p.l.c."
+      ],
+      "summary": "BP is a British oil and gas company. It funded two large research programs whose studies appear on this site: the Gulf of Mexico Research Initiative ($500 million after the 2010 Deepwater Horizon spill) and the Energy Biosciences Institute. Its own record includes criminal pleas for the Deepwater Horizon spill, including lying to Congress about the oil flow rate, and for a fatal refinery explosion and an Alaska pipeline leak.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2010–2016",
+          "what": "The Macondo well blowout of 20 April 2010 caused the Deepwater Horizon spill in the Gulf of Mexico. The US and the Gulf states sued BP under the Clean Water Act and other laws.",
+          "outcome": "A court-entered consent decree (April 2016): a $5.5 billion Clean Water Act penalty, $8.1 billion for natural resource damage, up to $700 million more for unknown injuries and $600 million for other claims, together more than $20 billion.",
+          "sources": [
+            {
+              "label": "US Department of Justice, Deepwater Horizon",
+              "url": "https://www.justice.gov/enrd/deepwater-horizon"
+            }
+          ]
+        },
+        {
+          "period": "2013",
+          "what": "BP pleaded guilty to 14 criminal counts over the spill, including obstruction of Congress. It admitted that a senior executive gave Congress false information and manipulated internal estimates to understate the oil flow rate: BP said 5,000 barrels a day, while a government group later found more than 60,000.",
+          "outcome": "$4 billion in criminal fines and penalties.",
+          "sources": [
+            {
+              "label": "US Department of Justice, Jan 2013",
+              "url": "https://www.justice.gov/opa/pr/bp-exploration-and-production-inc-pleads-guilty-sentencedto-pay-record-4-billion-crimes"
+            }
+          ]
+        },
+        {
+          "period": "2005–2007",
+          "what": "An explosion at BP's Texas City refinery on 23 March 2005 killed 15 contract workers and injured more than 170. In 2006 BP's Alaska unit's pipeline leaked more than 200,000 gallons of oil at Prudhoe Bay.",
+          "outcome": "BP Products North America pleaded guilty to a felony Clean Air Act violation ($50 million fine); BP Exploration (Alaska) pleaded guilty to a Clean Water Act violation ($20 million in fine, restitution and payments).",
+          "sources": [
+            {
+              "label": "US Department of Justice, 25 Oct 2007",
+              "url": "https://www.cftc.gov/sites/default/files/idc/groups/public/@newsroom/documents/file/pr5405-07_prdoj.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Water Corporation of Western Australia",
+      "aliases": [
+        "water corporation"
+      ],
+      "summary": "The Water Corporation supplies water, sewerage and drainage across Western Australia. It is a state-owned corporation: all its shares are held by the state's water minister, who appoints its board and approves its plans. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Water Corporation Act 1995 (WA)",
+          "url": "https://legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_5897.htm/$FILE/Water%20Corporation%20Act%201995%20-%20[02-d0-03].html?OpenElement="
+        }
+      ]
+    },
+    {
+      "funder": "Suncor Energy",
+      "aliases": [
+        "suncor energy inc.",
+        "suncor energy inc",
+        "suncor"
+      ],
+      "summary": "Suncor is a Canadian oil company and one of the largest oil sands producers. The one conviction this review could confirm from a regulator's own record is an offshore safety case; Alberta environmental fines against Suncor were found only in news reports and are not listed.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2019–2024",
+          "what": "A worker was injured falling from a ladder during gas testing on the Terra Nova production vessel off Newfoundland in December 2019. Suncor did not take all reasonable measures to protect its employees and did not ensure workers in a confined space wore a harness tied to a lifeline.",
+          "outcome": "Suncor pleaded guilty to two charges in September 2024: $90,000 in fines and $20,000 to a college health and safety program.",
+          "sources": [
+            {
+              "label": "Canada-Newfoundland and Labrador Offshore Energy Regulator, Sep 2024",
+              "url": "https://www.cnloer.ca/news/suncor-energy-inc-pleads-guilty-to-offences/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Canadian Natural Resources Limited",
+      "aliases": [
+        "canadian natural resources",
+        "cnrl"
+      ],
+      "summary": "Canadian Natural Resources (CNRL) is one of Canada's largest oil and gas producers, with oil sands mines and in-situ operations in Alberta. Regulators have penalised it for an oil spill into a creek and for birds killed by bitumen.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2022–2024",
+          "what": "Between May and August 2022, CNRL failed to prevent a hazardous substance containing bitumen from contacting birds and other wildlife, and birds died.",
+          "outcome": "The Alberta Energy Regulator imposed a $278,000 administrative penalty in July 2024.",
+          "sources": [
+            {
+              "label": "Alberta Energy Regulator, 15 Jul 2024",
+              "url": "https://www.aer.ca/about-aer/media-centre/news-releases/news-release-2024-07-15"
+            }
+          ]
+        },
+        {
+          "period": "2010–2015",
+          "what": "About 6,000 litres of crude oil spilled at a CNRL site near Spirit River, Alberta, in May 2010; about 750 litres reached Sneddon Creek, a tributary of the Peace River. Valves had been left open and procedures not followed.",
+          "outcome": "CNRL pleaded guilty under the Fisheries Act in March 2015: $125,000, mostly to the Environmental Damages Fund.",
+          "sources": [
+            {
+              "label": "Environment Canada, Mar 2015",
+              "url": "https://www.canada.ca/en/environment-climate-change/services/environmental-enforcement/notifications/canadian-natural-resources-penalty-spill.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Syngenta",
+      "aliases": [
+        "syngenta international",
+        "syngenta crop protection",
+        "syngenta seeds"
+      ],
+      "summary": "Syngenta is a Swiss-based agrochemical and seed company, owned since 2017 by ChemChina, that makes the herbicides atrazine and paraquat. A peer-reviewed account based on company documents obtained in litigation describes Syngenta campaigning against a scientist whose research found atrazine harmed frogs. The US EPA penalised it over pesticide exposure of farm workers in Hawaii.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2021",
+          "what": "A review in a peer-reviewed journal describes subpoenaed Syngenta documents setting out plans against biologist Tyrone Hayes, whose work found atrazine harmed amphibians. They included buying his name as an internet search term, a list of 130 people and groups it could recruit as experts without disclosing ties, and asking journals to retract. The review also reports that Syngenta and its contractor EcoRisk blocked Hayes from publishing results of the work they funded.",
+          "outcome": "Peer-reviewed. The author was himself involved in the atrazine research and EPA panel he describes.",
+          "sources": [
+            {
+              "label": "Rohr 2021, Environmental Toxicology and Chemistry 40(6):1544",
+              "url": "https://academic.oup.com/etc/article/40/6/1544/7734283"
+            }
+          ]
+        },
+        {
+          "period": "2018",
+          "what": "In two incidents at Syngenta's Kekaha farm on Kauai, workers were not warned to stay out of recently treated fields and were exposed to pesticides and hospitalised. EPA also found inadequate decontamination supplies and transport to medical care.",
+          "outcome": "$150,000 civil penalty and $400,000 for farmworker-safety training.",
+          "sources": [
+            {
+              "label": "US EPA, 12 Feb 2018",
+              "url": "https://www.epa.gov/archive/epa/newsreleases/epa-reaches-agreement-syngenta-farmworker-safety-violations-kauai.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Steel Foundation for Environmental Protection Technology",
+      "aliases": [],
+      "summary": "The Steel Foundation for Environmental Protection Technology is a Japanese public-interest foundation that funds university research on environmental technology for steelmaking, with grants of up to ¥1.5 million per project. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Nagoya University grant notice, 2025",
+          "url": "https://jigyoka.aip.nagoya-u.ac.jp/contents/6932.html"
+        }
+      ]
+    },
+    {
+      "funder": "Nickel Producers Environmental Research Association",
+      "aliases": [
+        "nipera",
+        "nipera inc."
+      ],
+      "summary": "NiPERA was set up in 1980 by nickel refinery physicians and safety officers to study workplace health effects of nickel, and since 2004 has been the independently incorporated science division of the Nickel Institute, the industry's association. It sponsored a 1990 study of about 80,000 workers that found more than one form of nickel causes lung and nasal cancer. It led the drafting of the EU risk assessment for nickel, and the Nickel Institute runs the consortia that registered nickel substances under REACH. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Nickel Institute, NiPERA 1980–2020",
+          "url": "https://nickelinstitute.org/en/science/nipera-1980-2020/"
+        }
+      ]
+    },
+    {
+      "funder": "International Zinc Association",
+      "aliases": [],
+      "summary": "The IZA was formed in 1991 by 18 zinc companies to grow and protect the global markets for zinc; member fees fund under half its programs. By its own account in its 2016 annual report, it successfully fought the European zinc risk assessment, partly by developing new scientific tools, and its technical and advocacy work kept zinc off the first update of the EU Water Framework Directive's priority substances list. It is secretariat of the REACH Zinc Consortium of almost 100 companies and drafted their registration files. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "IZA Annual Report 2016",
+          "url": "https://latiza.zinc.org/wp-content/uploads/sites/10/2016/11/2016_IZA_AR_VFinal3.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "International Copper Association",
+      "aliases": [
+        "copper alliance"
+      ],
+      "summary": "The ICA is the copper industry's international association; its 31 members at the end of 2020 included miners and refiners such as Codelco, Freeport-McMoRan and Rio Tinto. It runs market-development programs, funds health and environment research, and worked on the industry's response to EU REACH and on keeping copper eligible for EU emissions-trading compensation. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "ICA Annual Report 2020",
+          "url": "https://internationalcopper.org/wp-content/uploads/2021/04/ICA-AnnualReport2020-Final-SinglePages.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "Google",
+      "aliases": [
+        "google llc"
+      ],
+      "summary": "Google is a US technology company (part of Alphabet). Courts and regulators have found it abused or illegally kept dominant positions: the European Commission fined it €4.34 billion in 2018 over Android, and a US federal court found in 2024 that it illegally maintained monopolies in general search and search text advertising. This review found no court, agency or peer-reviewed finding about its influence on science.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "European Commission, 18 Jul 2018",
+          "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_18_4581/IP_18_4581_EN.pdf"
+        },
+        {
+          "label": "United States v. Google, D.D.C.",
+          "url": "https://www.courtlistener.com/opinion/10748434/united-states-of-america-v-google-llc/"
         }
       ]
     }
