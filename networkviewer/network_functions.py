@@ -49,7 +49,8 @@ from chemnet_data_pipeline.classification import (
 from chemnet_data_pipeline.classification_updates import classification_category
 from .utils.data_info import record_data_source
 from .utils.author_matching import author_rows, count_author_studies
-from .utils.substring_index import count_studies_containing, rows_containing
+from .utils.display_case import CaseInsensitiveDict, unify_case
+from .utils.substring_index import casefold_text, count_studies_containing, rows_containing
 from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text, refresh_funder_categories
 from .utils.graph_style import style_network
 from .utils.derived_tables import build_all as build_derived_tables, merge_university_rows, with_collaborators
@@ -73,6 +74,12 @@ def normalize_dataframe_string_value(value):
 
     cleaned = re.sub(r'\s+', ' ', value.strip())
     return cleaned.casefold() if cleaned else cleaned
+
+
+def collapse_whitespace(value):
+    if not isinstance(value, str):
+        return value
+    return re.sub(r'\s+', ' ', value.strip())
 
 
 def normalize_dataframe_text_columns(df, columns):
@@ -229,15 +236,23 @@ MAIN_CSV_URL = os.environ.get(
     "https://ucsf.box.com/shared/static/7qewv44vv8hntoesleo7q5d04zwlu6of.csv",
 )
 main = load_remote_csv(MAIN_CSV_URL, 'main.csv')
-main = normalize_dataframe_text_columns(
-    main,
-    ['Title', 'Authors', 'Affiliations', 'Funding Sources', 'Chemicals with InChIKey', 'Chemicals Mentioned', 'Abstract']
-)
+# Chemical names are matched as lower-case text; names of people, places and
+# funders keep their capitalization (see utils/display_case.py) and are
+# matched with casefold_text instead.
+_CASEFOLDED_COLUMNS = ['Chemicals with InChIKey', 'Chemicals Mentioned']
+_CASED_COLUMNS = ['Title', 'Authors', 'Affiliations', 'Funding Sources', 'Abstract']
+main = normalize_dataframe_text_columns(main, _CASEFOLDED_COLUMNS)
 main = main.dropna(subset=['Authors'])
 
-for column in ['Title', 'Authors', 'Affiliations', 'Funding Sources', 'Chemicals with InChIKey', 'Chemicals Mentioned', 'Abstract']:
+for column in _CASEFOLDED_COLUMNS + _CASED_COLUMNS:
     if column in main.columns:
-        main[column] = main[column].fillna('').map(lambda value: normalize_dataframe_string_value(value) if isinstance(value, str) else value)
+        main[column] = main[column].fillna('')
+        if column in _CASEFOLDED_COLUMNS:
+            main[column] = main[column].map(normalize_dataframe_string_value)
+        else:
+            main[column] = main[column].map(collapse_whitespace)
+for column in ('Authors', 'Affiliations', 'Funding Sources'):
+    main[column] = unify_case(main[column], column)
 
 # Merge NSF divisions etc. into their parent funder (see utils/funder_aliases.py).
 main['Funding Sources'] = main['Funding Sources'].map(canonicalize_funding_text)
@@ -1613,23 +1628,18 @@ def get_company_funding_rows(company_name):
     return main[funding_source_match_mask(main['Funding Sources'], company_name)]
 
 
-def _lower_text(value):
-    """Lower-case a cell for case-insensitive search; missing cells match nothing."""
-    return value.lower() if isinstance(value, str) else ''
-
-
 def get_university_rows(university):
-    return rows_containing(main, 'Affiliations', university, normalize=_lower_text)
+    return rows_containing(main, 'Affiliations', university, normalize=casefold_text)
 
 
 def get_university_profile(university):
     """One row of chemicals and funders for every affiliation naming ``university``.
 
-    Affiliations are stored as full lower-case strings, so a name such as
+    Affiliations are stored as full address strings, so a name such as
     "University of Chicago" matches every department and address that
     contains it, case ignored.
     """
-    matches = rows_containing(comparing_unis, 'University', university, normalize=_lower_text)
+    matches = rows_containing(comparing_unis, 'University', university, normalize=casefold_text)
     return merge_university_rows(matches, university)
 
 
@@ -1861,7 +1871,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                     affiliation = node.get('title', '')  # Full affiliation is in title
                     if affiliation:
                         # Count studies mentioning this affiliation
-                        study_count = count_studies_containing(company_funding_rows, 'Affiliations', affiliation)
+                        study_count = count_studies_containing(company_funding_rows, 'Affiliations', affiliation, normalize=casefold_text)
                         
                         study_counts[node['id']] = study_count
                         net.add_edge(
@@ -1912,7 +1922,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                     net.add_node(affil, label=short_label, title=affil, color='lightblue',shape='ellipse',size=15)
                 
                 # REPLACE affiliation counting with study counting
-                study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil)
+                study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil, normalize=casefold_text)
                 
                 net.add_edge(
                     country, 
@@ -1934,7 +1944,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                 university = node.get('title', '')  # University name is in title
                 if university:
                     # Count studies mentioning this university
-                    study_count = count_studies_containing(company_funding_rows, 'Affiliations', university)
+                    study_count = count_studies_containing(company_funding_rows, 'Affiliations', university, normalize=casefold_text)
                     
                     study_counts[node['id']] = study_count
                     net.add_edge(
@@ -1970,7 +1980,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
                 researcher = node.get('label', '')  # Researcher name is the label
                 if researcher:
                     # Count studies mentioning this researcher
-                    study_count = count_studies_containing(company_funding_rows, 'Authors', researcher)
+                    study_count = count_studies_containing(company_funding_rows, 'Authors', researcher, normalize=casefold_text)
                     
                     study_counts[node['id']] = study_count
                     net.add_edge(
@@ -2035,7 +2045,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
             # Map studies for affiliation nodes (use full affiliation string as key)
             for affil in affiliations:
                 affil_str = str(affil)
-                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str, normalize=_lower_text)
+                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str, normalize=casefold_text)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[affil_str] = study_info
 
@@ -2043,18 +2053,18 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
             # Optionally, map studies for country nodes (use country name as key)
             for country in countries:
                 country_str = str(country)
-                studies = rows_containing(company_funding_rows, 'Affiliations', country_str, normalize=_lower_text)
+                studies = rows_containing(company_funding_rows, 'Affiliations', country_str, normalize=casefold_text)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[country_str] = study_info
         else:
             for affil in data:
                 affil_str = str(affil)
-                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str, normalize=_lower_text)
+                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str, normalize=casefold_text)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[affil_str] = study_info
     elif category =='Universities':
         for uni in data:
-            studies = rows_containing(company_funding_rows, 'Affiliations', uni, normalize=_lower_text)
+            studies = rows_containing(company_funding_rows, 'Affiliations', uni, normalize=casefold_text)
             study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
             company_study_map[uni] = study_info
     elif category == 'Researchers':
@@ -2321,7 +2331,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
                 company = node['id']  # Company name is in title
                 if company:
                     # Count studies mentioning this company at this university
-                    study_count = count_studies_containing(uni_rows, 'Funding Sources', company)
+                    study_count = count_studies_containing(uni_rows, 'Funding Sources', company, normalize=casefold_text)
                     
                     study_counts[node['id']] = study_count
                     net.add_edge(
@@ -2368,7 +2378,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
     if category =='Funding Sources':
         for comp in data:
             original_name, _ = extract_name_and_class(comp)
-            studies = rows_containing(uni_rows, 'Funding Sources', original_name)
+            studies = rows_containing(uni_rows, 'Funding Sources', original_name, normalize=casefold_text)
             study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
             company_study_map[original_name] = study_info
     elif category == 'Chemicals':
@@ -2527,7 +2537,7 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
         if node['id'] != chemical:  # Skip the chemical node itself
             company = node.get('id')  # Company name is the id
             if company:
-                study_count = count_studies_containing(chem_rows, 'Funding Sources', company)
+                study_count = count_studies_containing(chem_rows, 'Funding Sources', company, normalize=casefold_text)
 
                 study_counts[node['id']] = study_count
                 net.add_edge(
@@ -2579,7 +2589,7 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
         original_name, entity_category = extract_name_and_class(comp)
         if original_name in company_study_map:
             continue
-        studies = rows_containing(chem_rows, 'Funding Sources', original_name)
+        studies = rows_containing(chem_rows, 'Funding Sources', original_name, normalize=casefold_text)
         study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
         company_study_map[original_name] = study_info
     company_study_map[chemical] = _format_study_entries_html(
@@ -2719,7 +2729,7 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
                     studies = author_rows(researcher_rows, company)
                 else:
                     # Count studies mentioning this researcher with this company
-                    study_count = count_studies_containing(researcher_rows, 'Funding Sources', company)
+                    study_count = count_studies_containing(researcher_rows, 'Funding Sources', company, normalize=casefold_text)
                 
                 study_counts[node['id']] = study_count
                 net.add_edge(
@@ -2763,7 +2773,7 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
     company_study_map = {}
     # Pre-filter once with the same predicate the original loop used
     # (substring match on Authors), instead of scanning all of `main` per company.
-    researcher_main = rows_containing(main, 'Authors', researcher)
+    researcher_main = rows_containing(main, 'Authors', researcher, normalize=casefold_text)
     for comp in data:
         if category_key == 'collaborators':
             original_name, _ = parse_collaborator_entry(comp)
@@ -2774,7 +2784,7 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
         if category_key == 'collaborators':
             studies = author_rows(researcher_main, original_name)
         else:
-            studies = rows_containing(researcher_main, 'Funding Sources', original_name)
+            studies = rows_containing(researcher_main, 'Funding Sources', original_name, normalize=casefold_text)
         study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
         company_study_map[original_name] = study_info
     company_study_map[researcher] = _format_study_entries_html(
@@ -2948,7 +2958,7 @@ def show_company_connections(company_name, company_funding_rows=None):
     
     for affil in affiliations:
         if affil not in unique_affiliations:
-            study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil)
+            study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil, normalize=casefold_text)
             labeled_affiliations.append(f"{affil} ({study_count})")
             unique_affiliations.append(affil)
     labeled_affiliations = sorted(labeled_affiliations, key=count_key, reverse=True)
@@ -2984,7 +2994,7 @@ def show_company_connections(company_name, company_funding_rows=None):
     for uni in universities:
         if uni not in unique_universities:
             # Count studies mentioning this university
-            study_count = count_studies_containing(company_funding_rows, 'Affiliations', uni)
+            study_count = count_studies_containing(company_funding_rows, 'Affiliations', uni, normalize=casefold_text)
             labeled_universities.append(f"{uni} ({study_count})")
             unique_universities.append(uni)
     labeled_universities = sorted(labeled_universities, key=count_key, reverse=True)
@@ -3013,7 +3023,7 @@ def show_uni_connections(university, uni_rows=None):
     unique_no_inch_chemicals = []
     # Pre-filter to this university's rows once instead of scanning all of
     # `main` for every chemical.
-    uni_main = rows_containing(main, 'Affiliations', university, normalize=_lower_text)
+    uni_main = rows_containing(main, 'Affiliations', university, normalize=casefold_text)
     canonical_names = canonical_names_by_inchikey(uni_main)
     for name, inchikey in parsed_chems:
         if inchikey and inchikey != 'Not Found':
@@ -3171,10 +3181,11 @@ def show_chem_connections(chemical=None, inchikey=None, row=None):
 classification_file_path = os.path.join(settings.BASE_DIR, 'data', 'company_classifications.json')
 try:
     with open(classification_file_path, 'r', encoding='utf-8') as f:
-        company_classification_records = json.load(f)
-        company_classification_dict = {
-            name: classification_category(value) for name, value in company_classification_records.items()
-        }
+        # Funder names keep their capitalization; the file's keys are lower case.
+        company_classification_records = CaseInsensitiveDict(json.load(f))
+        company_classification_dict = CaseInsensitiveDict(
+            (name, classification_category(value)) for name, value in company_classification_records.items()
+        )
 except FileNotFoundError:
     company_classification_records = {}
     company_classification_dict = {}

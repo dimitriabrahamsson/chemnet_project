@@ -10,7 +10,7 @@ import re
 
 from .funding_stats import FUNDING_PLACEHOLDERS
 
-NSF = 'national science foundation'
+NSF = 'National Science Foundation'
 
 # Sub-units seen in the data. Listed explicitly because "division of ..."
 # alone is not specific to NSF (e.g. "division of cancer prevention, national

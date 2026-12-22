@@ -112,6 +112,11 @@ class SubstringIndex:
         return sorted(found)
 
 
+def casefold_text(value):
+    """Case-insensitive matching: casefold a cell; missing cells match nothing."""
+    return value.casefold() if isinstance(value, str) else ''
+
+
 _CACHE = {}
 
 
