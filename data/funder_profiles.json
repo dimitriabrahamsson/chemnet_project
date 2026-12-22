@@ -186,6 +186,300 @@
           ]
         }
       ]
+    },
+    {
+      "funder": "Gulf of Mexico Research Initiative",
+      "aliases": [
+        "the gulf of mexico research initiative",
+        "bp/gulf of mexico research initiative",
+        "bp/the gulf of mexico research initiative",
+        "gomri"
+      ],
+      "summary": "GoMRI was a 10-year, $500 million research program funded by BP after the 2010 Deepwater Horizon oil spill. It was run by an independent Research Board, formed and led by former NSF director Rita Colwell, which chose the research; the program's stated premise was that neither BP nor the Gulf state governments would influence which research was funded or what was published. This review found no court, agency or peer-reviewed record of BP interfering with GoMRI research. The record below includes BP's own conduct, because readers should know who paid for the research.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2013 (BP, the funder)",
+          "what": "BP pleaded guilty to 14 criminal counts over the Deepwater Horizon spill, including obstruction of Congress. BP admitted that a senior executive gave Congress false information and manipulated internal estimates to understate the oil flow rate: BP said 5,000 barrels a day, while a government group later found more than 60,000.",
+          "outcome": "$4 billion in criminal fines and penalties.",
+          "sources": [
+            {
+              "label": "US Department of Justice, Jan 2013",
+              "url": "https://www.justice.gov/opa/pr/bp-exploration-and-production-inc-pleads-guilty-sentencedto-pay-record-4-billion-crimes"
+            }
+          ]
+        },
+        {
+          "period": "2010–2021",
+          "what": "BP committed $500 million. It paid $45 million in June 2010 for rapid-response research; the Research Board then awarded more than $410 million through six calls for proposals.",
+          "outcome": "Peer-reviewed account by the program's leadership.",
+          "sources": [
+            {
+              "label": "Zimmermann et al. 2021, Oceanography 34(1):16",
+              "url": "https://tos.org/oceanography/article/from-disaster-to-understanding-formation-and-accomplishments-of-the-gulf-of-mexico-research-initiative"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Cefic (European Chemical Industry Council)",
+      "aliases": [
+        "european chemical industry council",
+        "cefic",
+        "cefic lri",
+        "cefic long-range research initiative",
+        "the european chemical industry council - cefic- aisbl"
+      ],
+      "summary": "Cefic is the Brussels-based trade association of Europe's chemical industry and lobbies on EU chemicals regulation. Since 1999 its Long-range Research Initiative has funded research on chemical exposure, health effects and risk-assessment methods, with more than 250 projects, most of them led by universities. This review found no court ruling, agency finding or peer-reviewed study documenting misconduct by Cefic itself; reports about its lobbying come from advocacy groups and news coverage, which this site does not use as sole sources.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Cefic Long-range Research Initiative",
+          "url": "https://cefic.org/science/cefic-long-range-research-initiative-lri/"
+        }
+      ]
+    },
+    {
+      "funder": "Health Effects Institute",
+      "aliases": [],
+      "summary": "HEI was chartered in 1980 by the US EPA and the motor vehicle industry to fund research on the health effects of air pollution. Its core funding is split between EPA and the worldwide motor vehicle industry; other sponsors include the American Petroleum Institute and ExxonMobil. HEI says its board is agreed by EPA and industry, that no sponsor employees sit on its committees, and that every study is reviewed by its own Review Committee. This review found no court, agency or peer-reviewed finding of industry interference in HEI research.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "EPA fact sheet on HEI (2018)",
+          "url": "https://19january2021snapshot.epa.gov/sites/static/files/2019-02/documents/hei_fact_sheet_2018.pdf"
+        },
+        {
+          "label": "HEI sponsors",
+          "url": "https://healtheffects.org/about/sponsors"
+        },
+        {
+          "label": "HEI testimony to the House Science Committee, 2012",
+          "url": "https://democrats-science.house.gov/imo/media/doc/Greenbaum%20House%20Science%20Testimony%20February%203%202012.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "Shell",
+      "aliases": [
+        "shell united states",
+        "shell upstream america",
+        "royal dutch shell",
+        "shell oil company"
+      ],
+      "summary": "Shell is a British oil, gas and chemicals company, formerly Royal Dutch Shell. Its documented record includes early animal data showing that a pesticide it made damaged the testes, with no warning on the label, and a Dutch court ruling that its Nigerian subsidiary is liable for oil leaks.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2024",
+          "what": "Environmental groups asked a Dutch court to order Shell to cut its CO2 emissions by 45%. The Court of Appeal held that Shell has a duty to limit its emissions, but that climate science cannot yet set a required percentage for a single company.",
+          "outcome": "The earlier order against Shell was overturned and the claims rejected.",
+          "sources": [
+            {
+              "label": "Hague Court of Appeal, 12 Nov 2024",
+              "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/gerechtshoven/gerechtshof-den-haag/nieuws/2024/11/hague-court-denies-claim-for-reduction-in-shells-co2-emissions"
+            }
+          ]
+        },
+        {
+          "period": "2021",
+          "what": "A Dutch appeals court found Shell Nigeria liable for oil leaks from pipelines near the villages of Oruma and Goi (2004–2007). Shell had not proved its claim that the leaks were sabotage.",
+          "outcome": "Damages to be set separately; Shell Nigeria and the parent company were ordered to install better leak detection on the Oruma pipeline.",
+          "sources": [
+            {
+              "label": "Hague Court of Appeal, 29 Jan 2021",
+              "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/gerechtshoven/gerechtshof-den-haag/nieuws/2021/01/shell-nigeria-liable-for-oil-spills-in-nigeria"
+            }
+          ]
+        },
+        {
+          "period": "1958–1980",
+          "what": "Shell's own 1958 rat studies found that DBCP, a soil fumigant, shrank testes at 5 ppm and sterilised all male rats at 20 ppm. Shell argued that the chemical's smell was an adequate warning; the label did not mention testicular harm. After US workers were found sterile in 1977, Shell continued to sell DBCP in Ivory Coast until 1980.",
+          "outcome": "EPA suspended DBCP in 1977.",
+          "sources": [
+            {
+              "label": "Bingham & Monforton, Late Lessons from Early Warnings II, ch. 9, European Environment Agency (2013)",
+              "url": "https://eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Electric Power Research Institute",
+      "aliases": [
+        "electric power research institute, palo alto, ca",
+        "epri"
+      ],
+      "summary": "EPRI is a nonprofit research institute funded by its members, mainly electric utilities, which generate and deliver about 90% of US electricity. This review found no court, agency or peer-reviewed finding of misconduct by EPRI.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "EPRI, archived 2012",
+          "url": "https://cybercemetery.unt.edu/oilspill/20121017191213mp_/http://my.epri.com/portal/server.pt"
+        }
+      ]
+    },
+    {
+      "funder": "ACS Petroleum Research Fund",
+      "aliases": [
+        "american chemical society petroleum research fund",
+        "petroleum research fund",
+        "acs prf"
+      ],
+      "summary": "The Petroleum Research Fund was set up in 1944 by Shell Oil, Standard Oil of California, Standard Oil (Indiana), Standard Oil (New Jersey), the Texas Company and others, whose gift was the stock of Universal Oil Products. The American Chemical Society has received its income since 1959 and took over the trust in 2000. Grants go only to fundamental research and are chosen by an advisory board of scientists. This review found no record of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "ACS PRF annual report, 2009",
+          "url": "https://acswebcontent.acs.org/prfar/2009/About_ACSPRF_54th.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "Ford Motor Company",
+      "aliases": [
+        "ford"
+      ],
+      "summary": "Ford is a US carmaker and a core sponsor of the Health Effects Institute. Its record includes a US settlement over software that raised nitrogen-oxide emissions above legal limits, and a record-size federal penalty for slow, incomplete recall reporting.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2024",
+          "what": "NHTSA found Ford was slow to recall vehicles with faulty rear-view cameras and gave the agency inaccurate and incomplete recall information.",
+          "outcome": "$165 million civil penalty, the second largest in NHTSA history, plus an independent monitor.",
+          "sources": [
+            {
+              "label": "NHTSA, 14 Nov 2024",
+              "url": "https://www.nhtsa.gov/press-releases/ford-consent-order-165-million-civil-penalty"
+            }
+          ]
+        },
+        {
+          "period": "1990s",
+          "what": "The US alleged that 60,000 1997 Ford Econoline vans had an electronic strategy that defeated emission controls at highway speeds, raising NOx emissions above Clean Air Act limits.",
+          "outcome": "Ford settled for $7.8 million, including a $2.5 million penalty, resolving the allegations.",
+          "sources": [
+            {
+              "label": "EPA case summary",
+              "url": "https://19january2025snapshot.epa.gov/enforcement/ford-motor-company-clean-air-act-settlement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "ExxonMobil",
+      "aliases": [
+        "exxonmobil research and engineering company",
+        "exxon mobil corporation",
+        "exxonmobil upstream research company",
+        "exxon upstream research company",
+        "exxon mobil",
+        "exxonmobil corporation"
+      ],
+      "summary": "ExxonMobil, formed when Exxon and Mobil merged in 1999, is the largest US oil company and a sponsor of the Health Effects Institute. Peer-reviewed studies of its own documents show that its scientists projected global warming accurately from the late 1970s, while its public advertising mostly expressed doubt. A New York court found in 2019 that the state had not proved securities fraud over its climate disclosures.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2023",
+          "what": "Exxon and ExxonMobil scientists' projections from 1977 to 2003 forecast warming of 0.20 ± 0.04 °C per decade, in line with independent projections; 63 to 83% were consistent with the warming later observed. The authors note this contradicts later company statements that climate models were unreliable.",
+          "outcome": "Peer-reviewed.",
+          "sources": [
+            {
+              "label": "Supran, Rahmstorf & Oreskes 2023, Science 379:eabk0063",
+              "url": "https://geo.vu.nl/~smit/links/pdf/science.abk0063.pdf"
+            }
+          ]
+        },
+        {
+          "period": "2019",
+          "what": "New York's Attorney General alleged ExxonMobil misled investors about how it accounted for the future cost of climate regulation.",
+          "outcome": "The court found the state failed to prove any violation. The judge wrote that \"this is a securities fraud case, not a climate change case.\"",
+          "sources": [
+            {
+              "label": "People v. Exxon Mobil Corp., NY Supreme Court, 10 Dec 2019",
+              "url": "https://www.nycourts.gov/reporter/3dseries/2019/2019_51990.htm"
+            }
+          ]
+        },
+        {
+          "period": "2017",
+          "what": "Of ExxonMobil's internal documents and peer-reviewed papers from 1977 to 2014, 80 to 83% acknowledged that climate change is real and human-caused. Of its paid opinion pieces (\"advertorials\") in the New York Times, 12% did, and 81% expressed doubt.",
+          "outcome": "Peer-reviewed; the authors conclude the company misled the public, without judging whether laws were broken.",
+          "sources": [
+            {
+              "label": "Supran & Oreskes 2017, Environmental Research Letters 12:084019",
+              "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aa815f"
+            }
+          ]
+        },
+        {
+          "period": "1998",
+          "what": "An Exxon employee, Randy Randol, is listed on the team that drafted the American Petroleum Institute's plan to make the public and media \"understand\" uncertainties in climate science, to oppose the Kyoto treaty.",
+          "outcome": "Internal industry document, leaked in 1998.",
+          "sources": [
+            {
+              "label": "API action plan, 3 April 1998 (scan)",
+              "url": "https://s3.documentcloud.org/documents/24445088/1998-api-global-climate-science-communications.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Unilever",
+      "aliases": [
+        "hindustan unilever",
+        "hindustan unilever limited"
+      ],
+      "summary": "Unilever is a British consumer-goods company. Its Indian subsidiary, Hindustan Unilever (HUL), ran a mercury-thermometer factory in Kodaikanal, Tamil Nadu, which closed in 2001 after mercury-contaminated glass was found in a local scrapyard. This review found no court, agency or peer-reviewed finding about Unilever's influence on science.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2001–2019",
+          "what": "HUL says glass scrap with mercury residue was sold to a scrap dealer \"in breach of the company's established procedures\", and that it closed the factory when it learned of the sale. Former workers petitioned the Madras High Court in 2006 over health harm; HUL says expert studies found no worker harmed by mercury.",
+          "outcome": "In 2016 HUL made ex gratia payments to 591 former workers and families in a settlement recorded by the Madras High Court, without admitting harm. Soil clean-up standards were upheld by India's National Green Tribunal (2018) and Supreme Court (2019).",
+          "sources": [
+            {
+              "label": "HUL settlement release, Mar 2016",
+              "url": "https://www.hul.co.in/news/press-releases/2016/hul-former-employees-of-kodaikanal-factory-sign-settlement/"
+            },
+            {
+              "label": "HUL Q&A on Kodaikanal",
+              "url": "https://www.hul.co.in/sustainability/our-position-on/kodaikanal-mercury-factory-contamination/questions-answers-kodaikanal-factory/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Syncrude Canada",
+      "aliases": [
+        "syncrude canada ltd.",
+        "syncrude canada ltd",
+        "syncrude"
+      ],
+      "summary": "Syncrude is an oil sands mining and upgrading operation near Fort McMurray, Alberta. Its documented record is a conviction after about 1,600 ducks died on one of its tailings ponds.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2008–2010",
+          "what": "About 1,600 ducks died on 28 April 2008 after landing on a Syncrude tailings pond. An Alberta court found Syncrude guilty of depositing a substance harmful to migratory birds.",
+          "outcome": "Sentenced in October 2010 to $3 million under federal and provincial law, including $2.2 million for bird-conservation projects.",
+          "sources": [
+            {
+              "label": "Public Prosecution Service of Canada, Oct 2010",
+              "url": "https://ppsc-sppc.gc.ca/eng/nws-nvs/2010/22_10_10.html"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

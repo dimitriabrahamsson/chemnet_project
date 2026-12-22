@@ -573,7 +573,11 @@ class FunderProfileTests(TestCase):
             with self.subTest(funder=profile['funder']):
                 self.assertTrue(profile['summary'].strip())
                 datetime.date.fromisoformat(profile['last_reviewed'])
-                self.assertTrue(profile['record'])
+                for source in profile.get('summary_sources', []):
+                    self.assertTrue(source['label'].strip())
+                    self.assertTrue(source['url'].startswith('https://'), source['url'])
+                # A short profile (no dated entries) must still cite its summary.
+                self.assertTrue(profile['record'] or profile.get('summary_sources'))
                 for entry in profile['record']:
                     self.assertTrue(entry['period'].strip())
                     self.assertTrue(entry['what'].strip())
