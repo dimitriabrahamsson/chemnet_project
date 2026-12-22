@@ -166,6 +166,22 @@ def build_comparing_unis(main, studies=None, is_country=None):
     return frame.sort_values('University', kind='stable').reset_index(drop=True)
 
 
+def merge_university_rows(matches, name):
+    """Merge rows of comparing_unis into one row labelled ``name``.
+
+    Keeps the first-seen order of chemicals and funders and drops repeats.
+    Returns ``matches`` unchanged when it is empty.
+    """
+    if matches.empty:
+        return matches
+    chemicals, companies = {}, {}
+    for items in matches['Chemicals']:
+        chemicals.update(dict.fromkeys(items))
+    for items in matches['Companies']:
+        companies.update(dict.fromkeys(items))
+    return pd.DataFrame([{'University': name, 'Chemicals': list(chemicals), 'Companies': list(companies)}])
+
+
 def build_comparing_researchers(main, studies=None, is_country=None):
     studies = studies or _studies(main, is_country)
     funders, _, authors, affiliations = studies

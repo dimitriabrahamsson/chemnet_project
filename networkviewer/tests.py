@@ -400,3 +400,31 @@ class DerivedTablesTests(TestCase):
         row = table.iloc[0]
         self.assertEqual(row['Affiliations'], ['univ a, usa'])
         self.assertEqual(row['Researchers'], ['smith, ann', 'lee, bo'])
+
+
+class UniversityProfileTests(TestCase):
+    """A typed university name gathers every affiliation that contains it."""
+
+    def test_merges_matching_affiliations_case_insensitively(self):
+        from networkviewer.utils.derived_tables import merge_university_rows
+        from networkviewer.utils.substring_index import rows_containing
+
+        unis = pd.DataFrame([
+            {'University': 'dept of chemistry, university of chicago, chicago, illinois',
+             'Chemicals': ['uranium', 'lead'], 'Companies': ['fund x [Government]']},
+            {'University': 'university of chicago, chicago, illinois 60637, united states',
+             'Chemicals': ['lead', 'mercury'], 'Companies': ['fund y [Foundation]', 'fund x [Government]']},
+            {'University': 'university of michigan, ann arbor',
+             'Chemicals': ['benzene'], 'Companies': ['fund z [Company]']},
+        ])
+        lower = lambda value: value.lower() if isinstance(value, str) else ''
+        matches = rows_containing(unis, 'University', 'University of Chicago', normalize=lower)
+        merged = merge_university_rows(matches, 'University of Chicago')
+        self.assertEqual(len(merged), 1)
+        row = merged.iloc[0]
+        self.assertEqual(row['University'], 'University of Chicago')
+        self.assertEqual(row['Chemicals'], ['uranium', 'lead', 'mercury'])
+        self.assertEqual(row['Companies'], ['fund x [Government]', 'fund y [Foundation]'])
+
+        none = rows_containing(unis, 'University', 'Nowhere University', normalize=lower)
+        self.assertTrue(merge_university_rows(none, 'Nowhere University').empty)

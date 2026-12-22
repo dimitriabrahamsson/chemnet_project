@@ -11,6 +11,7 @@ from .serializers import (
 )
 from .network_functions import (
     get_researcher_matches,
+    get_university_profile,
     show_chemical_network,
     show_company_network_pyvis,
     show_uni_network_pyvis,
@@ -606,7 +607,10 @@ class UniversitySearchAPI(APIView):
             "Columbia University",
             "New York University"
         ]
-        random_examples = random.sample(example_universities, 3)
+        example_universities = [
+            name for name in example_universities if not get_university_profile(name).empty
+        ] or ALL_UNIVERSITY_NAMES[:3]
+        random_examples = random.sample(example_universities, min(3, len(example_universities)))
         
         return Response({
             'example_universities': random_examples,
