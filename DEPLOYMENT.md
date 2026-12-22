@@ -66,3 +66,24 @@ For local frontend development, set `NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8
 - Do not upload `.secret_key`, `.env` files, virtual environments, or local development databases.
 - Keep `data/company_classifications.json` and the generated `data/funding_source_table_*.csv` files with the Django project so classifications and funding-table views are current.
 - The Next.js build currently skips lint and TypeScript validation through `next.config.ts`; run `npm run lint` and `npx --no-install tsc --noEmit` separately before release and resolve reported errors.
+
+## Updating the study data
+
+The API reads one study table, `main.csv`, and builds every other lookup table (per chemical, university, researcher and funder) from it at startup (`networkviewer/utils/derived_tables.py`). A data update is therefore a new `main.csv` only.
+
+1. Build it from the ES&T pipeline folder (the `esandt_papers_<YEAR>_with_inchikeys_affil_fixed.csv` files):
+
+   ```bash
+   python scripts/build_main_csv.py /path/to/ESandT_ChemicalPipeline main.csv
+   ```
+
+   The script's docstring lists what it changes on the way (kept papers, years, cleaned affiliations, corrected chemical abbreviations).
+
+2. Upload `main.csv` to Box and make a shared link with direct download (a `https://ucsf.box.com/shared/static/....csv` URL). Uploading it as a new version of the existing file keeps the current URL.
+3. If the URL changed, set it in the PythonAnywhere WSGI file:
+
+   ```python
+   os.environ['CHEMNET_MAIN_CSV_URL'] = 'https://ucsf.box.com/shared/static/<id>.csv'
+   ```
+
+4. Delete the old graphs (`rm ~/chemnet_project/staticfiles/network_*.html`) so they are redrawn from the new data, then Reload. Startup takes longer than before (about 20 seconds of table building on top of the download).

@@ -342,3 +342,61 @@ class GraphStyleTests(TestCase):
         self.assertLess(edges['big']['length'], edges[long_name]['length'])
         self.assertLess(edges['big']['width'], 6)
         self.assertEqual(edges['big']['title'], 'Studies: 40')
+
+
+class DerivedTablesTests(TestCase):
+    """Lookup tables built from main (utils/derived_tables.py)."""
+
+    def setUp(self):
+        self.main = pd.DataFrame([
+            {
+                'DOI': '10.1/a',
+                'Authors': 'smith, ann, lee, bo',
+                'Affiliations': 'univ a, usa | not found',
+                'Funding Sources': 'fund x; not found; fund x',
+                'Chemicals with InChIKey': 'pfoa (sngrezuhaywors-uhfffaoysa-n); pah (Not Found)',
+            },
+            {
+                'DOI': '10.1/b',
+                'Authors': 'smith, ann, glenn, , cruz, dee',
+                'Affiliations': 'univ a, usa | lab b | univ c',
+                'Funding Sources': 'not found',
+                'Chemicals with InChIKey': '',
+            },
+        ])
+
+    def test_chemicals_grouped_by_inchikey_or_name(self):
+        from networkviewer.utils.derived_tables import build_chem_per_row
+        table = build_chem_per_row(self.main).set_index('inchikey')
+        self.assertEqual(table.loc['SNGREZUHAYWORS-UHFFFAOYSA-N', 'chemical'], ['pfoa'])
+        self.assertEqual(table.loc['SNGREZUHAYWORS-UHFFFAOYSA-N', 'company'], ['fund x [Unknown]'])
+        self.assertEqual(table.loc['Error', 'chemical'], ['pah'])
+
+    def test_placeholders_and_broken_author_names_are_skipped(self):
+        from networkviewer.utils.derived_tables import build_comparing_researchers, build_comparing_unis
+        unis = build_comparing_unis(self.main).set_index('University')
+        self.assertNotIn('not found', unis.index)
+        self.assertEqual(unis.loc['univ a, usa', 'Companies'], ['fund x [Unknown]'])
+        researchers = build_comparing_researchers(self.main)
+        self.assertNotIn(', ', set(researchers['Researcher']))
+        # "glenn, " is dropped but cruz keeps her own affiliation.
+        cruz = researchers[researchers['Researcher'] == 'cruz, dee'].iloc[0]
+        self.assertEqual(cruz['Affiliation'], 'univ c')
+        smith = researchers[researchers['Researcher'] == 'smith, ann'].iloc[0]
+        self.assertEqual(smith['Papers'], [0, 1])
+
+    def test_collaborators_are_found_on_demand(self):
+        from networkviewer.utils.derived_tables import build_comparing_researchers, with_collaborators
+        researchers = build_comparing_researchers(self.main)
+        smith = with_collaborators(self.main, researchers[researchers['Researcher'] == 'smith, ann'])
+        names = [entry['Researcher'] for entry in smith.iloc[0]['Collaborators']]
+        self.assertEqual(names, ['lee, bo', 'cruz, dee'])
+        self.assertNotIn('Papers', smith.columns)
+
+    def test_company_assoc_lists_each_funder_once(self):
+        from networkviewer.utils.derived_tables import build_company_assoc
+        table = build_company_assoc(self.main)
+        self.assertEqual(table['Company'].tolist(), ['fund x'])
+        row = table.iloc[0]
+        self.assertEqual(row['Affiliations'], ['univ a, usa'])
+        self.assertEqual(row['Researchers'], ['smith, ann', 'lee, bo'])
