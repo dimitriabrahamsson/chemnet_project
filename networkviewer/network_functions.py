@@ -52,7 +52,7 @@ from .utils.author_matching import author_rows, count_author_studies
 from .utils.substring_index import count_studies_containing, rows_containing
 from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text, refresh_funder_categories
 from .utils.graph_style import style_network
-from .utils.derived_tables import build_all as build_derived_tables, with_collaborators
+from .utils.derived_tables import build_all as build_derived_tables, merge_university_rows, with_collaborators
 from .utils.chemical_matching import (
     add_chemical_tokens,
     parse_chemical_cell,
@@ -1613,8 +1613,24 @@ def get_company_funding_rows(company_name):
     return main[funding_source_match_mask(main['Funding Sources'], company_name)]
 
 
+def _lower_text(value):
+    """Lower-case a cell for case-insensitive search; missing cells match nothing."""
+    return value.lower() if isinstance(value, str) else ''
+
+
 def get_university_rows(university):
-    return rows_containing(main, 'Affiliations', university)
+    return rows_containing(main, 'Affiliations', university, normalize=_lower_text)
+
+
+def get_university_profile(university):
+    """One row of chemicals and funders for every affiliation naming ``university``.
+
+    Affiliations are stored as full lower-case strings, so a name such as
+    "University of Chicago" matches every department and address that
+    contains it, case ignored.
+    """
+    matches = rows_containing(comparing_unis, 'University', university, normalize=_lower_text)
+    return merge_university_rows(matches, university)
 
 
 def get_researcher_matches(researcher):
@@ -2019,7 +2035,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
             # Map studies for affiliation nodes (use full affiliation string as key)
             for affil in affiliations:
                 affil_str = str(affil)
-                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str)
+                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str, normalize=_lower_text)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[affil_str] = study_info
 
@@ -2027,18 +2043,18 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
             # Optionally, map studies for country nodes (use country name as key)
             for country in countries:
                 country_str = str(country)
-                studies = rows_containing(company_funding_rows, 'Affiliations', country_str)
+                studies = rows_containing(company_funding_rows, 'Affiliations', country_str, normalize=_lower_text)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[country_str] = study_info
         else:
             for affil in data:
                 affil_str = str(affil)
-                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str)
+                studies = rows_containing(company_funding_rows, 'Affiliations', affil_str, normalize=_lower_text)
                 study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
                 company_study_map[affil_str] = study_info
     elif category =='Universities':
         for uni in data:
-            studies = rows_containing(company_funding_rows, 'Affiliations', uni)
+            studies = rows_containing(company_funding_rows, 'Affiliations', uni, normalize=_lower_text)
             study_info = _format_study_entries_html(studies, empty_message="No studies found for this connection.")
             company_study_map[uni] = study_info
     elif category == 'Researchers':
@@ -2166,7 +2182,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
     output_file = _with_connection_filter_suffix(output_file, max_connection_count=max_connection_count)
     if _graph_output_exists(output_file):
         return True
-    row = comparing_unis[comparing_unis['University'] == uni_name]
+    row = get_university_profile(uni_name)
     if row.empty:
         print(f"University '{uni_name}' not found.")
         return False
@@ -2981,7 +2997,7 @@ def show_company_connections(company_name, company_funding_rows=None):
     }
 
 def show_uni_connections(university, uni_rows=None):
-    row = comparing_unis[comparing_unis['University'] == university]
+    row = get_university_profile(university)
     if row.empty:
         print(f"University '{university}' not found.")
         return False
@@ -2997,7 +3013,7 @@ def show_uni_connections(university, uni_rows=None):
     unique_no_inch_chemicals = []
     # Pre-filter to this university's rows once instead of scanning all of
     # `main` for every chemical.
-    uni_main = rows_containing(main, 'Affiliations', university)
+    uni_main = rows_containing(main, 'Affiliations', university, normalize=_lower_text)
     canonical_names = canonical_names_by_inchikey(uni_main)
     for name, inchikey in parsed_chems:
         if inchikey and inchikey != 'Not Found':
