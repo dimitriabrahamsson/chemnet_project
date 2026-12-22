@@ -684,6 +684,15 @@ class FunderProfileTests(TestCase):
                         self.assertTrue(source['label'].strip())
                         self.assertTrue(source['url'].startswith('https://'), source['url'])
 
+    def test_description_only_profiles_cite_their_description(self):
+        for profile in self.data['profiles']:
+            review = profile.get('review')
+            with self.subTest(funder=profile['funder']):
+                self.assertIn(review, (None, 'description'))
+                if review == 'description':
+                    self.assertEqual(profile['record'], [])
+                    self.assertTrue(profile.get('summary_sources'))
+
     def test_aliases_are_unique_across_profiles(self):
         seen = {}
         for profile in self.data['profiles']:

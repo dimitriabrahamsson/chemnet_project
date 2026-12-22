@@ -1264,6 +1264,1689 @@
           ]
         }
       ]
+    },
+    {
+      "funder": "Equinor",
+      "aliases": [],
+      "review": "description",
+      "summary": "Equinor (formerly Statoil) is a Norwegian energy company that produces oil, gas and renewable power; the Norwegian state is its majority owner. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Equinor: about us",
+          "url": "https://www.equinor.com/about-us"
+        }
+      ]
+    },
+    {
+      "funder": "Paqell B.V.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Paqell is a Dutch joint venture of Paques and Shell, formed in 2011, that sells THIOPAQ biological desulphurisation technology for removing hydrogen sulphide from gas streams. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Paqell",
+          "url": "https://paqell.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Procter and Gamble",
+      "aliases": [
+        "procter & gamble",
+        "p&g"
+      ],
+      "review": "description",
+      "summary": "Procter & Gamble is a US consumer-goods company that makes household, personal-care and health products such as Tide, Pampers and Gillette. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "P&G: about us",
+          "url": "https://us.pg.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Southern Company",
+      "aliases": [],
+      "review": "description",
+      "summary": "Southern Company is a US electricity and natural-gas utility holding company based in Atlanta; its subsidiaries include Georgia Power and Alabama Power. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Southern Company: about",
+          "url": "https://www.southerncompany.com/about.html"
+        }
+      ]
+    },
+    {
+      "funder": "ConocoPhillips",
+      "aliases": [],
+      "review": "description",
+      "summary": "ConocoPhillips is a US oil and gas exploration and production company based in Houston. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "ConocoPhillips",
+          "url": "https://www.conocophillips.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Petroleum Technology Alliance Canada",
+      "aliases": [],
+      "review": "description",
+      "summary": "Petroleum Technology Alliance Canada (PTAC) is a nonprofit that brokers and funds research for Canada's upstream oil and gas industry. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "PTAC",
+          "url": "https://ptac.org/"
+        }
+      ]
+    },
+    {
+      "funder": "Imperial Oil Limited",
+      "aliases": [],
+      "review": "description",
+      "summary": "Imperial Oil is a Canadian oil company, majority-owned by ExxonMobil, that runs oil sands mines, refineries and Esso stations in Canada. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Imperial Oil",
+          "url": "https://www.imperialoil.ca/"
+        }
+      ]
+    },
+    {
+      "funder": "Williams",
+      "aliases": [],
+      "review": "description",
+      "summary": "Williams is a US natural-gas infrastructure company based in Tulsa, Oklahoma, that owns pipelines including Transco. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Williams company overview fact sheet 2026",
+          "url": "https://www.williams.com/wp-content/uploads/sites/14/2026/04/Company-Overview-Fact-Sheet-2026.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "Qatar Petroleum",
+      "aliases": [
+        "qatarenergy"
+      ],
+      "review": "description",
+      "summary": "Qatar Petroleum, renamed QatarEnergy in 2021, is the state-owned oil and gas company of Qatar. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "QatarEnergy",
+          "url": "https://www.qatarenergy.qa/"
+        }
+      ]
+    },
+    {
+      "funder": "BRL Groupe",
+      "aliases": [],
+      "review": "description",
+      "summary": "BRL is a French regional development company that manages water-supply and irrigation infrastructure in the Occitanie region and offers engineering services. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "BRL Groupe",
+          "url": "https://www.brl.fr/"
+        }
+      ]
+    },
+    {
+      "funder": "Société du Canal de Provence",
+      "aliases": [],
+      "review": "description",
+      "summary": "Société du Canal de Provence is a French regional development company that runs the Canal de Provence and supplies water for farms, towns and industry in Provence. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Société du Canal de Provence",
+          "url": "https://www.canaldeprovence.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Southwestern Energy Company",
+      "aliases": [],
+      "review": "description",
+      "summary": "Southwestern Energy was a US natural-gas producer active in the Appalachian and Haynesville shale basins; in 2024 it merged with Chesapeake Energy to form Expand Energy. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Expand Energy",
+          "url": "https://www.expandenergy.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Stantec",
+      "aliases": [],
+      "review": "description",
+      "summary": "Stantec is a Canadian engineering, design and environmental consulting firm based in Edmonton. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Stantec",
+          "url": "https://www.stantec.com/"
+        }
+      ]
+    },
+    {
+      "funder": "American Gas Association",
+      "aliases": [],
+      "review": "description",
+      "summary": "The American Gas Association is the US trade association of natural-gas utilities. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "American Gas Association",
+          "url": "https://www.aga.org/"
+        }
+      ]
+    },
+    {
+      "funder": "Canada’s Oil Sands Innovation Alliance",
+      "aliases": [],
+      "review": "description",
+      "summary": "Canada's Oil Sands Innovation Alliance (COSIA) is a consortium of oil sands producers that funds and shares environmental technology research; it now works under the Oil Sands Alliance name. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Oil Sands Alliance",
+          "url": "https://oilsandsalliance.ca/"
+        }
+      ]
+    },
+    {
+      "funder": "Sydney Water Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "Sydney Water is the water and wastewater utility for Sydney, a corporation owned by the New South Wales government. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Sydney Water",
+          "url": "https://www.sydneywater.com.au/"
+        }
+      ]
+    },
+    {
+      "funder": "Idaho Power Company",
+      "aliases": [],
+      "review": "description",
+      "summary": "Idaho Power is an electric utility serving southern Idaho and eastern Oregon, owned by IDACORP. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Idaho Power",
+          "url": "https://www.idahopower.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Spring Point Partners LLC",
+      "aliases": [],
+      "review": "description",
+      "summary": "Spring Point Partners is a Philadelphia-based private firm that makes philanthropic grants and impact investments. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Spring Point Partners",
+          "url": "https://www.idealist.org/en/business/86144f6a1a58498dbb400f6b462e8098-spring-point-partners-philadelphia"
+        }
+      ]
+    },
+    {
+      "funder": "Cheniere Energy Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Cheniere Energy is a US liquefied natural gas (LNG) producer and exporter based in Houston. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Cheniere Energy",
+          "url": "https://www.cheniere.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Trojan Technologies",
+      "aliases": [],
+      "review": "description",
+      "summary": "Trojan Technologies is a Canadian maker of ultraviolet water-treatment systems, based in London, Ontario. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Trojan Technologies",
+          "url": "https://www.trojanuv.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Anadarko Petroleum Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "Anadarko Petroleum was a US oil and gas exploration company; Occidental Petroleum acquired it in 2019. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Occidental",
+          "url": "https://www.oxy.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Nationale Genossenschaft für die Lagerung radioaktiver Abfälle",
+      "aliases": [],
+      "review": "description",
+      "summary": "Nagra is the Swiss cooperative responsible for planning the disposal of radioactive waste; its members are the nuclear power plant operators and the Swiss federal government. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Nagra",
+          "url": "https://www.nagra.ch/en"
+        }
+      ]
+    },
+    {
+      "funder": "Eni",
+      "aliases": [],
+      "review": "description",
+      "summary": "Eni is an Italian oil, gas and energy company in which the Italian state is the largest shareholder. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Eni",
+          "url": "https://www.eni.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Enbridge Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Enbridge is a Canadian energy company that runs oil and gas pipelines and gas utilities in North America. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Enbridge",
+          "url": "https://www.enbridge.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Hess Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "Hess was a US oil and gas exploration company; Chevron acquired it in 2025. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Chevron",
+          "url": "https://www.chevron.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Corning Incorporated",
+      "aliases": [],
+      "review": "description",
+      "summary": "Corning is a US materials company that makes specialty glass, ceramics and optical fibre. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Corning",
+          "url": "https://www.corning.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Petrobras",
+      "aliases": [],
+      "review": "description",
+      "summary": "Petrobras is Brazil's state-controlled oil and gas company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Petrobras",
+          "url": "https://petrobras.com.br/"
+        }
+      ]
+    },
+    {
+      "funder": "CH2M HILL, Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "CH2M Hill was a US engineering and environmental consulting firm; Jacobs acquired it in 2017. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Jacobs",
+          "url": "https://www.jacobs.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Wessex Water",
+      "aliases": [],
+      "review": "description",
+      "summary": "Wessex Water is a privately owned water and sewerage company serving south-west England. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Wessex Water",
+          "url": "https://www.wessexwater.co.uk/"
+        }
+      ]
+    },
+    {
+      "funder": "Svensk Kärnbränslehantering",
+      "aliases": [],
+      "review": "description",
+      "summary": "SKB (Svensk Kärnbränslehantering) is the Swedish company, owned by the nuclear power plant operators, that manages Sweden's spent nuclear fuel and radioactive waste. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "SKB",
+          "url": "https://www.skb.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Copper Development Association",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Copper Development Association is the US trade association of the copper industry. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Copper Development Association",
+          "url": "https://www.copper.org/"
+        }
+      ]
+    },
+    {
+      "funder": "MWH Global, Inc",
+      "aliases": [],
+      "review": "description",
+      "summary": "MWH Global was a US water engineering and consulting firm; Stantec acquired it in 2016. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Stantec",
+          "url": "https://www.stantec.com/"
+        }
+      ]
+    },
+    {
+      "funder": "3M",
+      "aliases": [],
+      "review": "description",
+      "summary": "3M is a US manufacturing company whose products range from adhesives to health-care supplies. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "3M",
+          "url": "https://www.3m.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Grains Research and Development Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Grains Research and Development Corporation is an Australian statutory corporation that funds grains research using levies paid by grain growers and matching government money. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "GRDC",
+          "url": "https://grdc.com.au/"
+        }
+      ]
+    },
+    {
+      "funder": "Encana Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "Encana was a Canadian oil and gas producer; it moved to the US and renamed itself Ovintiv in 2020. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Ovintiv",
+          "url": "https://www.ovintiv.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Volvo Group",
+      "aliases": [],
+      "review": "description",
+      "summary": "Volvo Group is a Swedish maker of trucks, buses, construction equipment and engines. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Volvo Group",
+          "url": "https://www.volvogroup.com/"
+        }
+      ]
+    },
+    {
+      "funder": "PerkinElmer Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "PerkinElmer is a US maker of laboratory instruments and diagnostics; in 2023 its life-science business became Revvity and its analytical-instrument business kept the PerkinElmer name. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "PerkinElmer",
+          "url": "https://www.perkinelmer.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Mantech Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Mantech is a Canadian maker of automated water-analysis instruments, based in Guelph, Ontario. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Mantech",
+          "url": "https://mantech-inc.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Luminultra Technologies Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "LuminUltra is a Canadian company, based in Fredericton, that makes microbiological testing kits for water. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "LuminUltra",
+          "url": "https://www.luminultra.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Sellafield Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Sellafield Ltd is the UK government-owned company that runs the Sellafield nuclear site in Cumbria, under the Nuclear Decommissioning Authority. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Sellafield Ltd",
+          "url": "https://www.gov.uk/government/organisations/sellafield-ltd"
+        }
+      ]
+    },
+    {
+      "funder": "Gassco",
+      "aliases": [],
+      "review": "description",
+      "summary": "Gassco is the Norwegian state-owned company that operates the gas pipeline network from the Norwegian continental shelf. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Gassco",
+          "url": "https://www.gassco.no/en/"
+        }
+      ]
+    },
+    {
+      "funder": "L'Oréal",
+      "aliases": [],
+      "review": "description",
+      "summary": "L'Oréal is a French cosmetics and personal-care company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "L'Oréal",
+          "url": "https://www.loreal.com/en/"
+        }
+      ]
+    },
+    {
+      "funder": "Research Institute for Fragrance Materials",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Research Institute for Fragrance Materials (RIFM) is a research body funded by the fragrance industry that assesses the safety of fragrance ingredients. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "RIFM",
+          "url": "https://www.rifm.org/"
+        }
+      ]
+    },
+    {
+      "funder": "Underwriters Laboratories Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Underwriters Laboratories (UL) is a US product-safety testing and certification organisation; it ran as a nonprofit until 2012, when its commercial arm became a company (now UL Solutions). Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "UL Solutions",
+          "url": "https://www.ul.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Oil and Gas Climate Initiative",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Oil and Gas Climate Initiative is a group of large oil and gas companies that funds work on reducing greenhouse-gas emissions in their industry. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "OGCI",
+          "url": "https://www.ogci.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Xylem Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Xylem is a US water-technology company that makes pumps, treatment equipment and meters. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Xylem",
+          "url": "https://www.xylem.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Collaboratory to Advance Methane Science",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Collaboratory to Advance Methane Science (CAMS) is a research collaboration funded by oil and gas companies that commissions studies of methane emissions from the industry. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "CAMS",
+          "url": "https://methanecollaboratory.com/news/methane-emissions-collaboratory-awards-funding-to-colorado-state-university-to-improve-accuracy-of-methane-emissions-estimations/"
+        }
+      ]
+    },
+    {
+      "funder": "Karara Mining limited",
+      "aliases": [],
+      "review": "description",
+      "summary": "Karara Mining runs an iron-ore mine in Western Australia and is owned by China's Ansteel. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Karara Mining",
+          "url": "https://www.kararamining.com.au/"
+        }
+      ]
+    },
+    {
+      "funder": "Microsoft",
+      "aliases": [],
+      "review": "description",
+      "summary": "Microsoft is a US software and cloud-computing company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Microsoft",
+          "url": "https://www.microsoft.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Qualcomm",
+      "aliases": [],
+      "review": "description",
+      "summary": "Qualcomm is a US semiconductor and wireless-technology company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Qualcomm",
+          "url": "https://www.qualcomm.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Coway Co., Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Coway is a South Korean maker of water purifiers and air purifiers. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Coway",
+          "url": "https://www.coway.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Boeing",
+      "aliases": [],
+      "review": "description",
+      "summary": "Boeing is a US aerospace and defence company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Boeing",
+          "url": "https://www.boeing.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Cotton Incorporated",
+      "aliases": [],
+      "review": "description",
+      "summary": "Cotton Incorporated is the research and marketing body of the US cotton industry, funded by grower and importer levies under a federal checkoff programme. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Cotton Incorporated",
+          "url": "https://www.cottoninc.com/"
+        }
+      ]
+    },
+    {
+      "funder": "China Three Gorges Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "China Three Gorges Corporation is a Chinese state-owned power company that built and runs the Three Gorges Dam. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "CTG group profile",
+          "url": "https://www.ctg.com.cn/ctgenglish/about_ctg6/group_profile/index.html"
+        }
+      ]
+    },
+    {
+      "funder": "Areva",
+      "aliases": [],
+      "review": "description",
+      "summary": "Areva was a French state-controlled nuclear energy company; it was restructured in 2016–2018 and its fuel-cycle business became Orano. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Orano",
+          "url": "https://www.orano.group/en"
+        }
+      ]
+    },
+    {
+      "funder": "Deep-C Consortium",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Deep-C Consortium was a research consortium led by Florida State University that studied the Deepwater Horizon oil spill with funding from the BP-funded Gulf of Mexico Research Initiative. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "GoMRI",
+          "url": "https://gulfresearchinitiative.org/"
+        }
+      ]
+    },
+    {
+      "funder": "Brabant Water N.V.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Brabant Water is the publicly owned drinking-water company for the Dutch province of North Brabant. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Brabant Water",
+          "url": "https://www.brabantwater.nl/"
+        }
+      ]
+    },
+    {
+      "funder": "Beta Cat Pharmaceuticals LLC",
+      "aliases": [],
+      "review": "description",
+      "summary": "Beta Cat Pharmaceuticals was a Houston biotech company developing cancer drugs that target the beta-catenin pathway; it later became Iterion Therapeutics. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Iterion Therapeutics",
+          "url": "https://www.iteriontherapeutics.com/"
+        }
+      ]
+    },
+    {
+      "funder": "EVEA",
+      "aliases": [],
+      "review": "description",
+      "summary": "EVEA is a French cooperative consultancy that does life-cycle assessment and eco-design work. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "EVEA",
+          "url": "https://evea-conseil.com/en"
+        }
+      ]
+    },
+    {
+      "funder": "Vinadeis",
+      "aliases": [
+        "val d’orbieu-uccoar",
+        "val d'orbieu-uccoar"
+      ],
+      "review": "description",
+      "summary": "Vinadeis is a French wine group in Languedoc, formerly Val d'Orbieu-UCCOAR. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Vinadeis",
+          "url": "https://www.vinadeis.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Access Midstream",
+      "aliases": [],
+      "review": "description",
+      "summary": "Access Midstream was a US natural-gas gathering company; it merged into Williams Partners in 2015. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Williams",
+          "url": "https://www.williams.com/"
+        }
+      ]
+    },
+    {
+      "funder": "DelAgua Group",
+      "aliases": [],
+      "review": "description",
+      "summary": "DelAgua is a company that distributes water filters and cookstoves in Rwanda and other countries, funded through the sale of carbon credits. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "DelAgua: Project Rwanda",
+          "url": "https://www.delagua.org/project-rwanda/"
+        }
+      ]
+    },
+    {
+      "funder": "California Dried Plums Board",
+      "aliases": [],
+      "review": "description",
+      "summary": "The California Dried Plum Board (now the California Prune Board) is the marketing and research board of California's prune growers, funded by grower assessments. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "California Prune Board",
+          "url": "https://californiaprunes.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Alberta Newsprint Company",
+      "aliases": [],
+      "review": "description",
+      "summary": "Alberta Newsprint Company runs a newsprint mill near Whitecourt, Alberta. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Alberta Newsprint Company",
+          "url": "https://www.anc.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Millar Western Forest Products Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Millar Western is a Canadian forest-products company based in Edmonton that makes lumber and pulp. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Millar Western",
+          "url": "https://www.millarwestern.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Tervita Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "Tervita was a Canadian environmental and waste services company for the energy industry; it merged with Secure Energy in 2021. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Secure Energy",
+          "url": "https://www.secure-energy.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Alberta-Pacific Forest Industries Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Alberta-Pacific Forest Industries (Al-Pac) runs a pulp mill in northern Alberta. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Al-Pac",
+          "url": "https://alpac.ca/"
+        }
+      ]
+    },
+    {
+      "funder": "West Fraser",
+      "aliases": [],
+      "review": "description",
+      "summary": "West Fraser is a Canadian wood-products company that makes lumber, panels and pulp. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "West Fraser",
+          "url": "https://www.westfraser.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Électricité de France S.A.",
+      "aliases": [
+        "electricite de france",
+        "edf"
+      ],
+      "review": "description",
+      "summary": "Électricité de France (EDF) is France's state-owned electricity company and runs the country's nuclear power plants. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "EDF",
+          "url": "https://www.edf.fr/en"
+        }
+      ]
+    },
+    {
+      "funder": "URS Energy and Construction, Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "URS was a US engineering and construction firm; AECOM acquired it in 2014. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "AECOM",
+          "url": "https://aecom.com/"
+        }
+      ]
+    },
+    {
+      "funder": "ACTEW Corporation Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "ACTEW Corporation, now Icon Water, is the water and sewerage utility owned by the Australian Capital Territory government. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Icon Water",
+          "url": "https://www.iconwater.com.au/"
+        }
+      ]
+    },
+    {
+      "funder": "Baker Hughes",
+      "aliases": [],
+      "review": "description",
+      "summary": "Baker Hughes is a US oilfield-services and energy-technology company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Baker Hughes",
+          "url": "https://www.bakerhughes.com/"
+        }
+      ]
+    },
+    {
+      "funder": "ArcelorMittal",
+      "aliases": [],
+      "review": "description",
+      "summary": "ArcelorMittal is a Luxembourg-based steel and mining company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "ArcelorMittal",
+          "url": "https://corporate.arcelormittal.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Waste Management, Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Waste Management (WM) is a US waste collection, landfill and recycling company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "WM",
+          "url": "https://www.wm.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Beijing Originwater Technology Co., Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Beijing Originwater Technology is a Chinese membrane water-treatment company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "MarketScreener: Beijing Originwater Technology",
+          "url": "https://www.marketscreener.com/quote/stock/BEIJING-ORIGINWATER-TECHN-9015337/"
+        }
+      ]
+    },
+    {
+      "funder": "International Lead Zinc Research Organization Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "The International Lead Zinc Research Organization (ILZRO) is the research arm of the lead and zinc industry. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "ILZRO",
+          "url": "https://www.ilzro.org/"
+        }
+      ]
+    },
+    {
+      "funder": "International Aluminium Institute",
+      "aliases": [],
+      "review": "description",
+      "summary": "The International Aluminium Institute is the global trade association of primary aluminium producers. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "International Aluminium Institute",
+          "url": "https://international-aluminium.org/"
+        }
+      ]
+    },
+    {
+      "funder": "Quark Expeditions",
+      "aliases": [],
+      "review": "description",
+      "summary": "Quark Expeditions is a polar tourism company that runs cruises to the Arctic and Antarctic. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Quark Expeditions",
+          "url": "https://www.quarkexpeditions.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Wildlife Media Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Wildlife Media is a US nonprofit (registered charity) that supports wildlife and ocean research and outreach. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Wildlife Media: GuideStar profile",
+          "url": "https://www.guidestar.org/profile/20-8802794"
+        }
+      ]
+    },
+    {
+      "funder": "Patagonia, Inc.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Patagonia is a US outdoor-clothing company; since 2022 its profits go to an environmental trust and nonprofit set up by its founder. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Patagonia",
+          "url": "https://www.patagonia.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Portland Cement Association",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Portland Cement Association is the US trade association of cement manufacturers. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Portland Cement Association",
+          "url": "https://www.cement.org/"
+        }
+      ]
+    },
+    {
+      "funder": "Tight Oil Resource Assessment consortium",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Tight Oil Resource Assessment (TORA) consortium is an industry-funded research programme at the University of Texas at Austin's Bureau of Economic Geology. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Bureau of Economic Geology",
+          "url": "https://www.beg.utexas.edu/"
+        }
+      ]
+    },
+    {
+      "funder": "CBCL Limited",
+      "aliases": [],
+      "review": "description",
+      "summary": "CBCL is an engineering and environmental consulting firm based in Halifax, Nova Scotia. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "CBCL",
+          "url": "https://www.cbcl.ca/"
+        }
+      ]
+    },
+    {
+      "funder": "AGAT Laboratories Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "AGAT Laboratories is a Canadian commercial testing laboratory for environmental, energy and mining samples. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "AGAT Laboratories",
+          "url": "https://www.agatlabs.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Carbios",
+      "aliases": [],
+      "review": "description",
+      "summary": "Carbios is a French company developing enzymes that break down plastics for recycling. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Carbios",
+          "url": "https://www.carbios.com/en/"
+        }
+      ]
+    },
+    {
+      "funder": "Engie",
+      "aliases": [
+        "gdf suez"
+      ],
+      "review": "description",
+      "summary": "Engie (formerly GDF Suez) is a French energy and utilities company in which the French state is the largest shareholder. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Engie",
+          "url": "https://www.engie.com/en"
+        }
+      ]
+    },
+    {
+      "funder": "Radioactive Waste Management Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Radioactive Waste Management was the UK government-owned company planning a geological disposal facility for radioactive waste; it is now part of Nuclear Waste Services. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Nuclear Waste Services",
+          "url": "https://www.gov.uk/government/organisations/nuclear-waste-services"
+        }
+      ]
+    },
+    {
+      "funder": "Compagnie Fruitière",
+      "aliases": [],
+      "review": "description",
+      "summary": "Compagnie Fruitière is a French fruit producer and distributor, based in Marseille, that grows bananas and other fruit in Africa and Latin America. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Compagnie Fruitière",
+          "url": "https://www.compagniefruitiere.fr/"
+        }
+      ]
+    },
+    {
+      "funder": "PetroChina Company Limited",
+      "aliases": [],
+      "review": "description",
+      "summary": "PetroChina is the listed oil and gas arm of China National Petroleum Corporation, a Chinese state-owned company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "PetroChina",
+          "url": "https://www.petrochina.com.cn/"
+        }
+      ]
+    },
+    {
+      "funder": "Espec Corp.",
+      "aliases": [],
+      "review": "description",
+      "summary": "Espec is a Japanese maker of environmental test chambers. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Espec",
+          "url": "https://www.espec.co.jp/english/"
+        }
+      ]
+    },
+    {
+      "funder": "Banco Santander",
+      "aliases": [],
+      "review": "description",
+      "summary": "Banco Santander is a Spanish bank that funds university programmes through Santander Universities. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Santander",
+          "url": "https://www.santander.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Manufacturers of Emission Controls Association",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Manufacturers of Emission Controls Association is the US trade association of makers of vehicle emission-control technology. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "MECA",
+          "url": "https://www.meca.org/"
+        }
+      ]
+    },
+    {
+      "funder": "SGS AXYS Analytical Services Ltd.",
+      "aliases": [],
+      "review": "description",
+      "summary": "SGS AXYS is a commercial laboratory in Sidney, British Columbia that analyses trace organic contaminants; it is part of SGS. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "SGS",
+          "url": "https://www.sgs.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Infiltrator Water Technologies, LLC",
+      "aliases": [],
+      "review": "description",
+      "summary": "Infiltrator Water Technologies is a US maker of septic and stormwater products. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Infiltrator Water Technologies",
+          "url": "https://www.infiltratorwater.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Neste Oyj",
+      "aliases": [],
+      "review": "description",
+      "summary": "Neste is a Finnish oil refiner and renewable-fuels producer in which the Finnish state is the largest shareholder. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Neste",
+          "url": "https://www.neste.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Dinex Ecocat Oy",
+      "aliases": [],
+      "review": "description",
+      "summary": "Dinex Ecocat is a Finnish maker of catalytic converters and exhaust after-treatment systems, part of Denmark's Dinex group. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Dinex",
+          "url": "https://www.dinex.net/"
+        }
+      ]
+    },
+    {
+      "funder": "Pegasor Oy",
+      "aliases": [],
+      "review": "description",
+      "summary": "Pegasor is a Finnish company that makes particle sensors for exhaust and air measurement. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Pegasor",
+          "url": "https://www.pegasor.fi/"
+        }
+      ]
+    },
+    {
+      "funder": "WSP",
+      "aliases": [],
+      "review": "description",
+      "summary": "WSP is a Canadian engineering and environmental consulting firm based in Montreal. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "WSP",
+          "url": "https://www.wsp.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Matrix New World Engineering",
+      "aliases": [],
+      "review": "description",
+      "summary": "Matrix New World Engineering is an environmental engineering firm based in Florham Park, New Jersey. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Matrix New World Engineering",
+          "url": "https://mnwe.com/about/"
+        }
+      ]
+    },
+    {
+      "funder": "American Membrane Technology Association",
+      "aliases": [],
+      "review": "description",
+      "summary": "The American Membrane Technology Association is the US trade association of the membrane water-treatment industry. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "AMTA",
+          "url": "https://www.amtaorg.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Merck KGaA",
+      "aliases": [],
+      "review": "description",
+      "summary": "Merck KGaA is a German science and technology company (pharmaceuticals, life-science tools and electronic materials), separate from the US company Merck & Co. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Merck KGaA",
+          "url": "https://www.merckgroup.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Saudi Aramco",
+      "aliases": [
+        "aramco"
+      ],
+      "review": "description",
+      "summary": "Saudi Aramco is Saudi Arabia's state-owned oil and gas company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Aramco",
+          "url": "https://www.aramco.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Phillips 66 Company",
+      "aliases": [],
+      "review": "description",
+      "summary": "Phillips 66 is a US oil refining, chemicals and pipeline company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Phillips 66",
+          "url": "https://www.phillips66.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Responsible Battery Coalition",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Responsible Battery Coalition is a US group of companies and organisations, mostly from the battery and car industries, that promotes battery recycling. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Responsible Battery Coalition",
+          "url": "https://www.responsiblebatterycoalition.org/"
+        }
+      ]
+    },
+    {
+      "funder": "Merck",
+      "aliases": [],
+      "review": "description",
+      "summary": "Merck is ambiguous: it can mean the US drug company Merck & Co. (MSD outside North America) or Germany's Merck KGaA. Funding statements often do not say which. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Merck & Co.",
+          "url": "https://www.merck.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Kaneka Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "Kaneka is a Japanese chemicals company that makes resins, functional materials and biodegradable PHBH polymer. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Kaneka",
+          "url": "https://www.kaneka.co.jp/en/"
+        }
+      ]
+    },
+    {
+      "funder": "BC Oil and Gas Research and Innovation Society",
+      "aliases": [],
+      "review": "description",
+      "summary": "The BC Oil and Gas Research and Innovation Society is a British Columbia nonprofit that funds environmental research on the oil and gas industry, financed by a levy on producers. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "BC OGRIS",
+          "url": "https://www.bcogris.ca/"
+        }
+      ]
+    },
+    {
+      "funder": "ExxonMobil Foundation",
+      "aliases": [],
+      "review": "description",
+      "summary": "The ExxonMobil Foundation is the charitable foundation of ExxonMobil. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "ExxonMobil: community",
+          "url": "https://corporate.exxonmobil.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Poul Due Jensens Fond",
+      "aliases": [],
+      "review": "description",
+      "summary": "Poul Due Jensen's Foundation (the Grundfos Foundation) is the Danish foundation that owns the pump maker Grundfos and funds research grants. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Grundfos Foundation",
+          "url": "https://www.pdjf.dk/en/"
+        }
+      ]
+    },
+    {
+      "funder": "Eastman Chemical Company",
+      "aliases": [],
+      "review": "description",
+      "summary": "Eastman is a US specialty-chemicals company based in Kingsport, Tennessee. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Eastman",
+          "url": "https://www.eastman.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Paques Biomaterials BV",
+      "aliases": [],
+      "review": "description",
+      "summary": "Paques Biomaterials is a Dutch company, part of the Paques group, that develops biodegradable plastics (PHA) from wastewater. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Paques",
+          "url": "https://en.paques.nl/"
+        }
+      ]
+    },
+    {
+      "funder": "Slibverwerking Noord-Brabant",
+      "aliases": [],
+      "review": "description",
+      "summary": "Slibverwerking Noord-Brabant (SNB) incinerates sewage sludge in Moerdijk, the Netherlands, and is owned by Dutch regional water authorities. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "SNB",
+          "url": "https://www.snb.nl/"
+        }
+      ]
+    },
+    {
+      "funder": "Alberta Upstream Petroleum Research Fund",
+      "aliases": [],
+      "review": "description",
+      "summary": "The Alberta Upstream Petroleum Research Fund is an industry research fund for Alberta's upstream oil and gas sector, run through Petroleum Technology Alliance Canada. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "PTAC",
+          "url": "https://ptac.org/"
+        }
+      ]
+    },
+    {
+      "funder": "Umeå Energi AB",
+      "aliases": [],
+      "review": "description",
+      "summary": "Umeå Energi is the municipally owned energy company of Umeå, Sweden. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Umeå kommun: Umeå Energi AB",
+          "url": "https://www.umea.se/byggaboochmiljo/samhallsutvecklingochhallbarhet/klimatmiljoochhallbarhet/umeaklimatfardplan/anslutnapartners/umeaenergiab.4.1c516331188411f18ab218d1.html"
+        }
+      ]
+    },
+    {
+      "funder": "MathWorks",
+      "aliases": [],
+      "review": "description",
+      "summary": "MathWorks is a US software company that makes MATLAB and Simulink. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "MathWorks",
+          "url": "https://www.mathworks.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Amorepacific Corporation",
+      "aliases": [],
+      "review": "description",
+      "summary": "Amorepacific is a South Korean cosmetics company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Amorepacific",
+          "url": "https://www.apgroup.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Southern California Gas Company",
+      "aliases": [],
+      "review": "description",
+      "summary": "Southern California Gas Company (SoCalGas) is the largest US natural-gas distribution utility, owned by Sempra. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "SoCalGas",
+          "url": "https://www.socalgas.com/"
+        }
+      ]
+    },
+    {
+      "funder": "Sinopec",
+      "aliases": [
+        "china petrochemical corporation"
+      ],
+      "review": "description",
+      "summary": "Sinopec (China Petrochemical Corporation) is a Chinese state-owned oil refining, petrochemical and oil and gas company. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Sinopec",
+          "url": "https://www.sinopec.com/listco/en/"
+        }
+      ]
+    },
+    {
+      "funder": "Loblaws",
+      "aliases": [],
+      "review": "description",
+      "summary": "Loblaw Companies is Canada's largest food and pharmacy retailer. Its documented track record has not been reviewed yet.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Loblaw Companies",
+          "url": "https://www.loblaw.ca/"
+        }
+      ]
     }
   ]
 }

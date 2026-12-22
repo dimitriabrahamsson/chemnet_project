@@ -55,7 +55,10 @@ FUNDER_MERGES = {
         'Safety and Environmental Assurance Centre, Unilever',
     ),
     'Saudi Aramco': ('Aramco Services Company',),
-    'Sinopec': ('SINOPEC Zhenhai Refining & Chemical Company',),
+    'Sinopec': ('SINOPEC Zhenhai Refining & Chemical Company', 'China Petrochemical Corporation'),
+    # Renamed: GDF Suez became Engie in 2015; Val d'Orbieu-UCCOAR now trades as Vinadeis.
+    'Engie': ('GDF Suez',),
+    'Vinadeis': ('Val d’Orbieu-UCCOAR',),
     'General Electric': ('GE Oil and Gas',),
     'Microsoft': (
         'Microsoft Research Asia',
