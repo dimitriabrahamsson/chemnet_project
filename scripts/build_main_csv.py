@@ -23,6 +23,10 @@ Choices made here, so they are visible in one place:
   abstracts.
 * A few abbreviations that PubChem resolves to the wrong compound are
   corrected (``CHEMICAL_KEY_OVERRIDES``).
+* Funder names whose accented letters CrossRef stored as '?' ("f?r",
+  "Funda??o") get their letters back where the dataset shows the right
+  spelling (see ``funder_names.py``), and UTF-8 read as Latin-1
+  ("ForskningsrÃ¥d") is decoded again.
 """
 import argparse
 import html
@@ -31,6 +35,9 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from funder_names import FunderNameRepair, fix_mojibake  # noqa: E402
 
 FIRST_YEAR = 2002
 LAST_YEAR = 2024
@@ -102,6 +109,12 @@ def build(folder):
         papers['Affiliations'] = papers['Affiliations Normalized'].fillna(papers['Affiliations'])
     for column in ('Title', 'Abstract', 'Authors', 'Affiliations', 'Funding Sources'):
         papers[column] = papers[column].map(clean_text)
+    papers['Authors'] = papers['Authors'].map(fix_mojibake)
+    repair = FunderNameRepair(
+        papers['Funding Sources'],
+        reference_texts=pd.concat([papers['Affiliations'], papers['Authors'], papers['Title']]),
+    )
+    papers['Funding Sources'] = papers['Funding Sources'].map(repair.repair_cell)
 
     papers['Chemicals with InChIKey'] = papers['Chemicals with InChIKey'].map(fix_chemical_items)
     papers['Chemicals Mentioned'] = papers['Chemicals Mentioned'].where(

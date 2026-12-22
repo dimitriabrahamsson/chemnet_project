@@ -428,3 +428,30 @@ class UniversityProfileTests(TestCase):
 
         none = rows_containing(unis, 'University', 'Nowhere University', normalize=lower)
         self.assertTrue(merge_university_rows(none, 'Nowhere University').empty)
+
+
+class FunderNameRepairTests(TestCase):
+    """scripts/funder_names.py puts back letters CrossRef stored as '?'."""
+
+    def test_repairs_question_marks_and_mojibake(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+        from funder_names import FunderNameRepair
+
+        cells = [
+            'Bundesministerium für Bildung und Forschung; Vetenskapsrådet',
+            'Stiftelsen för Strategisk Forskning; Natural Resources Canada',
+            'Bundesministerium f?r Bildung und Forschung; Vetenskapsr??det',
+            'Stiftelsen f?r?Strategisk Forskning; Canada?s Oil Sands Innovation Alliance',
+            'Det Frie ForskningsrÃ¥d; Not Found',
+        ]
+        repair = FunderNameRepair(cells, reference_texts=['institut für umwelt, universität bremen'])
+        self.assertEqual(repair.repair_cell(cells[2]),
+                         'Bundesministerium für Bildung und Forschung; Vetenskapsrådet')
+        self.assertEqual(repair.repair_cell(cells[3]),
+                         'Stiftelsen för Strategisk Forskning; Canada’s Oil Sands Innovation Alliance')
+        self.assertEqual(repair.repair_cell(cells[4]), 'Det Frie Forskningsråd; Not Found')
+        self.assertEqual(repair.repair_name('Universit?t Bremen'), 'Universität Bremen')
+        # A '?' nothing explains is left alone rather than guessed.
+        self.assertEqual(repair.repair_name('Xyz?q Fund'), 'Xyz?q Fund')
