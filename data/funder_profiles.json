@@ -1093,6 +1093,177 @@
           ]
         }
       ]
+    },
+    {
+      "funder": "Veolia",
+      "aliases": [
+        "veolia north america",
+        "veolia environnement"
+      ],
+      "summary": "Veolia is a French water, waste and energy services company. Its US arm, Veolia North America, was hired by the City of Flint in 2015 during the Flint water crisis and was later sued over that work.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2015–2025",
+          "what": "Michigan's Attorney General sued Veolia North America, alleging that it failed to properly identify corrosion control treatment problems in Flint's water, which worsened and prolonged the Flint water crisis.",
+          "outcome": "In February 2025 Veolia North America agreed to pay $53 million to settle claims by about 26,000 individual plaintiffs, and the State dismissed its own suit.",
+          "sources": [
+            {
+              "label": "Michigan Attorney General, 21 Feb 2025",
+              "url": "https://www.michigan.gov/ag/news/press-releases/2025/02/21/ag-nessel-announces-53m-flint-water-settlement-with-veolia-north-america"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Toyota Motor Corporation",
+      "aliases": [
+        "toyota",
+        "toyota motor corp"
+      ],
+      "summary": "Toyota Motor Corporation is a Japanese carmaker. In 2014 it admitted to US prosecutors that it misled consumers and regulators about safety defects that caused unintended acceleration.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2009–2010, resolved 19 Mar 2014",
+          "what": "Toyota admitted that it misled US consumers by concealing and making deceptive statements about two safety issues that caused unintended acceleration (floor-mat entrapment and \"sticky\" pedals). Prosecutors said it also misled NHTSA and Congress.",
+          "outcome": "Deferred prosecution agreement on one count of wire fraud; $1.2 billion penalty and an independent monitor.",
+          "sources": [
+            {
+              "label": "US Attorney SDNY, 19 Mar 2014",
+              "url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charge-against-toyota-motor-corporation-and"
+            },
+            {
+              "label": "Deferred prosecution agreement",
+              "url": "https://www.justice.gov/sites/default/files/opa/legacy/2014/03/19/toyota-def-pros-agr.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Tencent",
+      "aliases": [
+        "tencent holdings",
+        "tencent holdings limited"
+      ],
+      "summary": "Tencent Holdings is a Chinese internet and technology company listed in Hong Kong, best known for WeChat and online games. This review found no court ruling, agency finding or peer-reviewed study about Tencent influencing science, research or environmental and health regulation.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Tencent 2019 Annual Report",
+          "url": "https://static.www.tencent.com/uploads/2020/04/02/ed18b0a8465d8bb733e338a1abe76b73.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "Teck Resources Limited",
+      "aliases": [
+        "teck",
+        "teck resources",
+        "teck coal",
+        "teck coal limited",
+        "teck cominco"
+      ],
+      "summary": "Teck Resources is a Canadian mining company (coal, copper, zinc). It has been convicted under Canada's Fisheries Act for water pollution from its Elk Valley coal mines and held liable in US court for cleanup costs from smelter waste it dumped into the Columbia River.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2012, sentenced 26 Mar 2021",
+          "what": "Teck Coal Limited let selenium and calcite leach from its Fording River and Greenhills coal mines in British Columbia's Elk Valley into the Fording River.",
+          "outcome": "Pleaded guilty to two Fisheries Act charges; ordered to pay $60 million in fines and monetary orders.",
+          "sources": [
+            {
+              "label": "Environment and Climate Change Canada, Mar 2021",
+              "url": "https://www.canada.ca/en/environment-climate-change/news/2021/03/teck-coal-limited-ordered-to-pay-60-million-under-the-fisheries-act-and-must-comply-with-a-direction-requiring-pollution-reduction-measures.html"
+            }
+          ]
+        },
+        {
+          "period": "Decided 14 Sep 2018",
+          "what": "Teck dumped waste from its Trail, British Columbia smelter into the Columbia River, which flows into Washington State.",
+          "outcome": "The US Court of Appeals for the Ninth Circuit upheld that Teck is liable under CERCLA (Superfund) as an \"arranger\", for more than $8.25 million in response costs to the Confederated Tribes of the Colville Reservation.",
+          "sources": [
+            {
+              "label": "Pakootas v. Teck Cominco Metals, 905 F.3d 565 (9th Cir. 2018)",
+              "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/16-35742/16-35742-2018-09-14.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "South Australian Water Corporation",
+      "aliases": [
+        "sa water",
+        "south australian water"
+      ],
+      "summary": "The South Australian Water Corporation (SA Water) is the State of South Australia's water and wastewater utility, a corporation set up and owned by the state government under the South Australian Water Corporation Act 1994. Like other publicly owned utilities it is classed as a company on this site. This review found no court ruling, agency finding or peer-reviewed study about SA Water influencing science or regulation.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "South Australian Water Corporation Act 1994",
+          "url": "https://www.legislation.sa.gov.au/__legislation/lz/c/a/south%20australian%20water%20corporation%20act%201994/current/1994.82.auth.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "General Motors Corporation",
+      "aliases": [
+        "general motors",
+        "general motors company",
+        "gm"
+      ],
+      "summary": "General Motors is a US carmaker. In 2015 it admitted to US prosecutors that it hid a deadly ignition-switch defect from the federal safety regulator.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "Resolved 17 Sep 2015",
+          "what": "GM failed to disclose to NHTSA an ignition-switch defect that could slip out of \"Run\" and disable frontal airbags, and misled US consumers about it. GM acknowledged 15 deaths caused by the defect.",
+          "outcome": "Deferred prosecution agreement on charges of concealing material facts from NHTSA and wire fraud; $900 million forfeited and an independent monitor.",
+          "sources": [
+            {
+              "label": "US Attorney SDNY, 17 Sep 2015",
+              "url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charges-against-general-motors-and-deferred"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "American Petroleum Institute",
+      "aliases": [
+        "api"
+      ],
+      "summary": "The American Petroleum Institute (API) is the main US oil and gas trade association and also funds and runs research. Peer-reviewed historical work shows API had research warning of CO2-driven global warming by the 1960s, and that it handled benzene toxicity research in ways that favoured industry.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "1950s–1960s (published Dec 2018)",
+          "what": "The oil industry, including API, was told about the risk of global warming from CO2, including through a 1968 report API commissioned from the Stanford Research Institute.",
+          "outcome": "Documented in a peer-reviewed history in Nature Climate Change.",
+          "sources": [
+            {
+              "label": "Franta, Nature Climate Change 8, 1024–1025 (2018)",
+              "url": "https://doi.org/10.1038/s41558-018-0349-9"
+            }
+          ]
+        },
+        {
+          "period": "1940s–2000s (published 2006)",
+          "what": "Petrochemical industry representatives withheld or misread evidence that benzene harms humans, and API raised money for a benzene study in China whose intended conclusions it had announced in advance.",
+          "outcome": "Documented in a peer-reviewed review by a former OSHA cancer-policy official.",
+          "sources": [
+            {
+              "label": "Infante, Int J Occup Environ Health 12, 268–272 (2006)",
+              "url": "https://doi.org/10.1179/oeh.2006.12.3.268"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
