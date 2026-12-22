@@ -7,7 +7,11 @@ dozens of small nodes and bars, so they are merged into "national science
 foundation" when the data is loaded.
 """
 import re
+import unicodedata
+from collections import Counter
+from functools import lru_cache
 
+from .funder_merges import FUNDER_MERGES
 from .funding_stats import FUNDING_PLACEHOLDERS
 
 NSF = 'National Science Foundation'
@@ -70,12 +74,125 @@ _NSF_PROGRAM = re.compile(r'^nsf\b')
 PARENT_CATEGORY = {NSF: 'Government'}
 
 
+_STOPWORDS = frozenset({'of', 'for', 'and', 'the', 'in', 'on', 'at', 'to'})
+_LEGAL_SUFFIX = re.compile(
+    r'(?:,?\s+(?:inc|incorporated|corporation|corp|company|co|ltd|limited|llc|plc|ag|gmbh'
+    r'|s\.?a|b\.?v|n\.?v|s\.?p\.?a|co\.,? ltd)\.?)+$',
+    re.IGNORECASE,
+)
+_TRAILING_PARENS = re.compile(r'\s*\(([^()]*)\)\s*$')
+
+
+def _is_abbreviation(inner, base):
+    """True if "(inner)" after ``base`` only repeats an acronym of it, like
+    "Department for Environment, Food and Rural Affairs (Defra)" or "(NSF)"."""
+    inner = inner.strip()
+    if inner.isupper() and len(inner) <= 8 and ' ' not in inner:
+        return True
+    words = re.findall(r'[A-Za-z0-9]+', base.replace('&', ' and '))
+    initials = ''.join(w[0] for w in words).casefold()
+    content = ''.join(w[0] for w in words if w.casefold() not in _STOPWORDS).casefold()
+    return inner.casefold() in (initials, content)
+
+
+@lru_cache(maxsize=None)
+def name_key(name):
+    """A spelling-insensitive key for a funder name.
+
+    Two names with the same key are the same funder written differently:
+    case, accents, punctuation, "&" vs "and", a leading "The", quotes, a
+    trailing acronym in brackets or a legal suffix such as "Inc." or "Ltd".
+    Words are never dropped from the middle, so "Ministry of Environment" and
+    "Ministry of the Environment" (different countries) stay apart.
+    """
+    text = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode()
+    text = text.replace('\\', '').strip(' "\'')
+    match = _TRAILING_PARENS.search(text)
+    if match and _is_abbreviation(match.group(1), text[:match.start()]):
+        text = text[:match.start()]
+    text = re.sub(r'^the\s+', '', text.strip(), flags=re.IGNORECASE)
+    text = _LEGAL_SUFFIX.sub('', text)
+    text = text.replace('&', ' and ').casefold()
+    text = re.sub(r'[^a-z0-9]+', ' ', text)
+    text = re.sub(r'\bu s\b', 'us', text)
+    return ' '.join(text.split())
+
+
+# Hand-checked merges (utils/funder_merges.py), by key.
+_MERGE_TARGETS = {}
+for _canonical, _variants in FUNDER_MERGES.items():
+    for _variant in (_canonical,) + tuple(_variants):
+        _MERGE_TARGETS[name_key(_variant)] = _canonical
+
+# Spelling variants seen in the loaded data, by key (see merge_funder_variants).
+_PREFERRED = {}
+# Shown name -> every name in the data that is shown under it.
+_MEMBERS = {}
+
+
 def canonical_funder(name):
-    """Return the parent funder's name for a sub-unit, else the name unchanged."""
-    key = str(name or '').strip().lower()
-    if key in NSF_SUBUNITS or _NSF_PROGRAM.match(key):
+    """Return the name a funder is shown under: its parent for a sub-unit, the
+    hand-checked name for a known duplicate, else its most used spelling."""
+    text = str(name or '').strip()
+    lowered = text.lower()
+    if lowered in NSF_SUBUNITS or _NSF_PROGRAM.match(lowered):
         return NSF
-    return str(name or '').strip()
+    key = name_key(text)
+    return _MERGE_TARGETS.get(key) or _PREFERRED.get(key) or text
+
+
+def merge_funder_variants(funding_texts):
+    """Learn each funder's most used spelling from the studies' "a; b; c"
+    funding strings, so that every spelling of a name is shown as one funder.
+
+    Call once on the loaded data, before canonicalize_funding_text.
+    """
+    counts = Counter()
+    for text in funding_texts:
+        if isinstance(text, str):
+            counts.update({part.strip() for part in text.split(';') if part.strip()})
+    best = {}
+    for name, count in counts.items():
+        key = name_key(name)
+        if not key:
+            continue
+        # Most studies wins; on a tie prefer no leading "the"/quote, then accents kept.
+        rank = (count, not re.match(r'^(the\s|["\'“‘])', name, re.IGNORECASE), not name.isascii(), name)
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, name)
+    _PREFERRED.clear()
+    _PREFERRED.update({key: name for key, (_, name) in best.items()})
+    _MEMBERS.clear()
+    for name, count in counts.items():
+        _MEMBERS.setdefault(canonical_funder(name), Counter())[name] += count
+
+
+def inherit_merged_categories(categories, records, classify=None):
+    """Give a merged funder with no category the category of the names it
+    absorbed (e.g. "Grantová Agentura České Republiky" is classified, the
+    shown spelling is not). The most used variant's category wins.
+
+    ``categories`` and ``records`` are updated in place as in
+    funder_rules.fill_unknown_categories; ``classify`` is an optional
+    name -> category fallback for variants the file does not list.
+    Returns how many names got a category.
+    """
+    unknown = ('', None, 'Unknown')
+    filled = 0
+    for shown, members in _MEMBERS.items():
+        if categories.get(shown, 'Unknown') not in unknown:
+            continue
+        for name, _ in members.most_common():
+            category = categories.get(name, 'Unknown')
+            if category in unknown and classify is not None:
+                category = classify(name)
+            if category not in unknown:
+                categories[shown] = category
+                record = records.get(shown)
+                records[shown] = {**record, 'category': category} if isinstance(record, dict) else category
+                filled += 1
+                break
+    return filled
 
 
 def canonicalize_funding_text(text):

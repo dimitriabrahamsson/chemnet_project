@@ -5,7 +5,7 @@ from collections import Counter
 CATEGORY_ORDER = ('Government', 'University', 'Foundation', 'Company', 'Industry Nonprofit', 'Unknown')
 
 
-FUNDING_PLACEHOLDERS = frozenset({'not found', 'not found.'})
+FUNDING_PLACEHOLDERS = frozenset({'not found', 'not found.', 'please see the attached file', 'please see the attached file.'})
 
 
 def compute_funding_stats(funding_sources, classifications):
