@@ -37,10 +37,73 @@ tecnològica région aménagement béarn étrangères
 undersøgelser grønland agroøkologi zürcher niederösterreichische secretaría
 """.split()
 
-# Whole names the word rules can't settle.
+# Whole names the word rules can't settle, checked by hand against each
+# organisation's own spelling (Dec 2026).
 NAME_OVERRIDES = {
     'Vereniging van Rivier?water?bedrijven': 'Vereniging van Rivierwaterbedrijven',
     'Vysok? Ucen? Technick? v Brne': 'Vysoké Učení Technické v Brně',
+    'Laboratoire d??cologie et Biologie des Interactions, Universit? de Poitiers': 'Laboratoire d’Écologie et Biologie des Interactions, Université de Poitiers',
+    'Vi?n H?n l?m Khoa h?c v? C?ng ngh? Vi?t Nam': 'Viện Hàn lâm Khoa học và Công nghệ Việt Nam',
+    'Scientific and Technological Innovation and Development Project for Provincial Institutes of China Meteorological Administration???Zhejiang???': 'Scientific and Technological Innovation and Development Project for Provincial Institutes of China Meteorological Administration (Zhejiang)',
+    "Direction R?gionale de l'Environnement, de l'Am?nagement et du Logement Auvergne Rh?ne-Alpes": "Direction Régionale de l'Environnement, de l'Aménagement et du Logement Auvergne Rhône-Alpes",
+    'Agence r?gionale de sant? Auvergne-Rh?ne-Alpes': 'Agence régionale de santé Auvergne-Rhône-Alpes',
+    '???National Natural Science Foundation of China': 'National Natural Science Foundation of China',
+    'Minist??rio da Ci??ncia, Tecnologia e Inova????o': 'Ministério da Ciência, Tecnologia e Inovação',
+    'MinistÃ©rio da CiÃªncia, Tecnologia e InovaÃ§Ã£o': 'Ministério da Ciência, Tecnologia e Inovação',
+    'Institut for Vand og Milj?teknologi, Danmarks Tekniske Universitet': 'Institut for Vand og Miljøteknologi, Danmarks Tekniske Universitet',
+    'Institut for Vand og Milj??teknologi, Danmarks Tekniske Universitet': 'Institut for Vand og Miljøteknologi, Danmarks Tekniske Universitet',
+    'Ty?- ja Elinkeinoministeri?': 'Työ- ja Elinkeinoministeriö',
+    'Institut Th?matique Multi Organismes': 'Institut Thématique Multi Organismes',
+    "Minist?re de l'?conomie, de la Science et de l'Innovation - Qu?bec": "Ministère de l'Économie, de la Science et de l'Innovation - Québec",
+    'N?rings- og Fiskeridepartementet': 'Nærings- og Fiskeridepartementet',
+    'Expedici?n Malaspina 2010': 'Expedición Malaspina 2010',
+    'The State Key Laboratory of Urban Water Resource and Environment (Harbin Institute of Technology???': 'The State Key Laboratory of Urban Water Resource and Environment (Harbin Institute of Technology)',
+    'GDAS??? Project of Science and Technology Development': 'GDAS’ Project of Science and Technology Development',
+    'GDAS? Project of Science and Technology Development': 'GDAS’ Project of Science and Technology Development',
+    'State Environmental Protection Key Laboratory of Integrated Surface Water-???Groundwater Pollution Control, Southern University of Science and Technology': 'State Environmental Protection Key Laboratory of Integrated Surface Water-Groundwater Pollution Control, Southern University of Science and Technology',
+    'Comiss??o Interministerial para os Recursos do Mar': 'Comissão Interministerial para os Recursos do Mar',
+    'Ulkoministeri?': 'Ulkoministeriö',
+    'Direcci??n General de Asuntos del Personal Acad??mico, Universidad Nacional Aut??noma de M??xico': 'Dirección General de Asuntos del Personal Académico, Universidad Nacional Autónoma de México',
+    'Canc??rop??le Ile de France': 'Cancéropôle Ile de France',
+    'Ministerstwo Nauki i Szkolnictwa Wy??szego': 'Ministerstwo Nauki i Szkolnictwa Wyższego',
+    'Ã?cole Polytechnique FÃ©dÃ©rale de Lausanne': 'École Polytechnique Fédérale de Lausanne',
+    'ERAN???s Collaborative Research Project': 'ERAN’s Collaborative Research Project',
+    'Vedeck?? Grantov?? Agent??ra M??VVa?? SR a SAV': 'Vedecká Grantová Agentúra MŠVVaŠ SR a SAV',
+    'Akademia G??rniczo-Hutnicza im. Stanislawa Staszica': 'Akademia Górniczo-Hutnicza im. Stanisława Staszica',
+    'Akademia G?rniczo-Hutnicza im. Stanislawa Staszica': 'Akademia Górniczo-Hutnicza im. Stanisława Staszica',
+    'Instytut Meteorologii i Gospodarki Wodnej - Pa??stwowy Instytut Badawczy': 'Instytut Meteorologii i Gospodarki Wodnej - Państwowy Instytut Badawczy',
+    'Corporaci?n Minera de Bolivia': 'Corporación Minera de Bolivia',
+    'Esm??e Fairbairn Foundation': 'Esmée Fairbairn Foundation',
+    'Comiss??o de Coordena????o e Desenvolvimento Regional do Norte': 'Comissão de Coordenação e Desenvolvimento Regional do Norte',
+    'Le regroupement des ?cotoxicologues du Qu?bec': 'Le regroupement des écotoxicologues du Québec',
+    'S?chsisches Staatsministerium f?r Wissenschaft und Kunst': 'Sächsisches Staatsministerium für Wissenschaft und Kunst',
+    'Marshallplan-Jubil?umsstiftung': 'Marshallplan-Jubiläumsstiftung',
+    'Agence de l???Eau Rh??ne M??diterrran??e Corse': 'Agence de l’Eau Rhône Méditerranée Corse',
+    "Associaci? Catalana d'Universitats P?bliques": "Associació Catalana d'Universitats Públiques",
+    'Tru?ng Ð?i h?c Kinh t? - Lu?t, Ð?i h?c Qu?c gia Thành ph? H? Chí Minh': 'Trường Đại học Kinh tế - Luật, Đại học Quốc gia Thành phố Hồ Chí Minh',
+    'Diputaci?n Foral de Gipuzkoa': 'Diputación Foral de Gipuzkoa',
+    'Orsz?gos Tudom?nyos Kutat?si Alapprogramok': 'Országos Tudományos Kutatási Alapprogramok',
+    'Tempus K?zalap?tv?ny': 'Tempus Közalapítvány',
+    'Innov?ci?s ?s Technol?giai Miniszt?rium': 'Innovációs és Technológiai Minisztérium',
+    'L?nsf?rs?kringar G?teborg and Bohusl?n': 'Länsförsäkringar Göteborg and Bohuslän',
+    'If Skadef?rs?kring': 'If Skadeförsäkring',
+    'L?nsf?rs?kringar ?lvsborg': 'Länsförsäkringar Älvsborg',
+    'M?nchner Zentrum f?r Gesundheitswissenschaften': 'Münchner Zentrum für Gesundheitswissenschaften',
+    'Fondo de Financiamiento de Centros de Investigaci?n en ?reas Prioritarias': 'Fondo de Financiamiento de Centros de Investigación en Áreas Prioritarias',
+    'Hans B?ckler Stiftung': 'Hans Böckler Stiftung',
+    'Ag?ncia Nacional do Petr?leo, G?s Natural e Biocombust?veis': 'Agência Nacional do Petróleo, Gás Natural e Biocombustíveis',
+    'Teknologiateollisuuden 100-Vuotisjuhlas??ti?': 'Teknologiateollisuuden 100-Vuotisjuhlasäätiö',
+    'RECETOX Pr?rodovedeck? Fakulty Masarykovy Univerzity': 'RECETOX Přírodovědecké Fakulty Masarykovy Univerzity',
+    'Centre interdisciplinaire de recherche en op?rationnalisation du d?veloppement durable': 'Centre interdisciplinaire de recherche en opérationnalisation du développement durable',
+    "Minist?re de l'?conomie, de l'Innovation et de l'Energie de Qu?bec": "Ministère de l'Économie, de l'Innovation et de l'Énergie de Québec",
+    'U.S. Department of Energy (DOE), Office of Science, Energy Earthshot Initiative as part of the Carbon dioxide removal and high-performance computing: Planetary Boundaries of Earth Shots??? project': 'U.S. Department of Energy (DOE), Office of Science, Energy Earthshot Initiative as part of the Carbon dioxide removal and high-performance computing: Planetary Boundaries of Earth Shots project',
+    'Forskningsr?det i Syd?stra Sverige': 'Forskningsrådet i Sydöstra Sverige',
+    'Region ?sterg?tland': 'Region Östergötland',
+    'Direcci? General de Recerca, Generalitat de Catalunya': 'Direcció General de Recerca, Generalitat de Catalunya',
+    'Be?ing Association for Science and Technology': 'Beijing Association for Science and Technology',
+    'Nieders?chsisches Ministerium f?r Wissenschaft und Kultur': 'Niedersächsisches Ministerium für Wissenschaft und Kultur',
+    'Programme National de T?l?detection Spatiale': 'Programme National de Télédétection Spatiale',
+    '?cole des Hautes ?tudes en Sant? Publique': 'École des Hautes Études en Santé Publique',
 }
 
 _WORD = re.compile(r"[^\W\d_]+")
@@ -162,6 +225,8 @@ class FunderNameRepair:
         return name
 
     def repair_name(self, name):
+        if name in NAME_OVERRIDES:
+            return NAME_OVERRIDES[name]
         if '?' not in name:
             return fix_mojibake(name)
         if name in self._cache:
