@@ -8,7 +8,7 @@
         "the dow chemical company",
         "dow"
       ],
-      "summary": "Dow, based in Midland, Michigan, is one of the world's largest makers of plastics and industrial chemicals, and until 2019 of agricultural chemicals (Dow AgroSciences, now part of Corteva). The record below shows Dow paying penalties for withholding adverse-effect reports from EPA, over safety claims for a pesticide, and over payments to Indian officials who registered its pesticides. Dow's own records show early knowledge of reproductive and skin toxicity in products it made.",
+      "summary": "Dow, based in Midland, Michigan, is one of the world's largest makers of plastics and industrial chemicals, and until 2019 of agricultural chemicals (Dow AgroSciences, now part of Corteva). The record below shows Dow paying penalties for withholding adverse-effect reports from EPA, over safety claims for a pesticide, and over payments to Indian officials who registered its pesticides. Dow was among the companies that kept animal evidence of vinyl chloride's cancer risk from a US health agency in 1973. Dow's own records show early knowledge of reproductive and skin toxicity in products it made.",
       "last_reviewed": "2026-12-22",
       "record": [
         {
@@ -45,6 +45,17 @@
             {
               "label": "EPA press release, May 1995",
               "url": "https://www.epa.gov/archive/epapages/newsroom_archive/newsreleases/c242c22e55b84f5c8525644c005d4c85.html"
+            }
+          ]
+        },
+        {
+          "period": "1972–1974",
+          "what": "Under a secrecy agreement, US and European vinyl chloride makers, including Dow, were shown Cesare Maltoni's findings that vinyl chloride caused cancer in animals, at the Manufacturing Chemists Association's Washington headquarters in November 1972. At a July 1973 meeting with the US National Institute for Occupational Safety and Health, which had asked for all hazard information, Dow, Ethyl, Union Carbide and the association did not mention Maltoni's evidence of cancer at 250 ppm.",
+          "outcome": "The findings stayed confidential until 1974.",
+          "sources": [
+            {
+              "label": "Soffritti et al., \"Vinyl chloride: a saga of secrecy\", Late Lessons from Early Warnings II, ch. 8, European Environment Agency (2013)",
+              "url": "https://eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-8"
             }
           ]
         },
@@ -478,6 +489,177 @@
               "url": "https://ppsc-sppc.gc.ca/eng/nws-nvs/2010/22_10_10.html"
             }
           ]
+        }
+      ]
+    },
+    {
+      "funder": "AstraZeneca",
+      "aliases": [],
+      "summary": "AstraZeneca is a British-Swedish pharmaceutical company. Its documented record includes a US settlement over allegations that it promoted the antipsychotic Seroquel for unapproved uses, partly through ghostwritten articles and paid doctors.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2010",
+          "what": "The US alleged that from 2001 to 2006 AstraZeneca marketed Seroquel for uses the FDA had not approved, including aggression, Alzheimer's disease, anxiety, ADHD, dementia and depression. The allegations included influencing the content of company-sponsored medical education, using ghostwritten articles and studies that doctors had not conducted, and paying doctors as authors and speakers in violation of the Anti-Kickback Statute.",
+          "outcome": "AstraZeneca paid $520 million to resolve the allegations and signed a five-year Corporate Integrity Agreement.",
+          "sources": [
+            {
+              "label": "US Department of Justice, 27 Apr 2010",
+              "url": "https://www.justice.gov/opa/pr/2010/April/10-civ-487.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "American Chemistry Council",
+      "aliases": [
+        "chemical manufacturers association",
+        "manufacturing chemists association"
+      ],
+      "summary": "The American Chemistry Council is the main US chemical industry trade association, known until 2000 as the Chemical Manufacturers Association and before that the Manufacturing Chemists Association (MCA). The record shows the MCA hosting a 1972 industry meeting where secret evidence that vinyl chloride causes cancer was shared, and the evidence then being withheld from a US health agency. More recently, ACC sued over the scientific review of EPA's formaldehyde assessment.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2023–2024",
+          "what": "ACC sued the National Academy of Sciences and EPA, alleging the Academy's committee reviewing EPA's draft formaldehyde assessment was unbalanced and had undisclosed conflicts. The committee's report had supported EPA's draft.",
+          "outcome": "The court dismissed the case in March 2024 without ruling on the merits: no jurisdiction over the Academy, and no standing against EPA.",
+          "sources": [
+            {
+              "label": "ACC v. National Academy of Sciences, D.D.C., 15 Mar 2024",
+              "url": "https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2023cv02113/257706/31"
+            }
+          ]
+        },
+        {
+          "period": "1972–1974",
+          "what": "Under a secrecy agreement, US and European vinyl chloride makers, including Dow and Union Carbide, were shown Cesare Maltoni's findings that vinyl chloride caused cancer in animals at the MCA's Washington headquarters in November 1972. At a July 1973 meeting with the US National Institute for Occupational Safety and Health, which had asked for all hazard information, Dow, Ethyl, Union Carbide and the MCA did not mention Maltoni's evidence of cancer at 250 ppm.",
+          "outcome": "The findings stayed confidential until 1974.",
+          "sources": [
+            {
+              "label": "Soffritti et al., \"Vinyl chloride: a saga of secrecy\", Late Lessons from Early Warnings II, ch. 8, European Environment Agency (2013)",
+              "url": "https://eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Energy Biosciences Institute",
+      "aliases": [],
+      "summary": "The EBI was created in 2007 with $500 million from BP over ten years ($50 million a year), shared by UC Berkeley, the University of Illinois and Lawrence Berkeley National Laboratory. About $35 million a year went to open academic research published in journals; about $15 million went to a separate, confidential BP research unit housed on the campuses, staffed only by BP and owned by BP. BP appointed four of the eight members of the board governing the open research and received a royalty-free licence to inventions in the energy field. This review found no court, agency or peer-reviewed finding of interference with EBI research. For BP's own record, see the BP entry in the Gulf of Mexico Research Initiative profile.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "UC Berkeley, EBI contract summary, Nov 2007",
+          "url": "https://newsarchive.berkeley.edu/news/media/releases/2007/11/14_ebi-contract.shtml"
+        }
+      ]
+    },
+    {
+      "funder": "TotalEnergies",
+      "aliases": [
+        "total s.a.",
+        "total"
+      ],
+      "summary": "TotalEnergies, known as Total until 2021, is a French oil and gas company. A peer-reviewed history based on company documents found that Total was warned about global warming in 1971 and promoted doubt about climate science from the late 1980s. France's highest court upheld its criminal conviction for the 1999 Erika oil spill.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2021",
+          "what": "A peer-reviewed history based on company documents found that Total staff received warnings in 1971 of the potential for catastrophic global warming from its products, and that the company was more fully informed in the 1980s. From the late 1980s it promoted doubt about the scientific basis for global warming. By the late 1990s it publicly accepted the science while promoting delay.",
+          "outcome": "Peer-reviewed.",
+          "sources": [
+            {
+              "label": "Bonneuil, Choquet & Franta 2021, Global Environmental Change 71:102386",
+              "url": "https://ora.ox.ac.uk/objects/uuid:cf9ca402-686e-4997-8c9b-7db286fea111"
+            }
+          ]
+        },
+        {
+          "period": "1999–2012",
+          "what": "The tanker Erika, chartered by Total, broke apart off Brittany in December 1999 and fouled the French coast with oil.",
+          "outcome": "France's Cour de cassation upheld Total's criminal liability in September 2012: a €375,000 fine and €200 million in civil damages, including for ecological harm.",
+          "sources": [
+            {
+              "label": "French Ministry of Justice",
+              "url": "https://www.justice.gouv.fr/actualites/actualite/proces-erika"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Agilent Technologies",
+      "aliases": [],
+      "summary": "Agilent is a US maker of laboratory instruments, such as chromatographs and mass spectrometers, used widely in environmental chemistry. In 2014 the SEC and the US Justice Department closed an investigation into sales through intermediaries in China without taking action; the Justice Department cited Agilent's voluntary disclosure. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Agilent Form 8-K, Sep 2014",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001090872/000109087214000032/form8-kreclosureofsecdojma.htm"
+        }
+      ]
+    },
+    {
+      "funder": "BASF",
+      "aliases": [],
+      "summary": "BASF, based in Ludwigshafen, Germany, is the world's largest chemical company by sales and makes agricultural chemicals, including the herbicide dicamba. A US jury and appeals court found BASF jointly liable with Monsanto for crop damage from dicamba drift.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2020–2022",
+          "what": "Bader Farms sued Monsanto and BASF after dicamba drifting from nearby fields damaged its peach orchards. Monsanto had sold dicamba-tolerant cotton seed in 2015, before a low-volatility dicamba herbicide was approved. A jury awarded $15 million in compensatory and $250 million in punitive damages.",
+          "outcome": "The Eighth Circuit upheld the $15 million and found the evidence supported a conspiracy finding, making BASF jointly liable for it. It vacated the punitive award and ordered a new trial on punitive damages for each company separately.",
+          "sources": [
+            {
+              "label": "Bader Farms v. BASF, 8th Cir., 7 Jul 2022",
+              "url": "https://law.justia.com/cases/federal/appellate-courts/ca8/20-3665/20-3665-2022-07-07.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Semiconductor Research Corporation",
+      "aliases": [],
+      "summary": "SRC is a semiconductor-industry consortium founded in 1982 that funds precompetitive research, mainly at universities. The industry share of funding ranges from nearly all of some programs to 15 to 30% of others, with US agencies such as NIST and NSF co-funding. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "NIST profile of SRC",
+          "url": "https://www.nist.gov/document/semiconductor-research-corporationpdf"
+        }
+      ]
+    },
+    {
+      "funder": "Coordinating Research Council",
+      "aliases": [],
+      "summary": "CRC is a nonprofit that directs research on how vehicles and engines interact with petroleum fuels, including emissions and air-quality studies. Its sustaining members are the American Petroleum Institute and eight carmakers (Chrysler, Ford, General Motors, Honda, Mitsubishi, Nissan, Toyota and Volkswagen). It has no labs of its own: committees of member experts design each program, choose the researchers and monitor the work. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "CRC testimony to the House Science Committee, Feb 2013",
+          "url": "https://democrats-science.house.gov/imo/media/doc/Leister%20Written%20Testimony.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "EFPIA",
+      "aliases": [
+        "european federation of pharmaceutical industries and associations"
+      ],
+      "summary": "EFPIA, the European Federation of Pharmaceutical Industries and Associations, is the Brussels trade body of the drug industry. With the European Commission it runs the Innovative Medicines Initiative, now the Innovative Health Initiative. In IMI2 (2014–2021) the Commission put in €1.45 billion and EFPIA companies €1.3 billion, mostly as in-kind work, and EFPIA held five of ten governing-board seats. This review found no court, agency or peer-reviewed finding of misconduct by EFPIA itself.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "IMI2 final evaluation, European Commission",
+          "url": "https://www.ihi.europa.eu/sites/default/files/uploads/Documents/About/Reports/Evaluation_IMI2final_IHImidterm.pdf"
         }
       ]
     }
