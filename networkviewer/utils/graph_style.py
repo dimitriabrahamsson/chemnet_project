@@ -8,10 +8,12 @@ are thin and tinted with the color of the node they lead to.
 import math
 import re
 
-CENTER_COLOR = '#111827'
-LABEL_COLOR = '#374151'
+CENTER_COLOR = '#14213D'
+LABEL_COLOR = '#3A4458'
 FONT_FACE = 'Inter, Helvetica, Arial, sans-serif'
-NAMED_COLORS = {'lightgreen': '#4CAF7D', 'red': '#DD403A'}
+# Non-funder nodes (chemicals, countries, affiliations) stay neutral slate so
+# the funder colours keep their meaning.
+NAMED_COLORS = {'lightgreen': '#5E6B7D', 'lightblue': '#8FA3B8', 'red': '#14213D'}
 _TRAILING_NUMBER = re.compile(r'(\d+)\s*$')
 
 
