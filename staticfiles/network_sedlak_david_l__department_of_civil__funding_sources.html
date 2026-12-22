@@ -1,0 +1,585 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 1.5, "color": {"background": "#111827", "border": "#111827", "highlight": {"background": "#111827", "border": "#111827"}}, "font": {"bold": true, "color": "#111827", "face": "Inter, Helvetica, Arial, sans-serif", "size": 20, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "sedlak, david l.", "label": "sedlak, david l.", "mass": 4, "shape": "dot", "size": 30, "title": "Affiliation: department of civil and environmental engineering, university of california at berkeley, 609 davis hall, berkeley, california 94720; department of civil \u0026 environmental engineering, university of california, berkeley, california 94720; department of civil and environmental engineering, university of california, berkeley, berkeley, california 94720-1710; department of civil and environmental engineering, 609 davis hall, university of california, berkeley, berkeley, california 94720; department of civil and environmental engineering, university of california, berkeley, california 94720; department of civil and environmental engineering, 631 davis hall, university of california, berkeley, california 94720, and department of land, air, water resources, university of california, davis, california 95616; school of civil and environmental engineering, the university of new south wales, sydney, new south wales 2052, australia, and department of civil and environmental engineering, university of california, berkeley, california 94720; department of civil and environmental engineering, university of california, berkeley, california 94720-1710; department of civil \u0026 environmental engineering, university of californiaberkeley, berkeley, california 94720; department of civil and environmental engineering, university of california at berkeley, berkeley, california 94720; department of civil and environmental engineering, 657 davis hall, university of california, berkeley, california 94720; department of civil and environmental engineering university of california at berkeley, berkeley, california 94720; department of civil and environmental engineering, university of california, berkeley, california 94720, and school of chemical and biological engineering, college of engineering, seoul national university, san 56-1, sillim-dong, gwanak-gu, seoul 151-742, korea; department of civil and environmental engineering university of california, berkeley, california 94720; department of civil and environmental engineering, university of california at berkeley, berkeley, california 94720, environmental energy technologies division, lawrence berkeley national laboratory, berkeley, california 94720, and environmental health and safety division, lawrence berkeley national laboratory, berkeley, california 94720; department of civil and environmental engineering, university of california, berkeley, ca, research center for brewing and food quality, technical university of munich, germany, and earth science division, lawrence berkeley national laboratories, berkeley, ca; advanced water technology center (aqwatec), environmental science and engineering division, colorado school of mines, golden, colorado 80401, department of civil and environmental engineering, university of california, berkeley, california 94720, and applied research and development center (ardc), water quality research and development division, southern nevada water authority, henderson, nevada 89015; department of civil and environmental engineering, university of california at berkeley, berkeley, california 94720, department of materials science and engineering, university of california at berkeley, berkeley, california 94720; department of environmental sciences, university of california, riverside, california 92521, department of civil and environmental engineering, university of california, berkeley, california 94720, and southern nevada water authority, nevada 89193; interdisciplinary program in environmental engineering, department of chemical engineering and materials science, university of california, irvine, california 92697; institute for computational earth system science, university of california, santa barbara, california 93106; donald bren school of environmental science \u0026 management, university of california, santa barbara, california 93106-5131, and; department of civil and environmental engineering, university of california, berkeley, california 94720; department of civil and environmental engineering, university of california at berkeley, berkeley, california 94720, united states; department of civil and environmental engineering, university of california, berkeley, california 94720-1710, united states; university of california department of civil and environmental engineering, berkeley, california 94720-1710, united states; department of civil and environmental engineering, university of california, berkeley, california 94720, united states; department of civil and environmental engineering, university of california at berkeley, berkeley, california, 94720-1710; department of civil and environmental engineering, university of california, berkeley, 657 davis hall, berkeley, california 94720, united states; not found; department of civil \u0026 environmental engineering, university of california at berkeley, berkeley, california 94720, united states; department of civil and environmental engineering and renuwit engineering research center, university of california at berkeley, berkeley, california 94720, united states; department of civil and environmental engineering and \u00a7department of material science and engineering, university of california at berkeley, berkeley, california 94720, united states; university of california, berkeley, berkeley, california 94720, united states; renuwit engineering research center and department of civil \u0026 environmental engineering, university of california at berkeley, berkeley, california 94720, united states; department of civil and environmental engineering, university of california, 407 o\u2019brien hall, berkeley, california 94720-1716, united states; advanced water management centre, the university of queensland, st lucia, queensland 4072, australia; sustainability science program, kennedy school of government, harvard university, cambridge, massachusetts 02138, united states; department of civil and environmental engineering, university of california, berkeley, california, 94720 united states; department of civil and environmental, engineering university of california, berkeley, california 94720, united states; state key laboratory of urban water resource and environment, harbin institute of technology, harbin, 150090, china; school of environment, tsinghua university, beijing, china 100084; department of civil \u0026 environmental engineering, university of california, berkeley, berkeley, california 94720, united states; environmental chemistry \u0026 technology program, university of wisconsin-madison, madison, wisconsin 53706 united states; national science foundation engineering research center for reinventing the nation\u2019s urban water infrastructure (renuwit) and department of civil \u0026 environmental engineering, university of california at berkeley, berkeley, california 94720, united states; department of civil and environmental engineering, rice university, 6100 main street, houston, texas 77005, united states; department of civil \u0026 environmental engineering university of california, berkeley berkeley, california 94720 united states; department of civil and environmental engineering university of southern california, los angeles, california 90089, united states; department of civil and environmental engineering, stanford university, stanford, california 94305, united states; shanghai institute of pollution control and ecological security, shanghai 200092, china; eawag, swiss federal institute of aquatic science and technology, 8600 d\u00fcbendorf, switzerland; national science foundation engineering research center for reinventing the nation\u2019s urban water infrastructure (renuwit) and department of civil \u0026 environmental engineering, university of california, berkeley, california united states; eawag, swiss federal institute of aquatic science and technology, ch-8600 d\u00fcbendorf, switzerland; department of civil and environmental engineering, colorado school of mines, golden, colorado 80401, united states; nsf engineering research center for reinventing the nation\u2019s urban water infrastructure (renuwit); hydrologic science and engineering program, colorado school of mines, golden, colorado 80401, united states; department of civil and environmental engineering, university of auckland, auckland 1142, new zealand; university of california, berkeley, california 94720, united states; department of soil and crop sciences, colorado state university, fort collins, colorado 80523, united states; department of civil \u0026 environmental engineering university of california, berkeley, berkeley, california 94720, united states; department of civil and environmental engineering university of california, berkeley, california 94720, united states; engineering research center (erc) for reinventing the nation\u2019s urban water infrastructure (renuwit), stanford university, stanford, california 94305, united states; department of civil \u0026 environmental engineering, colorado school of mines, golden, colorado 80401, united states", "widthConstraint": {"maximum": 320}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "u.s. department of defense", "label": "u.s. department of defense", "shape": "dot", "size": 18.1, "title": "u.s. department of defense\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "national institute of environmental health sciences", "label": "national institute of environmental health sciences", "shape": "dot", "size": 26.8, "title": "national institute of environmental health sciences\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#7B4B94", "border": "#ffffff", "highlight": {"background": "#7B4B94", "border": "#111827"}, "hover": {"background": "#7B4B94", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "superfund research center, university of california, berkeley", "label": "superfund research center, university of california, berkeley", "shape": "dot", "size": 14.0, "title": "superfund research center, university of california, berkeley\nCategory: University", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "department of water resources", "label": "department of water resources", "shape": "dot", "size": 11.9, "title": "department of water resources\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "national science foundation", "label": "national science foundation", "shape": "dot", "size": 28.0, "title": "national science foundation\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "national oceanic and atmospheric administration", "label": "national oceanic and atmospheric administration", "shape": "dot", "size": 11.9, "title": "national oceanic and atmospheric administration\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "california sea grant, university of california", "label": "california sea grant, university of california", "shape": "dot", "size": 11.9, "title": "california sea grant, university of california\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "oro loma sanitary district", "label": "oro loma sanitary district", "shape": "dot", "size": 11.9, "title": "oro loma sanitary district\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "basic energy sciences", "label": "basic energy sciences", "shape": "dot", "size": 15.6, "title": "basic energy sciences\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#B7E3CC", "border": "#ffffff", "highlight": {"background": "#B7E3CC", "border": "#111827"}, "hover": {"background": "#B7E3CC", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "hellman foundation", "label": "hellman foundation", "shape": "dot", "size": 11.9, "title": "hellman foundation\nCategory: Foundation", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "u.s. department of energy", "label": "u.s. department of energy", "shape": "dot", "size": 14.0, "title": "u.s. department of energy\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "wind energy technologies office", "label": "wind energy technologies office", "shape": "dot", "size": 11.9, "title": "wind energy technologies office\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "grantov? agentura cesk? republiky", "label": "grantov? agentura cesk? republiky", "shape": "dot", "size": 11.9, "title": "grantov? agentura cesk? republiky\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "komisia j. williama fulbrighta", "label": "komisia j. williama fulbrighta", "shape": "dot", "size": 11.9, "title": "komisia j. williama fulbrighta\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#7B4B94", "border": "#ffffff", "highlight": {"background": "#7B4B94", "border": "#111827"}, "hover": {"background": "#7B4B94", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "faculty initial complement research fund, university of california, riverside", "label": "faculty initial complement research fund, university of california, riverside", "shape": "dot", "size": 11.9, "title": "faculty initial complement research fund, university of california, riverside\nCategory: University", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "bundesministerium f\u00fcr bildung und forschung", "label": "bundesministerium f\u00fcr bildung und forschung", "shape": "dot", "size": 11.9, "title": "bundesministerium f\u00fcr bildung und forschung\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "schweizerische nationalfonds zur f\u00f6rderung der wissenschaftlichen forschung", "label": "schweizerische nationalfonds zur f\u00f6rderung der wissenschaftlichen forschung", "shape": "dot", "size": 11.9, "title": "schweizerische nationalfonds zur f\u00f6rderung der wissenschaftlichen forschung\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "german academic exchange service", "label": "german academic exchange service", "shape": "dot", "size": 11.9, "title": "german academic exchange service\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "fonds wetenschappelijk onderzoek", "label": "fonds wetenschappelijk onderzoek", "shape": "dot", "size": 11.9, "title": "fonds wetenschappelijk onderzoek\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#7B4B94", "border": "#ffffff", "highlight": {"background": "#7B4B94", "border": "#111827"}, "hover": {"background": "#7B4B94", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "superfund research center, university of california", "label": "superfund research center, university of california", "shape": "dot", "size": 15.6, "title": "superfund research center, university of california\nCategory: University", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "queensland government", "label": "queensland government", "shape": "dot", "size": 11.9, "title": "queensland government\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "directorate-general for research and innovation", "label": "directorate-general for research and innovation", "shape": "dot", "size": 11.9, "title": "directorate-general for research and innovation\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#7B4B94", "border": "#ffffff", "highlight": {"background": "#7B4B94", "border": "#111827"}, "hover": {"background": "#7B4B94", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "swiss federal institute of aquatic science and technology", "label": "swiss federal institute of aquatic science and technology", "shape": "dot", "size": 11.9, "title": "swiss federal institute of aquatic science and technology\nCategory: University", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "china scholarship council", "label": "china scholarship council", "shape": "dot", "size": 11.9, "title": "china scholarship council\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#7B4B94", "border": "#ffffff", "highlight": {"background": "#7B4B94", "border": "#111827"}, "hover": {"background": "#7B4B94", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "rice university", "label": "rice university", "shape": "dot", "size": 11.9, "title": "rice university\nCategory: University", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#7B4B94", "border": "#ffffff", "highlight": {"background": "#7B4B94", "border": "#111827"}, "hover": {"background": "#7B4B94", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "baker institute for public policy, rice university", "label": "baker institute for public policy, rice university", "shape": "dot", "size": 11.9, "title": "baker institute for public policy, rice university\nCategory: University", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "california state water resources control board", "label": "california state water resources control board", "shape": "dot", "size": 14.0, "title": "california state water resources control board\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "advanced materials and manufacturing technologies office", "label": "advanced materials and manufacturing technologies office", "shape": "dot", "size": 11.9, "title": "advanced materials and manufacturing technologies office\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "ghd", "label": "ghd", "shape": "dot", "size": 11.9, "title": "ghd\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "san francisco estuary institute", "label": "san francisco estuary institute", "shape": "dot", "size": 11.9, "title": "san francisco estuary institute\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "valley water", "label": "valley water", "shape": "dot", "size": 11.9, "title": "valley water\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "national natural science foundation of china", "label": "national natural science foundation of china", "shape": "dot", "size": 11.9, "title": "national natural science foundation of china\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#7B4B94", "border": "#ffffff", "highlight": {"background": "#7B4B94", "border": "#111827"}, "hover": {"background": "#7B4B94", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "johns hopkins university", "label": "johns hopkins university", "shape": "dot", "size": 11.9, "title": "johns hopkins university\nCategory: University", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "nederlandse organisatie voor wetenschappelijk onderzoek", "label": "nederlandse organisatie voor wetenschappelijk onderzoek", "shape": "dot", "size": 11.9, "title": "nederlandse organisatie voor wetenschappelijk onderzoek\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "biological and environmental research", "label": "biological and environmental research", "shape": "dot", "size": 14.0, "title": "biological and environmental research\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "national institutes for water resources", "label": "national institutes for water resources", "shape": "dot", "size": 14.0, "title": "national institutes for water resources\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "u.s. geological survey", "label": "u.s. geological survey", "shape": "dot", "size": 14.0, "title": "u.s. geological survey\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "office of science", "label": "office of science", "shape": "dot", "size": 11.9, "title": "office of science\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "joint genome institute", "label": "joint genome institute", "shape": "dot", "size": 14.0, "title": "joint genome institute\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#FFC145", "border": "#ffffff", "highlight": {"background": "#FFC145", "border": "#111827"}, "hover": {"background": "#FFC145", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "colorado higher education competitive research authority", "label": "colorado higher education competitive research authority", "shape": "dot", "size": 14.0, "title": "colorado higher education competitive research authority\nCategory: Not Recognized", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "environmental protection agency", "label": "environmental protection agency", "shape": "dot", "size": 14.0, "title": "environmental protection agency\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#7B4B94", "border": "#ffffff", "highlight": {"background": "#7B4B94", "border": "#111827"}, "hover": {"background": "#7B4B94", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "university of auckland", "label": "university of auckland", "shape": "dot", "size": 11.9, "title": "university of auckland\nCategory: University", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "office of energy efficiency and renewable energy", "label": "office of energy efficiency and renewable energy", "shape": "dot", "size": 11.9, "title": "office of energy efficiency and renewable energy\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "u.s. environmental protection agency", "label": "u.s. environmental protection agency", "shape": "dot", "size": 11.9, "title": "u.s. environmental protection agency\nCategory: Government", "widthConstraint": {"maximum": 220}}, {"borderWidth": 1.5, "color": {"background": "#DD403A", "border": "#ffffff", "highlight": {"background": "#DD403A", "border": "#111827"}, "hover": {"background": "#DD403A", "border": "#111827"}}, "font": {"color": "#374151", "face": "Inter, Helvetica, Arial, sans-serif", "size": 14, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "strategic environmental research and development program", "label": "strategic environmental research and development program", "shape": "dot", "size": 11.9, "title": "strategic environmental research and development program\nCategory: Government", "widthConstraint": {"maximum": 220}}]);
+                  edges = new vis.DataSet([{"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 326, "title": "Studies: 5", "to": "u.s. department of defense", "width": 2.91}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 189, "title": "Studies: 16", "to": "national institute of environmental health sciences", "width": 4.57}, {"color": {"color": "#7B4B94", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "superfund research center, university of california, berkeley", "width": 2.13}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "department of water resources", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 170, "title": "Studies: 18", "to": "national science foundation", "width": 4.8}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "national oceanic and atmospheric administration", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "california sea grant, university of california", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "oro loma sanitary district", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 365, "title": "Studies: 3", "to": "basic energy sciences", "width": 2.43}, {"color": {"color": "#B7E3CC", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "hellman foundation", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "u.s. department of energy", "width": 2.13}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "wind energy technologies office", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "grantov? agentura cesk? republiky", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "komisia j. williama fulbrighta", "width": 1.74}, {"color": {"color": "#7B4B94", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "faculty initial complement research fund, university of california, riverside", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "bundesministerium f\u00fcr bildung und forschung", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "schweizerische nationalfonds zur f\u00f6rderung der wissenschaftlichen forschung", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "german academic exchange service", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "fonds wetenschappelijk onderzoek", "width": 1.74}, {"color": {"color": "#7B4B94", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 365, "title": "Studies: 3", "to": "superfund research center, university of california", "width": 2.43}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "queensland government", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "directorate-general for research and innovation", "width": 1.74}, {"color": {"color": "#7B4B94", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "swiss federal institute of aquatic science and technology", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "china scholarship council", "width": 1.74}, {"color": {"color": "#7B4B94", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "rice university", "width": 1.74}, {"color": {"color": "#7B4B94", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "baker institute for public policy, rice university", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "california state water resources control board", "width": 2.13}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "advanced materials and manufacturing technologies office", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "ghd", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "san francisco estuary institute", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "valley water", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "national natural science foundation of china", "width": 1.74}, {"color": {"color": "#7B4B94", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "johns hopkins university", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "nederlandse organisatie voor wetenschappelijk onderzoek", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "biological and environmental research", "width": 2.13}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "national institutes for water resources", "width": 2.13}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "u.s. geological survey", "width": 2.13}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "office of science", "width": 1.74}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "joint genome institute", "width": 2.13}, {"color": {"color": "#FFC145", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "colorado higher education competitive research authority", "width": 2.13}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 390, "title": "Studies: 2", "to": "environmental protection agency", "width": 2.13}, {"color": {"color": "#7B4B94", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "university of auckland", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "office of energy efficiency and renewable energy", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "u.s. environmental protection agency", "width": 1.74}, {"color": {"color": "#DD403A", "highlight": "#111827", "hover": "#111827", "opacity": 0.45}, "from": "sedlak, david l.", "length": 422, "title": "Studies: 1", "to": "strategic environmental research and development program", "width": 1.74}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": false
+    },
+    "interaction": {
+        "dragView": true,
+        "hideEdgesOnDrag": false,
+        "hideEdgesOnZoom": false,
+        "keyboard": {
+            "bindToWindow": false,
+            "enabled": false
+        },
+        "maxZoom": 4.0,
+        "minZoom": 0.1,
+        "wheelSensitivity": 0,
+        "zoomSpeed": 1e-59,
+        "zoomView": true
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.3,
+            "damping": 0.09,
+            "gravitationalConstant": -1200,
+            "springConstant": 0.001,
+            "springLength": 120
+        },
+        "enabled": true,
+        "forceAtlas2Based": {
+            "avoidOverlap": 1,
+            "centralGravity": 0.01,
+            "damping": 0.4,
+            "gravitationalConstant": -110,
+            "springConstant": 0.06,
+            "springLength": 200
+        },
+        "minVelocity": 0.75,
+        "solver": "forceAtlas2Based",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 400
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    
+    <style>
+        #study-info {
+            --study-line-height: 1.45;
+            --study-item-gap: 0.9rem;
+            --study-line-gap: 0.2rem;
+            --study-list-indent: 1.35rem;
+            margin-top: 20px;
+            background: #fff;
+            color: #222;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .study-list {
+            margin: 0;
+            padding-left: var(--study-list-indent);
+        }
+        .study-item + .study-item {
+            margin-top: var(--study-item-gap);
+        }
+        .study-title, .study-doi {
+            line-height: var(--study-line-height);
+        }
+        .study-doi {
+            margin-top: var(--study-line-gap);
+            color: #555;
+            font-size: 0.96rem;
+        }
+        .study-empty {
+            margin: 0;
+            color: #555;
+            line-height: var(--study-line-height);
+        }
+        .legend-filter-chip {
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #333;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.15s ease;
+        }
+        .legend-filter-chip:hover {
+            border-color: #94a3b8;
+            background: #f8fafc;
+        }
+        .legend-filter-chip.active {
+            border-color: #1d4ed8;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+            background: #eff6ff;
+        }
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .legend-filter-reset {
+            margin-top: 10px;
+            display: inline-block;
+            font-size: 12px;
+            color: #1f2937;
+            background: transparent;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+        .legend-filter-reset:hover {
+            background: #f3f4f6;
+        }
+    </style>
+    
+    <style>
+        .controls-container {
+            display: flex;
+            margin: 10px 0;
+            gap: 0;
+            align-items: stretch;
+        }
+        .zoom-controls {
+            margin: 10px 0;
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .zoom-btn {
+            padding: 10px 16px;
+            margin: 4px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .zoom-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .zoom-in { background: #007bff; color: white; }
+        .zoom-out { background: #6c757d; color: white; }
+        .zoom-reset { background: #28a745; color: white; }
+    </style>
+    <div class="controls-container">
+        <div class="color-legend" style="flex: 1; padding: 10px; background: #f8f9fa; border-radius: 8px; margin-right: 10px;"><h4 style="margin-bottom: 10px; color: #333; font-size: 16px;">Funding Source Categories:</h4><div style="display: flex; flex-wrap: wrap; gap: 8px 10px;"><button type="button" class="legend-filter-chip" data-category-color="#DD403A" onclick="toggleCategoryFilter(this)"><span class="legend-dot" style="background: #DD403A;"></span>Government</button><button type="button" class="legend-filter-chip" data-category-color="#7B4B94" onclick="toggleCategoryFilter(this)"><span class="legend-dot" style="background: #7B4B94;"></span>University</button><button type="button" class="legend-filter-chip" data-category-color="#B7E3CC" onclick="toggleCategoryFilter(this)"><span class="legend-dot" style="background: #B7E3CC;"></span>Foundation</button><button type="button" class="legend-filter-chip" data-category-color="#7D82B8" onclick="toggleCategoryFilter(this)"><span class="legend-dot" style="background: #7D82B8;"></span>Company</button><button type="button" class="legend-filter-chip" data-category-color="#3E4A89" onclick="toggleCategoryFilter(this)"><span class="legend-dot" style="background: #3E4A89;"></span>Industry-funded nonprofit</button><button type="button" class="legend-filter-chip" data-category-color="#FFC145" onclick="toggleCategoryFilter(this)"><span class="legend-dot" style="background: #FFC145;"></span>Not Recognized</button></div><div><button type="button" class="legend-filter-reset" onclick="clearCategoryFilter()">Show all categories</button></div></div>
+        <div class="zoom-controls">
+            <button class="zoom-btn zoom-in" onclick="zoomIn()">🔍+ Zoom In</button>
+            <button class="zoom-btn zoom-out" onclick="zoomOut()">🔍- Zoom Out</button>
+            <button class="zoom-btn zoom-reset" onclick="resetZoom()">🎯 Reset View</button>
+        </div>
+    </div>
+    
+        <div style="padding:8px 16px;background:#f8f9fa;border-radius:8px;margin:4px 0;">
+        <label style="font-size:13px;color:#555;font-weight:500;display:block;margin-bottom:4px;">
+            Showing <strong id="slider-label">0 / 0</strong> nodes
+            <span style="font-weight:normal;"> (sorted by connections)</span>
+            <div style="font-size:20px;color:#777;margin-top:4px;">Slide to show fewer nodes with more connections</div>
+                    </label>
+        <input type="range" id="node-slider" min="1" max="1" value="1" step="1"
+               style="width:100%;cursor:pointer;accent-color:#007bff;display:block;">
+    </div>
+        <div id="study-info"></div>
+    <script type="text/javascript">
+        network.setOptions({
+            interaction: {
+                zoomView: true,
+                dragView: true,
+                wheelSensitivity: 0,
+                minZoom: 0.05,
+                maxZoom: 5.0
+            }
+        });
+
+        
+        setTimeout(function() {
+            var visContainers = document.querySelectorAll('.vis-network');
+            visContainers.forEach(function(container) {
+                container.addEventListener('wheel', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }, { passive: false });
+            });
+        }, 1000);
+    
+
+        function zoomIn() {
+            var scale = network.getScale();
+            network.moveTo({
+                scale: Math.min(scale * 1.4, 5.0),
+                animation: {duration: 400, easingFunction: 'easeOutCubic'}
+            });
+        }
+
+        function zoomOut() {
+            var scale = network.getScale();
+            network.moveTo({
+                scale: Math.max(scale * 0.7, 0.05),
+                animation: {duration: 400, easingFunction: 'easeOutCubic'}
+            });
+        }
+
+        function resetZoom() {
+            network.moveTo({
+                scale: 1.0,
+                animation: {duration: 600, easingFunction: 'easeInOutCubic'}
+            });
+        }
+
+        
+        var activeCategoryColor = null;
+
+        function normalizeLegendColor(value) {
+            if (!value) return "";
+            var text = String(value).trim().toLowerCase();
+            if (!text) return "";
+            if (text.indexOf("#") === 0) return text;
+            var rgbMatch = text.match(/rgba?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+            if (rgbMatch) {
+                var toHex = function(num) {
+                    return Number(num).toString(16).padStart(2, "0");
+                };
+                return "#" + toHex(rgbMatch[1]) + toHex(rgbMatch[2]) + toHex(rgbMatch[3]);
+            }
+            return text;
+        }
+
+        function getNodeColor(node) {
+            var colorValue = node.color;
+            if (colorValue && typeof colorValue === "object") {
+                colorValue = colorValue.background || colorValue.border || "";
+            }
+            return normalizeLegendColor(colorValue);
+        }
+
+        function updateLegendSelectionState() {
+            var chips = document.querySelectorAll('.legend-filter-chip[data-category-color]');
+            chips.forEach(function(chip) {
+                var chipColor = normalizeLegendColor(chip.getAttribute('data-category-color'));
+                var isActive = !!activeCategoryColor && chipColor === activeCategoryColor;
+                chip.classList.toggle('active', isActive);
+                chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+
+        function applyCategoryFilterStandalone() {
+            var nodeUpdates = [];
+            var visibleOuterNodeIds = {};
+            nodes.get().forEach(function(node) {
+                if (node.id === centerNodeId) {
+                    nodeUpdates.push({ id: node.id, hidden: false });
+                    return;
+                }
+                var visible = !activeCategoryColor || getNodeColor(node) === activeCategoryColor;
+                if (visible) {
+                    visibleOuterNodeIds[node.id] = true;
+                }
+                nodeUpdates.push({ id: node.id, hidden: !visible });
+            });
+            nodes.update(nodeUpdates);
+
+            edges.update(edges.get().map(function(edge) {
+                var outerId = null;
+                if (edge.from === centerNodeId) {
+                    outerId = edge.to;
+                } else if (edge.to === centerNodeId) {
+                    outerId = edge.from;
+                }
+                if (outerId === null) {
+                    return { id: edge.id, hidden: false };
+                }
+                return { id: edge.id, hidden: !visibleOuterNodeIds[outerId] };
+            }));
+        }
+
+        function toggleCategoryFilter(buttonEl) {
+            if (!buttonEl) return;
+            var selectedColor = normalizeLegendColor(buttonEl.getAttribute('data-category-color'));
+            if (!selectedColor) return;
+            activeCategoryColor = (activeCategoryColor === selectedColor) ? null : selectedColor;
+            updateLegendSelectionState();
+            if (typeof window.__refreshNodeSlider === 'function') {
+                window.__refreshNodeSlider(true);
+            } else {
+                applyCategoryFilterStandalone();
+            }
+        }
+
+        function clearCategoryFilter() {
+            activeCategoryColor = null;
+            updateLegendSelectionState();
+            if (typeof window.__refreshNodeSlider === 'function') {
+                window.__refreshNodeSlider(true);
+            } else {
+                applyCategoryFilterStandalone();
+            }
+        }
+
+        window.__getActiveCategoryColor = function() {
+            return activeCategoryColor;
+        };
+
+        updateLegendSelectionState();
+    
+
+        var companyStudyMap = {"u.s. department of defense": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">aerobic biotransformation of fluorotelomer thioether amido sulfonate (lodyne) in afff-amended microcosms</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b01219</div></li><li class=\"study-item\"><div class=\"study-title\">effects of aqueous film-forming foams (afffs) on trichloroethene (tce) dechlorination by a dehalococcoides mccartyi-containing microbial community</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b04773</div></li><li class=\"study-item\"><div class=\"study-title\">treatment of aqueous film-forming foam by heat-activated persulfate under conditions representative of in situ chemical oxidation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03969</div></li><li class=\"study-item\"><div class=\"study-title\">biological and chemical transformation of the six-carbon polyfluoroalkyl substance n-dimethyl ammonio propyl perfluorohexane sulfonamide (ampr-fhxsa)</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c00261</div></li><li class=\"study-item\"><div class=\"study-title\">biotransformation of 6:2 fluorotelomer thioether amido sulfonate in aqueous film-forming foams under nitrate-reducing conditions</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c00063</div></li></ul>", "national institute of environmental health sciences": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">in situ chemical oxidation of contaminated groundwater by persulfate: decomposition by fe(iii)- and mn(iv)-containing oxides and aquifer materials</div><div class=\"study-doi\">DOI: 10.1021/es502056d</div></li><li class=\"study-item\"><div class=\"study-title\">modular advanced oxidation process enabled by cathodic hydrogen peroxide production</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b01254</div></li><li class=\"study-item\"><div class=\"study-title\">challenges and opportunities for electrochemical processes as next-generation technologies for the treatment of contaminated water</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b02414</div></li><li class=\"study-item\"><div class=\"study-title\">oxidation of benzene by persulfate in the presence of fe(iii)- and mn(iv)-containing oxides: stoichiometric efficiency and transformation products</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b04815</div></li><li class=\"study-item\"><div class=\"study-title\">electrochemical transformation of trace organic contaminants in the presence of halide and carbonate ions</div><div class=\"study-doi\">DOI: 10.1021/acs.est.6b02232</div></li><li class=\"study-item\"><div class=\"study-title\">chemisorption of perfluorooctanoic acid on powdered activated carbon initiated by persulfate in aqueous solution</div><div class=\"study-doi\">DOI: 10.1021/acs.est.6b00411</div></li><li class=\"study-item\"><div class=\"study-title\">trace element removal in distributed drinking water treatment systems by cathodic h2o2 production and uv photolysis</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b04396</div></li><li class=\"study-item\"><div class=\"study-title\">treatment of aqueous film-forming foam by heat-activated persulfate under conditions representative of in situ chemical oxidation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03969</div></li><li class=\"study-item\"><div class=\"study-title\">ring-cleavage products produced during the initial phase of oxidative treatment of alkyl-substituted aromatic compounds</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c00432</div></li><li class=\"study-item\"><div class=\"study-title\">formation and fate of carbonyls in potable water reuse systems</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c02793</div></li><li class=\"study-item\"><div class=\"study-title\">chlorination of phenols revisited: unexpected formation of \u03b1,\u03b2-unsaturated c4-dicarbonyl ring cleavage products</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b04926</div></li><li class=\"study-item\"><div class=\"study-title\">reactions of \u03b1,\u03b2-unsaturated carbonyls with free chlorine, free bromine, and combined chlorine</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c07660</div></li><li class=\"study-item\"><div class=\"study-title\">biotransformation of 6:2 fluorotelomer thioether amido sulfonate in aqueous film-forming foams under nitrate-reducing conditions</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c00063</div></li><li class=\"study-item\"><div class=\"study-title\">from theory to practice: leveraging chemical principles to improve the performance of peroxydisulfate-based in situ chemical oxidation of organic contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c07409</div></li><li class=\"study-item\"><div class=\"study-title\">surface processes control the fate of reactive oxidants generated by electrochemical activation of hydrogen peroxide on stainless-steel electrodes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c08404</div></li><li class=\"study-item\"><div class=\"study-title\">mineralization of a fully halogenated organic compound by persulfate under conditions relevant to in situ reduction and oxidation: reduction of hexachloroethane by ethanol addition followed by oxidation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c03489</div></li></ul>", "superfund research center, university of california, berkeley": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">trace element removal in distributed drinking water treatment systems by cathodic h2o2 production and uv photolysis</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b04396</div></li><li class=\"study-item\"><div class=\"study-title\">treatment of aqueous film-forming foam by heat-activated persulfate under conditions representative of in situ chemical oxidation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03969</div></li></ul>", "department of water resources": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">fate of dissolved nitrogen in a horizontal levee: seasonal fluctuations in nitrate removal processes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.1c07512</div></li></ul>", "national science foundation": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">biotransformation of trace organic contaminants in open-water unit process treatment wetlands</div><div class=\"study-doi\">DOI: 10.1021/es500351e</div></li><li class=\"study-item\"><div class=\"study-title\">nitrate removal in shallow, open-water treatment wetlands</div><div class=\"study-doi\">DOI: 10.1021/es502785t</div></li><li class=\"study-item\"><div class=\"study-title\">co-occurrence of photochemical and microbiological transformation processes in open-water unit process wetlands</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b03783</div></li><li class=\"study-item\"><div class=\"study-title\">beyond user acceptance: a legitimacy framework for potable water reuse in california</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b00504</div></li><li class=\"study-item\"><div class=\"study-title\">oxidation of benzene by persulfate in the presence of fe(iii)- and mn(iv)-containing oxides: stoichiometric efficiency and transformation products</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b04815</div></li><li class=\"study-item\"><div class=\"study-title\">synthetic graphene oxide leaf for solar desalination with zero liquid discharge</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03040</div></li><li class=\"study-item\"><div class=\"study-title\">advanced materials, technologies, and complex systems analyses: emerging opportunities to enhance urban water security</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b01679</div></li><li class=\"study-item\"><div class=\"study-title\">chemical regeneration of manganese oxide-coated sand for oxidation of organic stormwater contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.8b03304</div></li><li class=\"study-item\"><div class=\"study-title\">the technology horizon for photocatalytic water treatment: sunrise or sunset?</div><div class=\"study-doi\">DOI: 10.1021/acs.est.8b05041</div></li><li class=\"study-item\"><div class=\"study-title\">the role of reactive nitrogen species in sensitized photolysis of wastewater-derived trace organic contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b01386</div></li><li class=\"study-item\"><div class=\"study-title\">formation and fate of carbonyls in potable water reuse systems</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c02793</div></li><li class=\"study-item\"><div class=\"study-title\">transformation of trace organic contaminants from reverse osmosis concentrate by open-water unit-process wetlands with and without ozone pretreatment</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c04406</div></li><li class=\"study-item\"><div class=\"study-title\">regenerated manganese-oxide coated sands: the role of mineral phase in organic contaminant reactivity</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c05745</div></li><li class=\"study-item\"><div class=\"study-title\">reactions of \u03b1,\u03b2-unsaturated carbonyls with free chlorine, free bromine, and combined chlorine</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c07660</div></li><li class=\"study-item\"><div class=\"study-title\">pharmaceutical biotransformation is influenced by photosynthesis and microbial nitrogen cycling in a benthic wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c03566</div></li><li class=\"study-item\"><div class=\"study-title\">fate of dissolved nitrogen in a horizontal levee: seasonal fluctuations in nitrate removal processes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.1c07512</div></li><li class=\"study-item\"><div class=\"study-title\">methane-oxidizing activity enhances sulfamethoxazole biotransformation in a benthic constructed wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c09314</div></li><li class=\"study-item\"><div class=\"study-title\">persistent trace organic contaminants are transformed rapidly under sulfate- and fe(iii)-reducing conditions in a nature-based subsurface water treatment system</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c03719</div></li></ul>", "national oceanic and atmospheric administration": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">fate of dissolved nitrogen in a horizontal levee: seasonal fluctuations in nitrate removal processes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.1c07512</div></li></ul>", "california sea grant, university of california": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">fate of dissolved nitrogen in a horizontal levee: seasonal fluctuations in nitrate removal processes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.1c07512</div></li></ul>", "oro loma sanitary district": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">fate of dissolved nitrogen in a horizontal levee: seasonal fluctuations in nitrate removal processes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.1c07512</div></li></ul>", "basic energy sciences": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">synthetic graphene oxide leaf for solar desalination with zero liquid discharge</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03040</div></li><li class=\"study-item\"><div class=\"study-title\">regenerated manganese-oxide coated sands: the role of mineral phase in organic contaminant reactivity</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c05745</div></li><li class=\"study-item\"><div class=\"study-title\">surface processes control the fate of reactive oxidants generated by electrochemical activation of hydrogen peroxide on stainless-steel electrodes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c08404</div></li></ul>", "hellman foundation": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">synthetic graphene oxide leaf for solar desalination with zero liquid discharge</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03040</div></li></ul>", "u.s. department of energy": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">synthetic graphene oxide leaf for solar desalination with zero liquid discharge</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03040</div></li><li class=\"study-item\"><div class=\"study-title\">transformation of trace organic contaminants from reverse osmosis concentrate by open-water unit-process wetlands with and without ozone pretreatment</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c04406</div></li></ul>", "wind energy technologies office": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">the role of reactive nitrogen species in sensitized photolysis of wastewater-derived trace organic contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b01386</div></li></ul>", "grantov? agentura cesk? republiky": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">from theory to practice: leveraging chemical principles to improve the performance of peroxydisulfate-based in situ chemical oxidation of organic contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c07409</div></li></ul>", "komisia j. williama fulbrighta": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">from theory to practice: leveraging chemical principles to improve the performance of peroxydisulfate-based in situ chemical oxidation of organic contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c07409</div></li></ul>", "faculty initial complement research fund, university of california, riverside": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">oxidation of benzene by persulfate in the presence of fe(iii)- and mn(iv)-containing oxides: stoichiometric efficiency and transformation products</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b04815</div></li></ul>", "bundesministerium f\u00fcr bildung und forschung": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">co-occurrence of photochemical and microbiological transformation processes in open-water unit process wetlands</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b03783</div></li></ul>", "schweizerische nationalfonds zur f\u00f6rderung der wissenschaftlichen forschung": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">co-occurrence of photochemical and microbiological transformation processes in open-water unit process wetlands</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b03783</div></li></ul>", "german academic exchange service": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">co-occurrence of photochemical and microbiological transformation processes in open-water unit process wetlands</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b03783</div></li></ul>", "fonds wetenschappelijk onderzoek": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">modular advanced oxidation process enabled by cathodic hydrogen peroxide production</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b01254</div></li></ul>", "superfund research center, university of california": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">modular advanced oxidation process enabled by cathodic hydrogen peroxide production</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b01254</div></li><li class=\"study-item\"><div class=\"study-title\">trace element removal in distributed drinking water treatment systems by cathodic h2o2 production and uv photolysis</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b04396</div></li><li class=\"study-item\"><div class=\"study-title\">treatment of aqueous film-forming foam by heat-activated persulfate under conditions representative of in situ chemical oxidation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03969</div></li></ul>", "queensland government": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">challenges and opportunities for electrochemical processes as next-generation technologies for the treatment of contaminated water</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b02414</div></li></ul>", "directorate-general for research and innovation": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">challenges and opportunities for electrochemical processes as next-generation technologies for the treatment of contaminated water</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b02414</div></li></ul>", "swiss federal institute of aquatic science and technology": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">beyond user acceptance: a legitimacy framework for potable water reuse in california</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b00504</div></li></ul>", "china scholarship council": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">chemisorption of perfluorooctanoic acid on powdered activated carbon initiated by persulfate in aqueous solution</div><div class=\"study-doi\">DOI: 10.1021/acs.est.6b00411</div></li></ul>", "rice university": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">advanced materials, technologies, and complex systems analyses: emerging opportunities to enhance urban water security</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b01679</div></li></ul>", "baker institute for public policy, rice university": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">advanced materials, technologies, and complex systems analyses: emerging opportunities to enhance urban water security</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b01679</div></li></ul>", "california state water resources control board": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">transformation of trace organic contaminants from reverse osmosis concentrate by open-water unit-process wetlands with and without ozone pretreatment</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c04406</div></li><li class=\"study-item\"><div class=\"study-title\">electrochemical hydrogen peroxide generation and activation using a dual-cathode flow-through treatment system: enhanced selectivity for contaminant removal by electrostatic repulsion</div><div class=\"study-doi\">DOI: 10.1021/acs.est.4c05481</div></li></ul>", "advanced materials and manufacturing technologies office": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">electrochemical hydrogen peroxide generation and activation using a dual-cathode flow-through treatment system: enhanced selectivity for contaminant removal by electrostatic repulsion</div><div class=\"study-doi\">DOI: 10.1021/acs.est.4c05481</div></li></ul>", "ghd": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">transformation of trace organic contaminants from reverse osmosis concentrate by open-water unit-process wetlands with and without ozone pretreatment</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c04406</div></li></ul>", "san francisco estuary institute": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">transformation of trace organic contaminants from reverse osmosis concentrate by open-water unit-process wetlands with and without ozone pretreatment</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c04406</div></li></ul>", "valley water": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">transformation of trace organic contaminants from reverse osmosis concentrate by open-water unit-process wetlands with and without ozone pretreatment</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c04406</div></li></ul>", "national natural science foundation of china": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">sulfur cycle in a wetland microcosm: extended 34s-stable isotope analysis and mass balance</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b05740</div></li></ul>", "johns hopkins university": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">chlorination of phenols revisited: unexpected formation of \u03b1,\u03b2-unsaturated c4-dicarbonyl ring cleavage products</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b04926</div></li></ul>", "nederlandse organisatie voor wetenschappelijk onderzoek": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">regenerated manganese-oxide coated sands: the role of mineral phase in organic contaminant reactivity</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c05745</div></li></ul>", "biological and environmental research": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">pharmaceutical biotransformation is influenced by photosynthesis and microbial nitrogen cycling in a benthic wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c03566</div></li><li class=\"study-item\"><div class=\"study-title\">methane-oxidizing activity enhances sulfamethoxazole biotransformation in a benthic constructed wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c09314</div></li></ul>", "national institutes for water resources": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">pharmaceutical biotransformation is influenced by photosynthesis and microbial nitrogen cycling in a benthic wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c03566</div></li><li class=\"study-item\"><div class=\"study-title\">methane-oxidizing activity enhances sulfamethoxazole biotransformation in a benthic constructed wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c09314</div></li></ul>", "u.s. geological survey": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">pharmaceutical biotransformation is influenced by photosynthesis and microbial nitrogen cycling in a benthic wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c03566</div></li><li class=\"study-item\"><div class=\"study-title\">methane-oxidizing activity enhances sulfamethoxazole biotransformation in a benthic constructed wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c09314</div></li></ul>", "office of science": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">pharmaceutical biotransformation is influenced by photosynthesis and microbial nitrogen cycling in a benthic wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c03566</div></li></ul>", "joint genome institute": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">pharmaceutical biotransformation is influenced by photosynthesis and microbial nitrogen cycling in a benthic wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c03566</div></li><li class=\"study-item\"><div class=\"study-title\">methane-oxidizing activity enhances sulfamethoxazole biotransformation in a benthic constructed wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c09314</div></li></ul>", "colorado higher education competitive research authority": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">pharmaceutical biotransformation is influenced by photosynthesis and microbial nitrogen cycling in a benthic wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c03566</div></li><li class=\"study-item\"><div class=\"study-title\">methane-oxidizing activity enhances sulfamethoxazole biotransformation in a benthic constructed wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c09314</div></li></ul>", "environmental protection agency": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">biotransformation of 6:2 fluorotelomer thioether amido sulfonate in aqueous film-forming foams under nitrate-reducing conditions</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c00063</div></li><li class=\"study-item\"><div class=\"study-title\">persistent trace organic contaminants are transformed rapidly under sulfate- and fe(iii)-reducing conditions in a nature-based subsurface water treatment system</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c03719</div></li></ul>", "university of auckland": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">biotransformation of 6:2 fluorotelomer thioether amido sulfonate in aqueous film-forming foams under nitrate-reducing conditions</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c00063</div></li></ul>", "office of energy efficiency and renewable energy": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">surface processes control the fate of reactive oxidants generated by electrochemical activation of hydrogen peroxide on stainless-steel electrodes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c08404</div></li></ul>", "u.s. environmental protection agency": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">persistent trace organic contaminants are transformed rapidly under sulfate- and fe(iii)-reducing conditions in a nature-based subsurface water treatment system</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c03719</div></li></ul>", "strategic environmental research and development program": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">sulfonamide per- and polyfluoroalkyl substances can impact microorganisms used in aromatic hydrocarbon and trichloroethene bioremediation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c09715</div></li></ul>", "sedlak, david l.": "<ul class=\"study-list\"><li class=\"study-item\"><div class=\"study-title\">precursors of n-nitrosodimethylamine in natural waters</div><div class=\"study-doi\">DOI: 10.1021/es026070i</div></li><li class=\"study-item\"><div class=\"study-title\">strong hg(ii) complexation in municipal wastewater effluent and surface waters</div><div class=\"study-doi\">DOI: 10.1021/es026438b</div></li><li class=\"study-item\"><div class=\"study-title\">reduction of net mercury methylation by iron in desulfobulbus propionicus (1pr3) cultures: implications for engineered wetlands</div><div class=\"study-doi\">DOI: 10.1021/es0262838</div></li><li class=\"study-item\"><div class=\"study-title\">characterization and fate of n-nitrosodimethylamine precursors in municipal wastewater treatment plants</div><div class=\"study-doi\">DOI: 10.1021/es035025n</div></li><li class=\"study-item\"><div class=\"study-title\">transformation of aromatic ether- and amine-containing pharmaceuticals during chlorine disinfection</div><div class=\"study-doi\">DOI: 10.1021/es035368l</div></li><li class=\"study-item\"><div class=\"study-title\">dairy wastewater, aquaculture, and spawning fish as sources of steroid hormones in the aquatic environment</div><div class=\"study-doi\">DOI: 10.1021/es049585d</div></li><li class=\"study-item\"><div class=\"study-title\">quantification of the oxidizing capacity of nanoparticulate zero-valent iron</div><div class=\"study-doi\">DOI: 10.1021/es048983d</div></li><li class=\"study-item\"><div class=\"study-title\">decrease in net mercury methylation rates following iron amendment to anoxic wetland sediment slurries</div><div class=\"study-doi\">DOI: 10.1021/es049096d</div></li><li class=\"study-item\"><div class=\"study-title\">similarities between inorganic sulfide and the strong hg(ii)-complexing ligands in municipal wastewater effluent</div><div class=\"study-doi\">DOI: 10.1021/es050013i</div></li><li class=\"study-item\"><div class=\"study-title\">use of the chiral pharmaceutical propranolol to identify sewage discharges into surface waters</div><div class=\"study-doi\">DOI: 10.1021/es047965t</div></li><li class=\"study-item\"><div class=\"study-title\">attenuation of wastewater-derived contaminants in an effluent-dominated river</div><div class=\"study-doi\">DOI: 10.1021/es061308e</div></li><li class=\"study-item\"><div class=\"study-title\">rangeland grazing as a source of steroid hormones to surface waters</div><div class=\"study-doi\">DOI: 10.1021/es063050y</div></li><li class=\"study-item\"><div class=\"study-title\">factors affecting the yield of oxidants from the reaction of nanoparticulate zero-valent iron and oxygen</div><div class=\"study-doi\">DOI: 10.1021/es7025664</div></li><li class=\"study-item\"><div class=\"study-title\">bactericidal effect of zero-valent iron nanoparticles on escherichia coli</div><div class=\"study-doi\">DOI: 10.1021/es800408u</div></li><li class=\"study-item\"><div class=\"study-title\">polyoxometalate-enhanced oxidation of organic compounds by nanoparticulate zero-valent iron and ferrous ion in the presence of oxygen</div><div class=\"study-doi\">DOI: 10.1021/es800317j</div></li><li class=\"study-item\"><div class=\"study-title\">response to comment on \u201cfactors affecting the yield of oxidants from the reaction of nanoparticulate zero-valent iron and oxygen\u201d</div><div class=\"study-doi\">DOI: 10.1021/es801387s</div></li><li class=\"study-item\"><div class=\"study-title\">ligand-enhanced reactive oxidant generation by nanoparticulate zero-valent iron and oxygen</div><div class=\"study-doi\">DOI: 10.1021/es801438f</div></li><li class=\"study-item\"><div class=\"study-title\">response to comment on \u201cpolyoxometalate-enhanced oxidation of organic compounds by nanoparticulate zero-valent iron and ferrous ion in the presence of oxygen\u201d</div><div class=\"study-doi\">DOI: 10.1021/es802169g</div></li><li class=\"study-item\"><div class=\"study-title\">enhanced formation of oxidants from bimetallic nickel\u2212iron nanoparticles in the presence of oxygen</div><div class=\"study-doi\">DOI: 10.1021/es801947h</div></li><li class=\"study-item\"><div class=\"study-title\">oxidative stress induced by zero-valent iron nanoparticles and fe(ii) in human bronchial epithelial cells</div><div class=\"study-doi\">DOI: 10.1021/es9006383</div></li><li class=\"study-item\"><div class=\"study-title\">aerobic biotransformation of polybrominated diphenyl ethers (pbdes) by bacterial isolates</div><div class=\"study-doi\">DOI: 10.1021/es900411k</div></li><li class=\"study-item\"><div class=\"study-title\">applying surrogates and indicators to assess removal efficiency of trace organic chemicals during chemical oxidation of wastewaters</div><div class=\"study-doi\">DOI: 10.1021/es803696y</div></li><li class=\"study-item\"><div class=\"study-title\">a silica-supported iron oxide catalyst capable of activating hydrogen peroxide at neutral ph values</div><div class=\"study-doi\">DOI: 10.1021/es902296k</div></li><li class=\"study-item\"><div class=\"study-title\">site-specific profiles of estrogenic activity in agricultural areas of california\u2019s inland waters</div><div class=\"study-doi\">DOI: 10.1021/es902583q</div></li><li class=\"study-item\"><div class=\"study-title\">impact of iron amendment on net methylmercury export from tidal wetland microcosms</div><div class=\"study-doi\">DOI: 10.1021/es1018256</div></li><li class=\"study-item\"><div class=\"study-title\">evaluation of chemical, molecular, and traditional markers of fecal contamination in an effluent dominated urban stream</div><div class=\"study-doi\">DOI: 10.1021/es101092g</div></li><li class=\"study-item\"><div class=\"study-title\">comment on \u201coxidation of sulfoxides and arsenic(iii) in corrosion of nanoscale zero valent iron by oxygen: evidence against ferryl ions (fe(iv)) as active intermediates in fenton reaction\u201d</div><div class=\"study-doi\">DOI: 10.1021/es104399p</div></li><li class=\"study-item\"><div class=\"study-title\">inactivation of ms2 coliphage by ferrous ion and zero-valent iron nanoparticles</div><div class=\"study-doi\">DOI: 10.1021/es201345y</div></li><li class=\"study-item\"><div class=\"study-title\">fate of endogenous steroid hormones in steer feedlots under simulated rainfall-induced runoff</div><div class=\"study-doi\">DOI: 10.1021/es202072f</div></li><li class=\"study-item\"><div class=\"study-title\">odorous compounds in municipal wastewater effluent and potable water reuse systems</div><div class=\"study-doi\">DOI: 10.1021/es202594z</div></li><li class=\"study-item\"><div class=\"study-title\">inhibitory effect of dissolved silica on h2o2 decomposition by iron(iii) and manganese(iv) oxides: implications for h2o2-based in situ chemical oxidation</div><div class=\"study-doi\">DOI: 10.1021/es203612d</div></li><li class=\"study-item\"><div class=\"study-title\">algal uptake of hydrophobic and hydrophilic dissolved organic nitrogen in effluent from biological nutrient removal municipal wastewater treatment systems</div><div class=\"study-doi\">DOI: 10.1021/es203085y</div></li><li class=\"study-item\"><div class=\"study-title\">oxidative conversion as a means of detecting precursors to perfluoroalkyl acids in urban runoff</div><div class=\"study-doi\">DOI: 10.1021/es302274g</div></li><li class=\"study-item\"><div class=\"study-title\">occurrence of trenbolone acetate metabolites in simulated confined animal feeding operation (cafo) runoff</div><div class=\"study-doi\">DOI: 10.1021/es204529v</div></li><li class=\"study-item\"><div class=\"study-title\">response to comment on \u201cinhibitory effect of dissolved silica on h2o2 decomposition by iron(iii) and manganese(iv) oxides: implications for h2o2\u2013based in situ chemical oxidation\u201d</div><div class=\"study-doi\">DOI: 10.1021/es300559w</div></li><li class=\"study-item\"><div class=\"study-title\">persistence of perfluoroalkyl acid precursors in afff-impacted groundwater and soil</div><div class=\"study-doi\">DOI: 10.1021/es4018877</div></li><li class=\"study-item\"><div class=\"study-title\">the challenge of water sustainability</div><div class=\"study-doi\">DOI: 10.1021/es4018927</div></li><li class=\"study-item\"><div class=\"study-title\">a changing framework for urban water systems</div><div class=\"study-doi\">DOI: 10.1021/es4007096</div></li><li class=\"study-item\"><div class=\"study-title\">removal of the x-ray contrast media diatrizoate by electrochemical reduction and oxidation</div><div class=\"study-doi\">DOI: 10.1021/es403410p</div></li><li class=\"study-item\"><div class=\"study-title\">phototransformation of wastewater-derived trace organic contaminants in open-water unit process treatment wetlands</div><div class=\"study-doi\">DOI: 10.1021/es304334w</div></li><li class=\"study-item\"><div class=\"study-title\">in situ chemical oxidation of contaminated groundwater by persulfate: decomposition by fe(iii)- and mn(iv)-containing oxides and aquifer materials</div><div class=\"study-doi\">DOI: 10.1021/es502056d</div></li><li class=\"study-item\"><div class=\"study-title\">biotransformation of trace organic contaminants in open-water unit process treatment wetlands</div><div class=\"study-doi\">DOI: 10.1021/es500351e</div></li><li class=\"study-item\"><div class=\"study-title\">nitrate removal in shallow, open-water treatment wetlands</div><div class=\"study-doi\">DOI: 10.1021/es502785t</div></li><li class=\"study-item\"><div class=\"study-title\">evidence of remediation-induced alteration of subsurface poly- and perfluoroalkyl substance distribution at a former firefighter training area</div><div class=\"study-doi\">DOI: 10.1021/es5006187</div></li><li class=\"study-item\"><div class=\"study-title\">environmental science &amp; technology presents the 2015 reviewer awards</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b05072</div></li><li class=\"study-item\"><div class=\"study-title\">my new sofa</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b01935</div></li><li class=\"study-item\"><div class=\"study-title\">co-occurrence of photochemical and microbiological transformation processes in open-water unit process wetlands</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b03783</div></li><li class=\"study-item\"><div class=\"study-title\">es&amp;t\u2019s best papers of 2014</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b01411</div></li><li class=\"study-item\"><div class=\"study-title\">aerobic biotransformation of fluorotelomer thioether amido sulfonate (lodyne) in afff-amended microcosms</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b01219</div></li><li class=\"study-item\"><div class=\"study-title\">modular advanced oxidation process enabled by cathodic hydrogen peroxide production</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b01254</div></li><li class=\"study-item\"><div class=\"study-title\">the essential functions</div><div class=\"study-doi\">DOI: 10.1021/es505864c</div></li><li class=\"study-item\"><div class=\"study-title\">just said no</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b02405</div></li><li class=\"study-item\"><div class=\"study-title\">challenges and opportunities for electrochemical processes as next-generation technologies for the treatment of contaminated water</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b02414</div></li><li class=\"study-item\"><div class=\"study-title\">professor einstein and the quantum mechanics</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b00900</div></li><li class=\"study-item\"><div class=\"study-title\">beyond user acceptance: a legitimacy framework for potable water reuse in california</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b00504</div></li><li class=\"study-item\"><div class=\"study-title\">environmental science &amp; technology presents the 2016 reviewer awards</div><div class=\"study-doi\">DOI: 10.1021/acs.est.6b05193</div></li><li class=\"study-item\"><div class=\"study-title\">oxidation of benzene by persulfate in the presence of fe(iii)- and mn(iv)-containing oxides: stoichiometric efficiency and transformation products</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b04815</div></li><li class=\"study-item\"><div class=\"study-title\">es&amp;t\u2019s best papers of 2015</div><div class=\"study-doi\">DOI: 10.1021/acs.est.6b01454</div></li><li class=\"study-item\"><div class=\"study-title\">effects of aqueous film-forming foams (afffs) on trichloroethene (tce) dechlorination by a dehalococcoides mccartyi-containing microbial community</div><div class=\"study-doi\">DOI: 10.1021/acs.est.5b04773</div></li><li class=\"study-item\"><div class=\"study-title\">electrochemical transformation of trace organic contaminants in the presence of halide and carbonate ions</div><div class=\"study-doi\">DOI: 10.1021/acs.est.6b02232</div></li><li class=\"study-item\"><div class=\"study-title\">chemisorption of perfluorooctanoic acid on powdered activated carbon initiated by persulfate in aqueous solution</div><div class=\"study-doi\">DOI: 10.1021/acs.est.6b00411</div></li><li class=\"study-item\"><div class=\"study-title\">synthetic graphene oxide leaf for solar desalination with zero liquid discharge</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03040</div></li><li class=\"study-item\"><div class=\"study-title\">advanced materials, technologies, and complex systems analyses: emerging opportunities to enhance urban water security</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b01679</div></li><li class=\"study-item\"><div class=\"study-title\">es&amp;t\u2019s best papers of 2016</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b01464</div></li><li class=\"study-item\"><div class=\"study-title\">environmental science &amp; technology presents the 2017 reviewer awards</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b05472</div></li><li class=\"study-item\"><div class=\"study-title\">trace element removal in distributed drinking water treatment systems by cathodic h2o2 production and uv photolysis</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b04396</div></li><li class=\"study-item\"><div class=\"study-title\">treatment of aqueous film-forming foam by heat-activated persulfate under conditions representative of in situ chemical oxidation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b03969</div></li><li class=\"study-item\"><div class=\"study-title\">two journals sharing one name</div><div class=\"study-doi\">DOI: 10.1021/acs.est.7b00842</div></li><li class=\"study-item\"><div class=\"study-title\">disruptive environmental research</div><div class=\"study-doi\">DOI: 10.1021/acs.est.8b03839</div></li><li class=\"study-item\"><div class=\"study-title\">environmental science &amp; technology presents the 2018 reviewer awards</div><div class=\"study-doi\">DOI: 10.1021/acs.est.8b05703</div></li><li class=\"study-item\"><div class=\"study-title\">chemical regeneration of manganese oxide-coated sand for oxidation of organic stormwater contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.8b03304</div></li><li class=\"study-item\"><div class=\"study-title\">the technology horizon for photocatalytic water treatment: sunrise or sunset?</div><div class=\"study-doi\">DOI: 10.1021/acs.est.8b05041</div></li><li class=\"study-item\"><div class=\"study-title\">es&amp;t\u2019s best papers of 2017</div><div class=\"study-doi\">DOI: 10.1021/acs.est.8b01615</div></li><li class=\"study-item\"><div class=\"study-title\">better science by beating back bias</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b00810</div></li><li class=\"study-item\"><div class=\"study-title\">the food\u2013environment nexus</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b02959</div></li><li class=\"study-item\"><div class=\"study-title\">the role of reactive nitrogen species in sensitized photolysis of wastewater-derived trace organic contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b01386</div></li><li class=\"study-item\"><div class=\"study-title\">es&amp;t\u2019s best papers of 2018</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b01539</div></li><li class=\"study-item\"><div class=\"study-title\">environmental science &amp; technology presents the 2019 reviewer awards</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b05993</div></li><li class=\"study-item\"><div class=\"study-title\">the unintended consequences of the reverse osmosis revolution</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b01755</div></li><li class=\"study-item\"><div class=\"study-title\">ring-cleavage products produced during the initial phase of oxidative treatment of alkyl-substituted aromatic compounds</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c00432</div></li><li class=\"study-item\"><div class=\"study-title\">formation and fate of carbonyls in potable water reuse systems</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c02793</div></li><li class=\"study-item\"><div class=\"study-title\">transformation of trace organic contaminants from reverse osmosis concentrate by open-water unit-process wetlands with and without ozone pretreatment</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c04406</div></li><li class=\"study-item\"><div class=\"study-title\">sulfur cycle in a wetland microcosm: extended 34s-stable isotope analysis and mass balance</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b05740</div></li><li class=\"study-item\"><div class=\"study-title\">chlorination of phenols revisited: unexpected formation of \u03b1,\u03b2-unsaturated c4-dicarbonyl ring cleavage products</div><div class=\"study-doi\">DOI: 10.1021/acs.est.9b04926</div></li><li class=\"study-item\"><div class=\"study-title\">regenerated manganese-oxide coated sands: the role of mineral phase in organic contaminant reactivity</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c05745</div></li><li class=\"study-item\"><div class=\"study-title\">reactions of \u03b1,\u03b2-unsaturated carbonyls with free chlorine, free bromine, and combined chlorine</div><div class=\"study-doi\">DOI: 10.1021/acs.est.0c07660</div></li><li class=\"study-item\"><div class=\"study-title\">biological and chemical transformation of the six-carbon polyfluoroalkyl substance n-dimethyl ammonio propyl perfluorohexane sulfonamide (ampr-fhxsa)</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c00261</div></li><li class=\"study-item\"><div class=\"study-title\">pharmaceutical biotransformation is influenced by photosynthesis and microbial nitrogen cycling in a benthic wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c03566</div></li><li class=\"study-item\"><div class=\"study-title\">biotransformation of 6:2 fluorotelomer thioether amido sulfonate in aqueous film-forming foams under nitrate-reducing conditions</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c00063</div></li><li class=\"study-item\"><div class=\"study-title\">fate of dissolved nitrogen in a horizontal levee: seasonal fluctuations in nitrate removal processes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.1c07512</div></li><li class=\"study-item\"><div class=\"study-title\">from theory to practice: leveraging chemical principles to improve the performance of peroxydisulfate-based in situ chemical oxidation of organic contaminants</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c07409</div></li><li class=\"study-item\"><div class=\"study-title\">oxidative water treatment: the track ahead</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c07785</div></li><li class=\"study-item\"><div class=\"study-title\">methane-oxidizing activity enhances sulfamethoxazole biotransformation in a benthic constructed wetland biomat</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c09314</div></li><li class=\"study-item\"><div class=\"study-title\">surface processes control the fate of reactive oxidants generated by electrochemical activation of hydrogen peroxide on stainless-steel electrodes</div><div class=\"study-doi\">DOI: 10.1021/acs.est.2c08404</div></li><li class=\"study-item\"><div class=\"study-title\">mineralization of a fully halogenated organic compound by persulfate under conditions relevant to in situ reduction and oxidation: reduction of hexachloroethane by ethanol addition followed by oxidation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c03489</div></li><li class=\"study-item\"><div class=\"study-title\">persistent trace organic contaminants are transformed rapidly under sulfate- and fe(iii)-reducing conditions in a nature-based subsurface water treatment system</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c03719</div></li><li class=\"study-item\"><div class=\"study-title\">electrochemical hydrogen peroxide generation and activation using a dual-cathode flow-through treatment system: enhanced selectivity for contaminant removal by electrostatic repulsion</div><div class=\"study-doi\">DOI: 10.1021/acs.est.4c05481</div></li><li class=\"study-item\"><div class=\"study-title\">sulfonamide per- and polyfluoroalkyl substances can impact microorganisms used in aromatic hydrocarbon and trichloroethene bioremediation</div><div class=\"study-doi\">DOI: 10.1021/acs.est.3c09715</div></li></ul>"};
+        var centerNodeId = "sedlak, david l.";
+
+        network.on("click", function(params) {
+            if (params.nodes.length > 0) {
+                var nodeId = params.nodes[0];
+                var node = nodes.get(nodeId);
+                var studyLookupKey = node.id === centerNodeId ? centerNodeId : (node.label);
+                var heading = node.id === centerNodeId ? centerNodeId : (node.label);
+                var studies = companyStudyMap[studyLookupKey] || '<p class="study-empty">No studies found for this connection.</p>';
+                document.getElementById("study-info").innerHTML = "<h3>Studies for " + heading + ":</h3>" + studies;
+            }
+        });
+    </script>
+    
+<script type="text/javascript">
+    (function() {
+        var _cid = "sedlak, david l.";
+        var _an = nodes.get(), _ae = edges.get();
+
+        // Settle the layout once, then hold it still.
+        network.once("stabilizationIterationsDone", function() {
+            network.setOptions({ physics: false });
+        });
+
+        function _normalizeColor(value) {
+            if (!value) return "";
+            var text = String(value).trim().toLowerCase();
+            if (!text) return "";
+            if (text.indexOf("#") === 0) return text;
+            var rgbMatch = text.match(/rgba?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+            if (rgbMatch) {
+                var toHex = function(num) {
+                    return Number(num).toString(16).padStart(2, "0");
+                };
+                return "#" + toHex(rgbMatch[1]) + toHex(rgbMatch[2]) + toHex(rgbMatch[3]);
+            }
+            return text;
+        }
+
+        var _nodeColors = {};
+        _an.forEach(function(n) {
+            if (n.id === _cid) return;
+            var colorValue = n.color;
+            if (colorValue && typeof colorValue === "object") {
+                colorValue = colorValue.background || colorValue.border || "";
+            }
+            _nodeColors[n.id] = _normalizeColor(colorValue);
+        });
+
+        var _w = {};
+        _ae.forEach(function(e) {
+            var m = (e.title||"").match(/(\d+)$/);
+            var w = m ? parseInt(m[1], 10) : 0;
+            if (e.from !== _cid) _w[e.from] = Math.max(_w[e.from]||0, w);
+            if (e.to !== _cid) _w[e.to] = Math.max(_w[e.to]||0, w);
+        });
+
+        var _ids = _an
+            .filter(function(n) { return n.id !== _cid; })
+            .sort(function(a, b) { return (_w[b.id]||0) - (_w[a.id]||0); })
+            .map(function(n) { return n.id; });
+
+        var _sl = document.getElementById("node-slider");
+        var _label = document.getElementById("slider-label");
+        if (!_sl || !_label) return;
+
+        function _eligibleIds() {
+            var active = (typeof window.__getActiveCategoryColor === "function")
+                ? window.__getActiveCategoryColor()
+                : null;
+            if (!active) {
+                return _ids.slice();
+            }
+            return _ids.filter(function(id) {
+                return _nodeColors[id] === active;
+            });
+        }
+
+        var _hasInitialized = false;
+
+        function _applySliderVisibility(forceMax) {
+            var eligible = _eligibleIds();
+            var total = eligible.length;
+
+            _sl.min = total > 0 ? 1 : 0;
+            _sl.max = Math.max(total, 1);
+
+            var count;
+            if (forceMax || !_hasInitialized) {
+                count = total;
+            } else {
+                count = parseInt(_sl.value, 10);
+                if (isNaN(count)) count = total;
+                if (total === 0) {
+                    count = 0;
+                } else {
+                    count = Math.max(1, Math.min(count, total));
+                }
+            }
+            _sl.value = String(count);
+
+            var visible = new Set(eligible.slice(0, count));
+            nodes.update(
+                _an.filter(function(n) { return n.id !== _cid; })
+                   .map(function(n) {
+                       return { id: n.id, hidden: !visible.has(n.id) };
+                   })
+            );
+
+            edges.update(
+                _ae.map(function(e) {
+                    var other;
+                    if (e.from === _cid) {
+                        other = e.to;
+                    } else if (e.to === _cid) {
+                        other = e.from;
+                    } else {
+                        return { id: e.id, hidden: false };
+                    }
+                    return { id: e.id, hidden: !visible.has(other) };
+                })
+            );
+
+            _label.textContent = count + " / " + total;
+            _hasInitialized = true;
+        }
+
+        _sl.addEventListener("input", function() { _applySliderVisibility(false); });
+        window.__refreshNodeSlider = function(forceMax) {
+            _applySliderVisibility(!!forceMax);
+        };
+        _applySliderVisibility(true);
+    })();
+    </script>
+    
+</body>
+</html>

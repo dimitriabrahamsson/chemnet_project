@@ -10,6 +10,7 @@ from .serializers import (
     ResearcherSearchSerializer
 )
 from .network_functions import (
+    get_researcher_matches,
     show_chemical_network,
     show_company_network_pyvis,
     show_uni_network_pyvis,
@@ -736,7 +737,7 @@ class ResearcherSearchAPI(APIView):
         category = data.get('category', 'Funding Sources')
         
         # Find all matches
-        all_matches = comparing_researchers[comparing_researchers['Researcher'].str.lower() == researcher.lower()]
+        all_matches = get_researcher_matches(researcher)
         matches = all_matches.to_dict('records')
         
         if not matches:

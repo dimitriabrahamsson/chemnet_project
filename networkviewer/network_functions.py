@@ -52,6 +52,7 @@ from .utils.author_matching import author_rows, count_author_studies
 from .utils.substring_index import count_studies_containing, rows_containing
 from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text, refresh_funder_categories
 from .utils.graph_style import style_network
+from .utils.derived_tables import build_all as build_derived_tables, with_collaborators
 from .utils.chemical_matching import (
     add_chemical_tokens,
     parse_chemical_cell,
@@ -221,7 +222,12 @@ def load_remote_csv(url, cache_name, **read_csv_kwargs):
 
 
 
-MAIN_CSV_URL = "https://ucsf.box.com/shared/static/7qewv44vv8hntoesleo7q5d04zwlu6of.csv"
+# The study table. Set CHEMNET_MAIN_CSV_URL (e.g. in the WSGI file) to serve a
+# different main.csv without a code change.
+MAIN_CSV_URL = os.environ.get(
+    'CHEMNET_MAIN_CSV_URL',
+    "https://ucsf.box.com/shared/static/7qewv44vv8hntoesleo7q5d04zwlu6of.csv",
+)
 main = load_remote_csv(MAIN_CSV_URL, 'main.csv')
 main = normalize_dataframe_text_columns(
     main,
@@ -1033,8 +1039,27 @@ def is_organic(name):
     except:
         return None  # Not found
 
-FUNDING_SOURCE_CSV_URL =  "https://ucsf.box.com/shared/static/6jrrnsuwby5zz72zm2bjbxuus0ssj9lm.csv"
-company_assoc = load_remote_csv(FUNDING_SOURCE_CSV_URL, 'company_assoc.csv')
+def _is_country(text):
+    """True when ``text`` (the last part of an affiliation) names a country."""
+    lowered = str(text or '').strip().lower()
+    if not lowered:
+        return False
+    if any(code.lower() == lowered for code in countries):
+        return True
+    return any(name.lower() in lowered for name in country_names)
+
+
+# The per-chemical, per-university, per-researcher and per-funder lookup
+# tables are derived from `main` (see utils/derived_tables.py) instead of
+# being downloaded as separate CSVs, so a new main.csv is all a data update
+# needs.
+_derived_tables = build_derived_tables(
+    main,
+    is_country=_is_country,
+    universities_of=lambda affiliations: extract_uni_affil(affiliations, university_keys),
+    countries_of=extract_country_list,
+)
+company_assoc = _derived_tables['company_assoc']
 
 def _safe_parse_list_cell(value):
     if isinstance(value, list):
@@ -1090,17 +1115,9 @@ def _safe_parse_list_cell(value):
 
         return [cleaned]
 
-company_assoc['Affiliations'] = company_assoc['Affiliations'].apply(_safe_parse_list_cell)
-company_assoc['Chemicals'] = company_assoc['Chemicals'].apply(_safe_parse_list_cell)
-company_assoc['Researchers'] = company_assoc['Researchers'].apply(_safe_parse_list_cell)
-company_assoc['Affs'] = company_assoc['Affs'].apply(_safe_parse_list_cell)
-company_assoc['Universities'] = company_assoc['Universities'].apply(_safe_parse_list_cell)
-company_assoc['Countries'] = company_assoc['Countries'].apply(_safe_parse_list_cell)
-if 'ResearcherDetails' in company_assoc.columns:
-    company_assoc['ResearcherDetails'] = company_assoc['ResearcherDetails'].apply(parse_collaborators_cell)
-else:
-    company_assoc['ResearcherDetails'] = [[] for _ in range(len(company_assoc))]
-company_assoc['ResearcherDetails'] = company_assoc.apply(_populate_company_researcher_details, axis=1)
+# Researcher details (with each affiliation's category) are filled in only for
+# the funder being looked at; see _company_assoc_row.
+company_assoc['ResearcherDetails'] = [[] for _ in range(len(company_assoc))]
 
 company_assoc['Company'] = company_assoc['Company'].fillna('').astype(str).str.strip()
 company_assoc = company_assoc[company_assoc['Company'] != ''].reset_index(drop=True)
@@ -1112,6 +1129,9 @@ def _company_assoc_row(company_name):
     row = company_assoc[company_assoc['Company'] == company_name]
     if row.empty:
         row = company_assoc[_company_assoc_lower == str(company_name).strip().lower()]
+    if not row.empty:
+        row = row.copy()
+        row['ResearcherDetails'] = row.apply(_populate_company_researcher_details, axis=1)
     return row
 
 
@@ -1598,7 +1618,9 @@ def get_university_rows(university):
 
 
 def get_researcher_matches(researcher):
-    return comparing_researchers[comparing_researchers['Researcher'].str.lower() == researcher.lower()]
+    """Rows of comparing_researchers for ``researcher``, with their collaborators."""
+    matches = comparing_researchers[comparing_researchers['Researcher'].str.lower() == researcher.lower()]
+    return with_collaborators(main, matches, is_country=_is_country)
 
 
 def get_researcher_rows(researcher):
@@ -2125,16 +2147,8 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
     return True
 
 
-#CSV_PATH_unis = os.path.join(settings.BASE_DIR, 'data', 'comparing_unis.csv')
-UNI_CSV_URL = 'https://ucsf.box.com/shared/static/n0d9n75gvzu1tsarueg4f5se311twdg5.csv' 
-comparing_unis = load_remote_csv(UNI_CSV_URL, 'comparing_unis.csv')
-comparing_unis['Companies'] = comparing_unis['Companies'].apply(
-    lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
-)
+comparing_unis = _derived_tables['comparing_unis']
 comparing_unis['Companies'] = comparing_unis['Companies'].apply(canonicalize_classified_funders)
-comparing_unis['Chemicals'] = comparing_unis['Chemicals'].apply(
-    lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
-)
 def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group='All', output_file=None, uni_rows=None, max_connection_count=0):
     if output_file is None:
         # Generate unique filename based on ALL parameters
@@ -2426,30 +2440,11 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
 
 
 
-#CSV_PATH_researchers = os.path.join(settings.BASE_DIR, 'data', 'comparing_researchers.csv')
-RESEARCHER_CSV_URL = 'https://ucsf.box.com/shared/static/u1wftbtc9hqjecz8kktb7nux9hgoi5vv.csv'
-comparing_researchers = load_remote_csv(RESEARCHER_CSV_URL, 'comparing_researchers.csv')
-comparing_researchers['Companies'] = comparing_researchers['Companies'].apply(
-    lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
-)
+comparing_researchers = _derived_tables['comparing_researchers']
 comparing_researchers['Companies'] = comparing_researchers['Companies'].apply(canonicalize_classified_funders)
-if 'Collaborators' in comparing_researchers.columns:
-    comparing_researchers['Collaborators'] = comparing_researchers['Collaborators'].apply(parse_collaborators_cell)
-else:
-    comparing_researchers['Collaborators'] = [[] for _ in range(len(comparing_researchers))]
 
-
-
-#CSV_PATH_chem = os.path.join(settings.BASE_DIR, 'data', 'chem_per_row.csv')
-CHEM_CSV_URL = 'https://ucsf.box.com/shared/static/hr1u6y3cq4ju60g1ly297g9hx45zen4n.csv'
-chem_per_row = load_remote_csv(CHEM_CSV_URL, 'chem_per_row.csv')
-chem_per_row['company'] = chem_per_row['company'].apply(
-    lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
-)
+chem_per_row = _derived_tables['chem_per_row']
 chem_per_row['company'] = chem_per_row['company'].apply(canonicalize_classified_funders)
-chem_per_row['chemical'] = chem_per_row['chemical'].apply(
-    lambda x: ast.literal_eval(x) if isinstance(x, str) and x.startswith('[') else []
-)
 
 def show_chemical_network(chemical, inch='Error', output_file=None, row=None, max_connection_count=0):
     if output_file is None:

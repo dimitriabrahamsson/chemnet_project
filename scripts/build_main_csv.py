@@ -1,0 +1,127 @@
+"""Build the site's main.csv from the ES&T pipeline's yearly files.
+
+Usage:
+    python scripts/build_main_csv.py <pipeline folder> <output main.csv>
+
+The pipeline folder holds esandt_papers_<YEAR>_with_inchikeys_affil_fixed.csv
+for each year (see that folder's README). The output has the columns the
+backend reads, one row per paper. Only pandas is needed, so this runs without
+the Django project.
+
+Choices made here, so they are visible in one place:
+
+* Every paper is kept, including those with no chemicals, so funder and
+  university counts cover all of a funder's ES&T papers. (The earlier upload
+  kept only papers with chemicals and also dropped 2015 papers whose DOIs
+  still began "10.1021/es".)
+* ``Affiliations`` is the pipeline's cleaned ``Affiliations Normalized``
+  column, not the raw CrossRef text with stray line breaks.
+* ``Year`` is the year of first publication, the year whose file the paper
+  is in. The pipeline's ``Year`` column is the print year, which puts some
+  December papers a year later (and some 2024 papers in 2025).
+* HTML entities and tags (``&amp;``, ``<sub>``) are removed from titles and
+  abstracts.
+* A few abbreviations that PubChem resolves to the wrong compound are
+  corrected (``CHEMICAL_KEY_OVERRIDES``).
+"""
+import argparse
+import html
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+FIRST_YEAR = 2002
+LAST_YEAR = 2024
+NOT_FOUND = 'Not Found'
+
+OUTPUT_COLUMNS = [
+    'DOI', 'Title', 'Authors', 'Affiliations', 'Funding Sources', 'Abstract',
+    'Year', 'URL', 'Chemicals Mentioned', 'Chemicals with InChIKey',
+]
+
+# Name as extracted -> the InChIKey it should carry (NOT_FOUND = no compound).
+# PubChem's name search ignores case and does not know ES&T abbreviations.
+CHEMICAL_KEY_OVERRIDES = {
+    'CO': 'UGFAIRIUMAVXCW-UHFFFAOYSA-N',   # carbon monoxide, not cobalt
+    'TCE': 'XSTXAVWGXDQKEL-UHFFFAOYSA-N',  # trichloroethylene (was unresolved)
+    'PAH': NOT_FOUND,  # polycyclic aromatic hydrocarbon, not p-aminohippuric acid
+    'EPA': NOT_FOUND,  # mostly the US EPA, not eicosapentaenoic acid
+    'DOC': NOT_FOUND,  # dissolved organic carbon, not deoxycorticosterone
+    'DOM': NOT_FOUND,  # dissolved organic matter, not a phenethylamine drug
+    'SOA': NOT_FOUND,  # secondary organic aerosol, not sucrose octaacetate
+    'NOM': NOT_FOUND,  # natural organic matter
+}
+
+_TAG = re.compile(r'<[^>]+>')
+_ITEM = re.compile(r'^(?P<name>.*?)\s*\((?P<key>[^()]*)\)$')
+
+
+def clean_text(value):
+    if not isinstance(value, str):
+        return value
+    text = html.unescape(_TAG.sub('', value))
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def fix_chemical_items(cell):
+    """Apply CHEMICAL_KEY_OVERRIDES to a '; '-separated 'name (KEY)' list."""
+    if not isinstance(cell, str) or cell.strip() in ('', 'No chemicals found'):
+        return ''
+    items = []
+    for item in cell.split('; '):
+        item = item.strip()
+        match = _ITEM.match(item)
+        if match and match.group('name') in CHEMICAL_KEY_OVERRIDES:
+            item = f"{match.group('name')} ({CHEMICAL_KEY_OVERRIDES[match.group('name')]})"
+        if item:
+            items.append(item)
+    return '; '.join(items)
+
+
+def load_years(folder):
+    frames = []
+    for year in range(FIRST_YEAR, LAST_YEAR + 1):
+        path = Path(folder) / f'esandt_papers_{year}_with_inchikeys_affil_fixed.csv'
+        if not path.exists():
+            sys.exit(f'Missing {path.name}; refusing to write a partial main.csv.')
+        frame = pd.read_csv(path, low_memory=False)
+        frame['Year'] = year
+        frames.append(frame)
+    return pd.concat(frames, ignore_index=True)
+
+
+def build(folder):
+    papers = load_years(folder)
+    if papers['DOI'].duplicated().any():
+        dupes = papers.loc[papers['DOI'].duplicated(), 'DOI'].head().tolist()
+        sys.exit(f'Duplicate DOIs across years, e.g. {dupes}')
+
+    if 'Affiliations Normalized' in papers.columns:
+        papers['Affiliations'] = papers['Affiliations Normalized'].fillna(papers['Affiliations'])
+    for column in ('Title', 'Abstract', 'Authors', 'Affiliations', 'Funding Sources'):
+        papers[column] = papers[column].map(clean_text)
+
+    papers['Chemicals with InChIKey'] = papers['Chemicals with InChIKey'].map(fix_chemical_items)
+    papers['Chemicals Mentioned'] = papers['Chemicals Mentioned'].where(
+        papers['Chemicals Mentioned'] != 'No chemicals found', ''
+    )
+    return papers[OUTPUT_COLUMNS]
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('folder', help='ES&T pipeline folder with the yearly files')
+    parser.add_argument('output', help='Path of the main.csv to write')
+    args = parser.parse_args(argv)
+
+    papers = build(args.folder)
+    papers.to_csv(args.output, index=False)
+    with_chemicals = (papers['Chemicals with InChIKey'] != '').sum()
+    print(f'Wrote {len(papers):,} papers ({with_chemicals:,} with chemicals), '
+          f'{papers.Year.min()}-{papers.Year.max()}, to {args.output}')
+
+
+if __name__ == '__main__':
+    main()
