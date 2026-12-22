@@ -10,6 +10,7 @@ from .serializers import (
     ResearcherSearchSerializer
 )
 from .network_functions import (
+    chemical_graph_suffix,
     get_researcher_matches,
     get_university_profile,
     show_chemical_network,
@@ -51,12 +52,18 @@ from .utils.search_helpers import (
 )
 from .utils.company_classifications import get_company_classification_details, get_relationship_key
 from .utils.funder_profiles import get_funder_profile
+from .utils.chemical_groups import GROUP_OPTIONS as CHEMICAL_GROUP_OPTIONS
+from .utils.chemical_groups import chemical_groups as chemical_group_names
+from .utils.chemical_matching import chemical_display_name
 import random
 import pandas as pd
 
 
 ALL_CHEMICAL_NAMES = sorted({name for names in chem_per_row['chemical'] for name in names})
 ALL_CHEMICAL_NAME_LOOKUP = build_normalized_lookup(ALL_CHEMICAL_NAMES)
+# The same names as papers spell them, for autocomplete ("CO2", not "co2").
+# Searches still resolve through ALL_CHEMICAL_NAMES, ignoring case.
+ALL_CHEMICAL_DISPLAY_NAMES = sorted({chemical_display_name(name) for name in ALL_CHEMICAL_NAMES}, key=str.lower)
 ALL_COMPANY_NAMES = sorted(set(no_dup_comp))
 ALL_COMPANY_NAME_LOOKUP = build_normalized_lookup(ALL_COMPANY_NAMES)
 ALL_UNIVERSITY_NAMES = sorted(comparing_unis['University'].dropna().unique())
@@ -131,7 +138,6 @@ def load_graph_html(iframe_url):
 class ChemicalSearchAPI(APIView):
     def get(self, request):
         # Return example chemicals and all chemical names for autocomplete
-        all_chemical_names = ALL_CHEMICAL_NAMES
         example_chemicals = [
             {"name": "Aspirin", "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"},
             {"name": "Caffeine", "inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N"},
@@ -146,7 +152,7 @@ class ChemicalSearchAPI(APIView):
         
         return Response({
             'example_chemicals': random_examples,
-            'all_chemical_names': all_chemical_names
+            'all_chemical_names': ALL_CHEMICAL_DISPLAY_NAMES,
         })
     
     def post(self, request):
@@ -284,7 +290,8 @@ class ChemicalSearchAPI(APIView):
 
             return Response({
                 'success': True,
-                'chemical': chemical,
+                'chemical': chemical_display_name(chemical),
+                'chemical_groups': sorted(chemical_group_names(chemical_display_name(chemical))),
                 'inchikey': inchikey,
                 'connections': connections,
                 'image_url': image_url,
@@ -329,7 +336,8 @@ class ChemicalSearchAPI(APIView):
             
             payload = {
                 'success': True,
-                'chemical': chemical,
+                'chemical': chemical_display_name(chemical),
+                'chemical_groups': sorted(chemical_group_names(chemical_display_name(chemical))),
                 'inchikey': inchikey,
                 'iframe_url': iframe_url,
                 'graph_html': load_graph_html(iframe_url) if mode == 'graph' else None,
@@ -368,7 +376,8 @@ class ChemicalSearchAPI(APIView):
 
                     payload = {
                         'success': True,
-                        'chemical': chemical,
+                        'chemical': chemical_display_name(chemical),
+                        'chemical_groups': sorted(chemical_group_names(chemical_display_name(chemical))),
                         'inchikey': inchikey,
                         'iframe_url': iframe_url,
                         'graph_html': load_graph_html(iframe_url) if mode == 'graph' else None,
@@ -422,7 +431,8 @@ class ChemicalSearchAPI(APIView):
 
                                 payload = {
                                     'success': True,
-                                    'chemical': chemical,
+                                    'chemical': chemical_display_name(chemical),
+                                    'chemical_groups': sorted(chemical_group_names(chemical_display_name(chemical))),
                                     'inchikey': inchikey,
                                     'iframe_url': iframe_url,
                                     'graph_html': load_graph_html(iframe_url) if mode == 'graph' else None,
@@ -483,7 +493,7 @@ class CompanySearchAPI(APIView):
             'example_companies': random_examples,
             'all_company_names': all_company_names,
             'category_options': ['Affiliations', 'Chemicals', 'Researchers', 'Universities'],
-            'chemical_group_options': ['All', 'Organic']
+            'chemical_group_options': CHEMICAL_GROUP_OPTIONS
         })
     
     def post(self, request):
@@ -520,7 +530,7 @@ class CompanySearchAPI(APIView):
                     'message': f"Company '{company}' not found"
                 })
 
-            connections = show_company_connections(company, company_funding_rows=company_funding_rows)
+            connections = show_company_connections(company, company_funding_rows=company_funding_rows, chemical_group=chemical_group)
             description = get_wikipedia_description_fundingsource(company)
             return Response({
                 'success': True,
@@ -548,10 +558,7 @@ class CompanySearchAPI(APIView):
             safe_category = category.replace(' ', '_')
             
             if category == 'Chemicals':
-                if chemical_group == 'All':
-                    iframe_url = f"/networks/network_{safe_company}_{safe_category}_all{singleton_suffix}.html"
-                elif chemical_group == 'Organic':
-                    iframe_url = f"/networks/network_{safe_company}_{safe_category}_organic{singleton_suffix}.html"
+                iframe_url = f"/networks/network_{safe_company}_{safe_category}_{chemical_graph_suffix(chemical_group)}{singleton_suffix}.html"
             elif category == 'Affiliations':
                 if sep_country:
                     iframe_url = f"/networks/network_{safe_company}_{safe_category}_by_country{singleton_suffix}.html"
@@ -560,7 +567,7 @@ class CompanySearchAPI(APIView):
             else:
                 iframe_url = f"/networks/network_{safe_company}_{safe_category}{singleton_suffix}.html"
             
-            connections = show_company_connections(company, company_funding_rows=company_funding_rows)
+            connections = show_company_connections(company, company_funding_rows=company_funding_rows, chemical_group=chemical_group)
             
             description = get_wikipedia_description_fundingsource(company)
 
@@ -621,7 +628,7 @@ class UniversitySearchAPI(APIView):
             'example_universities': random_examples,
             'all_university_names': all_university_names,
             'category_options': ['Chemicals', 'Funding Sources'],
-            'chemical_group_options': ['All', 'Organic']
+            'chemical_group_options': CHEMICAL_GROUP_OPTIONS
         })
     
     def post(self, request):
@@ -657,7 +664,7 @@ class UniversitySearchAPI(APIView):
                     'message': f"University '{university}' not found"
                 })
 
-            connections = show_uni_connections(university, uni_rows=uni_rows)
+            connections = show_uni_connections(university, uni_rows=uni_rows, chemical_group=chemical_group)
             return Response({
                 'success': True,
                 'university': university,
@@ -679,14 +686,11 @@ class UniversitySearchAPI(APIView):
             safe_category = category.replace(' ', '_')
             
             if category == 'Chemicals':
-                if chemical_group == 'All':
-                    iframe_url = f"/networks/network_{safe_uni}_{safe_category}_all{singleton_suffix}.html"
-                elif chemical_group == 'Organic':
-                    iframe_url = f"/networks/network_{safe_uni}_{safe_category}_organic{singleton_suffix}.html"
+                iframe_url = f"/networks/network_{safe_uni}_{safe_category}_{chemical_graph_suffix(chemical_group)}{singleton_suffix}.html"
             else:
                 iframe_url = f"/networks/network_{safe_uni}_{safe_category}{singleton_suffix}.html"
             
-            connections = show_uni_connections(university, uni_rows=uni_rows)
+            connections = show_uni_connections(university, uni_rows=uni_rows, chemical_group=chemical_group)
 
             payload = {
                 'success': True,

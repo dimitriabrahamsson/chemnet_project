@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from .utils.chemical_groups import GROUP_OPTIONS as CHEMICAL_GROUP_OPTIONS
+
 class ChemicalSearchSerializer(serializers.Serializer):
     chemical = serializers.CharField(max_length=200, required=False, allow_blank=True)
     inchikey = serializers.CharField(max_length=200, required=False, allow_blank=True)
@@ -11,7 +13,7 @@ class CompanySearchSerializer(serializers.Serializer):
         default='Affiliations'
     )
     chemical_group = serializers.ChoiceField(
-        choices=['All', 'Organic'],
+        choices=CHEMICAL_GROUP_OPTIONS,
         default='All'
     )
     sep_country = serializers.BooleanField(default=False)
@@ -23,7 +25,7 @@ class UniversitySearchSerializer(serializers.Serializer):
         default='Funding Sources'
     )
     chemical_group = serializers.ChoiceField(
-        choices=['All', 'Organic'],
+        choices=CHEMICAL_GROUP_OPTIONS,
         default='All'
     )
 

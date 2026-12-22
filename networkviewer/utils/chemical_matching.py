@@ -13,8 +13,11 @@ name, case-insensitively.
 import re
 import weakref
 from collections import Counter, defaultdict
+from functools import lru_cache
 
 import pandas as pd
+
+from .chemical_groups import is_non_chemical
 
 CHEMICALS_COLUMN = 'Chemicals with InChIKey'
 TOKENS_COLUMN = '_chemical_tokens'
@@ -64,6 +67,9 @@ def parse_chemical_cell(cell):
         else:
             name, key = raw, ''
         name = normalize_chemical_name(name)
+        if is_non_chemical(name):
+            # "EPA" and similar words the text mining took for chemicals.
+            continue
         key = key.upper() if is_valid_inchikey(key) else None
         if name or key:
             entries.append((name, key))
@@ -103,6 +109,59 @@ def _tokens_for(df):
     return df[CHEMICALS_COLUMN].map(chemical_tokens)
 
 
+# Lower-case name -> the spelling papers use most often ("co2" -> "CO2").
+# Chemical columns are lower-cased on load so lookups can compare plain
+# strings; this keeps the published spelling for display.
+_SPELLINGS = {}
+_SPELLING_ITEM_RE = re.compile(r'^(.*?)\s*\(([^()]*)\)\s*$')
+# Names that keep a lower-case first letter: locants and stereo prefixes
+# (p-xylene, n-alkanes, α-HCH, cis-DCE, tert-butanol) and words such as pH.
+_KEEP_LOWER_START = re.compile(
+    r'^(?:[α-ωa-z](?:[-,\'′]|\d)|[a-z][A-Z]|(?:cis|trans|tert|sec|iso|neo|syn|anti|meso|ortho|meta|para|exo|endo)-)'
+)
+
+
+def register_chemical_spellings(cells):
+    """Learn each chemical's published spelling from raw 'name (KEY)' cells."""
+    counts = defaultdict(Counter)
+    for cell in cells:
+        if not isinstance(cell, str):
+            continue
+        for raw in cell.split(';'):
+            raw = raw.strip()
+            match = _SPELLING_ITEM_RE.match(raw)
+            name = re.sub(r'\s+', ' ', (match.group(1) if match else raw).strip())
+            if name:
+                counts[name.lower()][name] += 1
+
+    def score(item):
+        spelling, count = item
+        has_capital = spelling != spelling.lower()
+        return (count, has_capital, spelling)
+
+    _SPELLINGS.clear()
+    _SPELLINGS.update({
+        key: max(spellings.items(), key=score)[0] for key, spellings in counts.items()
+    })
+    chemical_display_name.cache_clear()
+
+
+@lru_cache(maxsize=None)
+def chemical_display_name(name):
+    """How a chemical name is shown: its published spelling, in sentence case.
+
+    "co2" -> "CO2", "naphthenic acids" -> "Naphthenic acids",
+    "p-xylene" stays "p-xylene" and "pH" stays "pH".
+    """
+    text = re.sub(r'\s+', ' ', str(name or '')).strip()
+    if not text:
+        return text
+    text = _SPELLINGS.get(text.lower(), text)
+    if text[0].islower() and not _KEEP_LOWER_START.match(text):
+        text = text[0].upper() + text[1:]
+    return text
+
+
 def canonical_names_by_inchikey(df):
     """Map each InChIKey to the name most often used for it in ``df``.
 
@@ -118,7 +177,9 @@ def canonical_names_by_inchikey(df):
             if key and name:
                 counts[key][name] += 1
     return {
-        key: sorted(names.items(), key=lambda item: (-item[1], -len(item[0]), item[0]))[0][0]
+        key: chemical_display_name(
+            sorted(names.items(), key=lambda item: (-item[1], -len(item[0]), item[0]))[0][0]
+        )
         for key, names in counts.items()
     }
 

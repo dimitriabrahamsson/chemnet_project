@@ -63,10 +63,19 @@ from .utils.funder_aliases import (
 from .utils.funder_rules import classify_by_name, fill_unknown_categories
 from .utils.graph_style import style_network
 from .utils.derived_tables import build_all as build_derived_tables, merge_university_rows, with_collaborators
+from .utils.chemical_groups import (
+    ALL as ALL_CHEMICALS,
+    chemical_groups as chemical_group_names,
+    group_slug as chemical_group_slug,
+    in_group as chemical_in_group,
+    resolve_group as resolve_chemical_group,
+)
 from .utils.chemical_matching import (
     add_chemical_tokens,
     parse_chemical_cell,
     canonical_names_by_inchikey,
+    chemical_display_name,
+    register_chemical_spellings,
     chemical_rows,
     count_chemical_studies,
     is_generic_chemical,
@@ -250,6 +259,10 @@ main = load_remote_csv(MAIN_CSV_URL, 'main.csv')
 # matched with casefold_text instead.
 _CASEFOLDED_COLUMNS = ['Chemicals with InChIKey', 'Chemicals Mentioned']
 _CASED_COLUMNS = ['Title', 'Authors', 'Affiliations', 'Funding Sources', 'Abstract']
+# Remember how papers spell each chemical ("CO2", "PFOS") before the
+# chemical columns are lower-cased for matching.
+if 'Chemicals with InChIKey' in main.columns:
+    register_chemical_spellings(main['Chemicals with InChIKey'])
 main = normalize_dataframe_text_columns(main, _CASEFOLDED_COLUMNS)
 main = main.dropna(subset=['Authors'])
 
@@ -1039,15 +1052,6 @@ def extract_country_list(affiliation_list):
     return countries_lists
 
 
-organic_suffixes = [
-    'ane', 'ene', 'yne','ol', 'diol', 'triol','al','one', 'anone','oic acid', 'carboxylic acid', 'anoate', 'oate','amide','amine','nitrile',    
-    'thiol','ether','phenone','acid anhydride','imine'                      
-]
-carbon_prefixes = [
-    'methyl', 'ethyl', 'propyl', 'butyl', 'pentyl', 'hexyl',
-    'phenyl', 'benzyl', 'aryl','cyclo', 'bicyclo', 'spiro','iso', 'neo', 'sec', 'tert','alkyl', 'alkenyl', 'alkynyl',
-]
-aromatic_roots = ['benz', 'phen', 'tolu', 'naphth', 'styren']
 def parse_chemical_entry(entry):
     match = re.search(r'^(.*)\s+\(([^()]*)\)\s*$', entry)
     if match:
@@ -1057,19 +1061,22 @@ def parse_chemical_entry(entry):
         else:
             return name.strip(), 'Not Found'
     return entry.strip(), None
-def is_likely_organic(name):
-    name = name.lower()
-    return (
-        any(name.endswith(suffix) for suffix in organic_suffixes) or
-        any(prefix in name for prefix in carbon_prefixes)
-    )
-def is_organic(name):
-    try:
-        compound = pcp.get_compounds(name, 'name')[0]
-        formula = compound.molecular_formula
-        return 'C' in formula and 'H' in formula
-    except:
-        return None  # Not found
+def filter_chemicals_by_group(parsed_chems, chemical_group=ALL_CHEMICALS):
+    """Keep the (name, inchikey) pairs whose chemical is in ``chemical_group``.
+
+    Groups are decided from the name as papers spell it (see
+    utils/chemical_groups.py); "All" keeps every chemical.
+    """
+    group = resolve_chemical_group(chemical_group)
+    return [
+        (name, inchikey) for name, inchikey in parsed_chems
+        if name and chemical_in_group(chemical_display_name(name), group)
+    ]
+
+
+def chemical_graph_suffix(chemical_group):
+    """File-name part for a chemical graph of one group ("all", "organic", ...)."""
+    return chemical_group_slug(resolve_chemical_group(chemical_group))
 
 def _is_country(text):
     """True when ``text`` (the last part of an affiliation) names a country."""
@@ -1747,10 +1754,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
         safe_category = category.replace(' ', '_')
         
         if category == 'Chemicals':
-            if chemical_group == 'All':
-                output_file = os.path.join(_GRAPH_DIR, f"network_{safe_company}_{safe_category}_all.html")
-            elif chemical_group == 'Organic':
-                output_file = os.path.join(_GRAPH_DIR, f"network_{safe_company}_{safe_category}_organic.html")
+            output_file = os.path.join(_GRAPH_DIR, f"network_{safe_company}_{safe_category}_{chemical_graph_suffix(chemical_group)}.html")
         elif category == 'Affiliations':
             if sep_country:
                 output_file = os.path.join(_GRAPH_DIR, f"network_{safe_company}_{safe_category}_by_country.html")
@@ -1776,7 +1780,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
     if sep_country == True and category == 'Affiliations':
         data = row.iloc[0][[category,'Countries']]
     if category == 'Chemicals':
-        parsed_chems = (parse_chemical_entry(c) for c in data)
+        parsed_chems = filter_chemicals_by_group((parse_chemical_entry(c) for c in data), chemical_group)
     if category == 'Researchers':
         researcher_details = row.iloc[0].get('ResearcherDetails', [])
     # Initialize PyVis network
@@ -1788,102 +1792,54 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
 
     # Add affiliation nodes and edges
     if category == 'Chemicals':
-        if chemical_group == 'All':
-            # Add nodes first (keep existing logic)
-            total_inchikeys = []
-            for name, inchikey in parsed_chems:
-                if inchikey:
-                    if inchikey != 'Not Found':
-                        if inchikey not in total_inchikeys:
-                            net.add_node(
-                                name,
-                                label=name,
-                                title=f"InChIKey: {inchikey}",
-                                color='lightgreen',
-                                shape='ellipse'
-                            )
-                            total_inchikeys.append(inchikey)
-                        else:
-                            total_inchikeys.append(inchikey)
+        # Add nodes first (keep existing logic)
+        total_inchikeys = []
+        for name, inchikey in parsed_chems:
+            if inchikey:
+                if inchikey != 'Not Found':
+                    if inchikey not in total_inchikeys:
+                        net.add_node(
+                            name,
+                            label=chemical_display_name(name),
+                            title=f"InChIKey: {inchikey}",
+                            color='lightgreen',
+                            shape='ellipse'
+                        )
+                        total_inchikeys.append(inchikey)
                     else:
-                        net.add_node(
-                            name,
-                            label=name,
-                            title=f"InChIKey: {inchikey}",
-                            color='lightgreen',
-                            shape='ellipse'
-                        )
-                        net.add_edge(company_name, name)
-            
-            # REPLACE InChIKey counting with study counting
-            study_counts = {}
-            for node in net.nodes:
-                if node['id'] != company_name:  # Skip the company node itself
-                    node_title = node.get('title', '')
-                    if 'InChIKey:' in node_title:
-                        inchikey = node_title.replace('InChIKey:', '').strip()
-                        if inchikey and inchikey != 'Not Found':
-                            # Count studies mentioning this InChIKey
-                            study_count = count_chemical_studies(company_funding_rows, inchikey)
-                        else:
-                            # Fallback to chemical name for chemicals without InChIKey
-                            chemical_name = node.get('label', '')
-                            study_count = count_chemical_studies(company_funding_rows, chemical_name)
-                        
-                        study_counts[node['id']] = study_count
-                        net.add_edge(
-                            company_name, 
-                            node['id'], 
-                            width=max(1, study_count),  # Minimum width of 1 for visibility
-                            title=f"Studies: {study_count}"
-                        )
-        elif chemical_group =='Organic':
-            added_inchikeys = []
-            for name, inchikey in parsed_chems:
-                if inchikey:
-                    if ((is_organic(name) or is_likely_organic(name)) and (inchikey not in added_inchikeys)) and (inchikey != 'Not Found'):
-                        net.add_node(
-                            name,
-                            label=name,
-                            title=f"InChIKey: {inchikey}",
-                            color='lightgreen',
-                            shape='ellipse'
-                        )
-                        added_inchikeys.append(inchikey)
-                    elif inchikey in added_inchikeys:
-                        added_inchikeys.append(inchikey)
-                    elif (is_organic(name)) and (inchikey == 'Not Found'):
-                        net.add_node(
-                            name,
-                            label=name,
-                            title=f"InChIKey: {inchikey}",
-                            color='lightgreen',
-                            shape='ellipse'
-                        )
-                        net.add_edge(company_name, name)
-            
-            # REPLACE InChIKey counting with study counting for organic chemicals
-            study_counts = {}
-            for node in net.nodes:
-                if node['id'] != company_name:  # Skip the company node itself
-                    node_title = node.get('title', '')
-                    if 'InChIKey:' in node_title:
-                        inchikey = node_title.replace('InChIKey:', '').strip()
-                        if inchikey and inchikey != 'Not Found':
-                            # Count studies mentioning this InChIKey
-                            study_count = count_chemical_studies(company_funding_rows, inchikey)
-                        else:
-                            # Fallback to chemical name
-                            chemical_name = node.get('label', '')
-                            study_count = count_chemical_studies(company_funding_rows, chemical_name)
-                        
-                        study_counts[node['id']] = study_count
-                        net.add_edge(
-                            company_name, 
-                            node['id'], 
-                            width=max(1, study_count),
-                            title=f"Studies: {study_count}"
-                        )
+                        total_inchikeys.append(inchikey)
+                else:
+                    net.add_node(
+                        name,
+                        label=chemical_display_name(name),
+                        title=f"InChIKey: {inchikey}",
+                        color='lightgreen',
+                        shape='ellipse'
+                    )
+                    net.add_edge(company_name, name)
+        
+        # REPLACE InChIKey counting with study counting
+        study_counts = {}
+        for node in net.nodes:
+            if node['id'] != company_name:  # Skip the company node itself
+                node_title = node.get('title', '')
+                if 'InChIKey:' in node_title:
+                    inchikey = node_title.replace('InChIKey:', '').strip()
+                    if inchikey and inchikey != 'Not Found':
+                        # Count studies mentioning this InChIKey
+                        study_count = count_chemical_studies(company_funding_rows, inchikey)
+                    else:
+                        # Fallback to chemical name for chemicals without InChIKey
+                        chemical_name = node.get('label', '')
+                        study_count = count_chemical_studies(company_funding_rows, chemical_name)
+                    
+                    study_counts[node['id']] = study_count
+                    net.add_edge(
+                        company_name, 
+                        node['id'], 
+                        width=max(1, study_count),  # Minimum width of 1 for visibility
+                        title=f"Studies: {study_count}"
+                    )
     elif category == 'Affiliations':
         if sep_country == False:
             total_affil = []
@@ -2220,10 +2176,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
         safe_category = category.replace(' ', '_')
         
         if category == 'Chemicals':
-            if chemical_group == 'All':
-                output_file = os.path.join(_GRAPH_DIR, f"network_{safe_uni}_{safe_category}_all.html")
-            elif chemical_group == 'Organic':
-                output_file = os.path.join(_GRAPH_DIR, f"network_{safe_uni}_{safe_category}_organic.html")
+            output_file = os.path.join(_GRAPH_DIR, f"network_{safe_uni}_{safe_category}_{chemical_graph_suffix(chemical_group)}.html")
         else:
             # For Companies, etc.
             output_file = os.path.join(_GRAPH_DIR, f"network_{safe_uni}_{safe_category}.html")    # Filter for the selected company
@@ -2241,7 +2194,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
     else:
         data = row.iloc[0][category]
     if category == 'Chemicals':
-        parsed_chems = (parse_chemical_entry(c) for c in data)
+        parsed_chems = filter_chemicals_by_group((parse_chemical_entry(c) for c in data), chemical_group)
     # Initialize PyVis network
     net = Network(height="600px", width="100%", bgcolor="#ffffff", font_color="black",notebook=True)
     net.barnes_hut()  # for better layout dynamics
@@ -2251,97 +2204,51 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
 
     # Add affiliation nodes and edges
     if category == 'Chemicals':
-        if chemical_group == 'All':
-            total_inchikeys = []
-            for name, inchikey in parsed_chems:
-                if inchikey:
-                    if inchikey != 'Not Found':
-                        if inchikey not in total_inchikeys:
-                            net.add_node(
-                                name,
-                                label=name,
-                                title=f"InChIKey: {inchikey}",
-                                color='lightgreen',
-                                shape='ellipse'
-                                )
-                            total_inchikeys.append(inchikey)
-                        else:
-                            total_inchikeys.append(inchikey)
+        total_inchikeys = []
+        for name, inchikey in parsed_chems:
+            if inchikey:
+                if inchikey != 'Not Found':
+                    if inchikey not in total_inchikeys:
+                        net.add_node(
+                            name,
+                            label=chemical_display_name(name),
+                            title=f"InChIKey: {inchikey}",
+                            color='lightgreen',
+                            shape='ellipse'
+                            )
+                        total_inchikeys.append(inchikey)
                     else:
-                        net.add_node(
-                            name,
-                            label=name,
-                            title=f"InChIKey: {inchikey}",
-                            color='lightgreen',
-                            shape='ellipse'
-                        )
-                        net.add_edge(uni_name, name)
-            study_counts = {}
-            for node in net.nodes:
-                if node['id'] != uni_name:  # Skip the university node itself
-                    node_title = node.get('title', '')
-                    if 'InChIKey:' in node_title:
-                        inchikey = node_title.replace('InChIKey:', '').strip()
-                        if inchikey and inchikey != 'Not Found':
-                            # Count studies mentioning this InChIKey at this university
-                            study_count = count_chemical_studies(uni_rows, inchikey)
-                        else:
-                            # Fallback to chemical name
-                            chemical_name = node.get('label', '')
-                            study_count = count_chemical_studies(uni_rows, chemical_name)
-                        
-                        study_counts[node['id']] = study_count
-                        net.add_edge(
-                            uni_name, 
-                            node['id'], 
-                            width=max(1, study_count),
-                            title=f"Studies: {study_count}"
-                        )
-        elif chemical_group =='Organic':
-            added_inchikeys = []
-            for name, inchikey in parsed_chems:
-                if inchikey:
-                    if ((is_organic(name) or is_likely_organic(name)) and (inchikey not in added_inchikeys)) and (inchikey != 'Not Found'):
-                        net.add_node(
-                            name,
-                            label=name,
-                            title=f"InChIKey: {inchikey}",
-                            color='lightgreen',
-                            shape='ellipse'
-                        )
-                        added_inchikeys.append(inchikey)
-                    elif inchikey in added_inchikeys:
-                        added_inchikeys.append(inchikey)
-                    elif (is_organic(name)) and (inchikey == 'Not Found'):
-                        net.add_node(
-                            name,
-                            label=name,
-                            title=f"InChIKey: {inchikey}",
-                            color='lightgreen',
-                            shape='ellipse'
-                        )
-                        net.add_edge(uni_name, name)
-            study_counts = {}
-            for node in net.nodes:
-                if node['id'] != uni_name:  # Skip the university node itself
-                    node_title = node.get('title', '')
-                    if 'InChIKey:' in node_title:
-                        inchikey = node_title.replace('InChIKey:', '').strip()
-                        if inchikey and inchikey != 'Not Found':
-                            # Count studies mentioning this InChIKey
-                            study_count = count_chemical_studies(uni_rows, inchikey)
-                        else:
-                            # Fallback to chemical name
-                            chemical_name = node.get('label', '')
-                            study_count = count_chemical_studies(uni_rows, chemical_name)
-                        
-                        study_counts[node['id']] = study_count
-                        net.add_edge(
-                            uni_name, 
-                            node['id'], 
-                            width=max(1, study_count),
-                            title=f"Studies: {study_count}"
-                        )
+                        total_inchikeys.append(inchikey)
+                else:
+                    net.add_node(
+                        name,
+                        label=chemical_display_name(name),
+                        title=f"InChIKey: {inchikey}",
+                        color='lightgreen',
+                        shape='ellipse'
+                    )
+                    net.add_edge(uni_name, name)
+        study_counts = {}
+        for node in net.nodes:
+            if node['id'] != uni_name:  # Skip the university node itself
+                node_title = node.get('title', '')
+                if 'InChIKey:' in node_title:
+                    inchikey = node_title.replace('InChIKey:', '').strip()
+                    if inchikey and inchikey != 'Not Found':
+                        # Count studies mentioning this InChIKey at this university
+                        study_count = count_chemical_studies(uni_rows, inchikey)
+                    else:
+                        # Fallback to chemical name
+                        chemical_name = node.get('label', '')
+                        study_count = count_chemical_studies(uni_rows, chemical_name)
+                    
+                    study_counts[node['id']] = study_count
+                    net.add_edge(
+                        uni_name, 
+                        node['id'], 
+                        width=max(1, study_count),
+                        title=f"Studies: {study_count}"
+                    )
     if category == 'Funding Sources':
         total_comp = []
         entity_stats = {}
@@ -2937,7 +2844,7 @@ def sort_chemicals_specific_first(labeled_chemicals):
         name = re.sub(r'\s*\(\d+\)$', '', label.strip())
         return (is_generic_chemical(name), -count_key(label))
     return sorted(labeled_chemicals, key=_key)
-def show_company_connections(company_name, company_funding_rows=None):
+def show_company_connections(company_name, company_funding_rows=None, chemical_group=ALL_CHEMICALS):
     row = _company_assoc_row(company_name)
     if row.empty:
         print(f"Company '{company_name}' not found.")
@@ -2960,16 +2867,21 @@ def show_company_connections(company_name, company_funding_rows=None):
         if inchikey and inchikey != 'Not Found':
             if inchikey not in processed_inchikeys:
                 # Chemicals with InChIKey
-                study_count = count_chemical_studies(company_funding_rows, inchikey)
-                label = canonical_names.get(inchikey.upper(), name)
-                labeled_chemicals.append(f"{label} ({study_count})")
                 processed_inchikeys.add(inchikey)
+                label = canonical_names.get(inchikey.upper()) or chemical_display_name(name)
+                if not chemical_in_group(label, chemical_group):
+                    continue
+                study_count = count_chemical_studies(company_funding_rows, inchikey)
+                labeled_chemicals.append(f"{label} ({study_count})")
         else:
             # Chemicals without InChIKey
             if name not in unique_no_inch_chemicals:
-                study_count = count_chemical_studies(company_funding_rows, name)
-                labeled_chemicals.append(f"{name} ({study_count})")
                 unique_no_inch_chemicals.append(name)
+                label = chemical_display_name(name)
+                if not chemical_in_group(label, chemical_group):
+                    continue
+                study_count = count_chemical_studies(company_funding_rows, name)
+                labeled_chemicals.append(f"{label} ({study_count})")
     labeled_chemicals = sort_chemicals_specific_first(labeled_chemicals)
 
     # Countries
@@ -3041,7 +2953,7 @@ def show_company_connections(company_name, company_funding_rows=None):
         "Chemicals": labeled_chemicals
     }
 
-def show_uni_connections(university, uni_rows=None):
+def show_uni_connections(university, uni_rows=None, chemical_group=ALL_CHEMICALS):
     row = get_university_profile(university)
     if row.empty:
         print(f"University '{university}' not found.")
@@ -3064,16 +2976,21 @@ def show_uni_connections(university, uni_rows=None):
         if inchikey and inchikey != 'Not Found':
             if inchikey not in processed_inchikeys:
                 # Chemicals with InChIKey
-                study_count = count_chemical_studies(uni_main, inchikey)
-                label = canonical_names.get(inchikey.upper(), name)
-                labeled_chemicals.append(f"{label} ({study_count})")
                 processed_inchikeys.add(inchikey)
+                label = canonical_names.get(inchikey.upper()) or chemical_display_name(name)
+                if not chemical_in_group(label, chemical_group):
+                    continue
+                study_count = count_chemical_studies(uni_main, inchikey)
+                labeled_chemicals.append(f"{label} ({study_count})")
         else:
             # Chemicals without InChIKey
             if name not in unique_no_inch_chemicals:
-                study_count = count_chemical_studies(uni_main, name)
-                labeled_chemicals.append(f"{name} ({study_count})")
                 unique_no_inch_chemicals.append(name)
+                label = chemical_display_name(name)
+                if not chemical_in_group(label, chemical_group):
+                    continue
+                study_count = count_chemical_studies(uni_main, name)
+                labeled_chemicals.append(f"{label} ({study_count})")
     labeled_chemicals = sort_chemicals_specific_first(labeled_chemicals)
     # Companies
     seen_company_keys = set()
@@ -3460,7 +3377,8 @@ def get_top_chemicals_for_company(company_name, limit=5):
         for chemicals_str in company_studies['Chemicals with InChIKey'].dropna():
             study_chemicals = set()
             for name, key in parse_chemical_cell(chemicals_str):
-                label = canonical_names.get(key, name) if key else name
+                label = canonical_names.get(key) if key else None
+                label = label or chemical_display_name(name)
                 if label and not is_generic_chemical(label):
                     study_chemicals.add(label)
             chemical_counts.update(study_chemicals)

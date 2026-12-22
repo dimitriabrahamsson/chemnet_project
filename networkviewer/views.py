@@ -5,7 +5,9 @@ from django.conf import settings
 from django.http import JsonResponse, FileResponse, Http404
 from django.views.decorators.clickjacking import xframe_options_sameorigin
 from .utils.search_helpers import resolve_case_insensitive_name, get_close_matches_custom
+from .utils.chemical_groups import GROUP_OPTIONS as CHEMICAL_GROUP_OPTIONS
 from .network_functions import (
+    chemical_graph_suffix,
     show_chemical_network,
     show_company_network_pyvis,
     show_uni_network_pyvis,
@@ -233,7 +235,7 @@ def company_view(request):
 
 
     category_options = ['Affiliations', 'Chemicals', 'Researchers', 'Universities']
-    chemical_group_options = ['All', 'Organic']
+    chemical_group_options = CHEMICAL_GROUP_OPTIONS
     sep_country_options = [False, True]
 
     sep_country = False
@@ -271,10 +273,7 @@ def company_view(request):
             safe_category = category.replace(' ', '_')
             
             if category == 'Chemicals':
-                if chemical_group == 'All':
-                    iframe = f"/networks/network_{safe_company}_{safe_category}_all.html"
-                elif chemical_group == 'Organic':
-                    iframe = f"/networks/network_{safe_company}_{safe_category}_organic.html"
+                iframe = f"/networks/network_{safe_company}_{safe_category}_{chemical_graph_suffix(chemical_group)}.html"
             elif category == 'Affiliations':
                 if sep_country:
                     iframe = f"/networks/network_{safe_company}_{safe_category}_by_country.html"
@@ -282,7 +281,7 @@ def company_view(request):
                     iframe = f"/networks/network_{safe_company}_{safe_category}_combined.html"
             else:
                 iframe = f"/networks/network_{safe_company}_{safe_category}.html"
-            connections = show_company_connections(company, company_funding_rows=company_funding_rows)
+            connections = show_company_connections(company, company_funding_rows=company_funding_rows, chemical_group=chemical_group)
         else:
             suggestions = get_close_matches_custom(company, all_company_names)
             if suggestions:
@@ -317,7 +316,7 @@ def university_view(request):
     connections = None 
 
     category_options = ['Chemicals','Funding Sources']
-    chemical_group_options = ['All', 'Organic']
+    chemical_group_options = CHEMICAL_GROUP_OPTIONS
     all_university_names = sorted(comparing_unis['University'].dropna().unique())
     category = 'Funding Sources'
     chemical_group = 'All'
@@ -350,13 +349,10 @@ def university_view(request):
             safe_category = category.replace(' ', '_')
             
             if category == 'Chemicals':
-                if chemical_group == 'All':
-                    iframe = f"/networks/network_{safe_uni}_{safe_category}_all.html"
-                elif chemical_group == 'Organic':
-                    iframe = f"/networks/network_{safe_uni}_{safe_category}_organic.html"
+                iframe = f"/networks/network_{safe_uni}_{safe_category}_{chemical_graph_suffix(chemical_group)}.html"
             else:
                 iframe = f"/networks/network_{safe_uni}_{safe_category}.html"
-            connections = show_uni_connections(university, uni_rows=uni_rows)
+            connections = show_uni_connections(university, uni_rows=uni_rows, chemical_group=chemical_group)
         else:
             suggestions = get_close_matches_custom(university, all_university_names)
             if suggestions:

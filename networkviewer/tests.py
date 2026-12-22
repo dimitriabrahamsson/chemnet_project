@@ -126,7 +126,7 @@ class ChemicalMatchingTests(TestCase):
 
     def test_canonical_name_is_most_common_name_for_key(self):
         names = self.cm.canonical_names_by_inchikey(self.df)
-        self.assertEqual(names["UFHFLCQGNIYNRP-UHFFFAOYSA-N"], "hydrogen")
+        self.assertEqual(names["UFHFLCQGNIYNRP-UHFFFAOYSA-N"], "Hydrogen")
 
     def test_generic_terms(self):
         self.assertTrue(self.cm.is_generic_chemical(" Carbon "))
@@ -719,3 +719,89 @@ class FunderProfileTests(TestCase):
                         self.assertNotIn("profile", response.data)
                     else:
                         self.assertEqual(response.data["profile"]["funder"], "DuPont")
+
+
+class ChemicalDisplayNameTests(TestCase):
+    def setUp(self):
+        from networkviewer.utils import chemical_matching
+        self.cm = chemical_matching
+        self.cm.register_chemical_spellings([
+            "CO2 (CURLTUGMZLYLDI-UHFFFAOYSA-N); co2 (CURLTUGMZLYLDI-UHFFFAOYSA-N); "
+            "NAs (Not Found); methane (VNWKTOKETHGBQD-UHFFFAOYSA-N)",
+            "CO2 (CURLTUGMZLYLDI-UHFFFAOYSA-N); p-xylene (URLKBWYHVLBVBO-UHFFFAOYSA-N); pH (Not Found)",
+        ])
+
+    def tearDown(self):
+        self.cm.register_chemical_spellings([])
+
+    def test_published_spelling_wins_over_lower_case(self):
+        self.assertEqual(self.cm.chemical_display_name("co2"), "CO2")
+        self.assertEqual(self.cm.chemical_display_name("nas"), "NAs")
+
+    def test_names_start_with_a_capital(self):
+        self.assertEqual(self.cm.chemical_display_name("methane"), "Methane")
+        self.assertEqual(self.cm.chemical_display_name("calcium carbonate"), "Calcium carbonate")
+
+    def test_locants_and_mixed_case_words_keep_their_lower_case_start(self):
+        self.assertEqual(self.cm.chemical_display_name("p-xylene"), "p-xylene")
+        self.assertEqual(self.cm.chemical_display_name("ph"), "pH")
+        self.assertEqual(self.cm.chemical_display_name("n-alkanes"), "n-alkanes")
+        self.assertEqual(self.cm.chemical_display_name("α-hch"), "α-hch")
+
+    def test_agency_names_are_not_chemicals(self):
+        entries = self.cm.parse_chemical_cell("EPA (Not Found); epa (Error); benzene (UHOVQNZJYSORNB-UHFFFAOYSA-N)")
+        self.assertEqual([name for name, _ in entries], ["benzene"])
+
+
+class ChemicalGroupTests(TestCase):
+    def setUp(self):
+        from networkviewer.utils import chemical_groups
+        self.cg = chemical_groups
+
+    def groups(self, name):
+        return self.cg.chemical_groups(name)
+
+    def test_organic_and_inorganic(self):
+        for name in ["methane", "CH4", "benzene", "PFOS", "PCBs", "atrazine", "ethanol",
+                     "vinyl chloride", "methylmercury", "acetate", "CCl4"]:
+            with self.subTest(name=name):
+                self.assertIn(self.cg.ORGANIC, self.groups(name))
+                self.assertNotIn(self.cg.INORGANIC, self.groups(name))
+        for name in ["CO2", "carbon dioxide", "nitrate", "Fe(III)", "NH4+", "goethite", "ozone",
+                     "HgCl2", "mercury", "chlorine dioxide", "SO4(2-)", "α-Fe2O3", "Cu"]:
+            with self.subTest(name=name):
+                self.assertIn(self.cg.INORGANIC, self.groups(name))
+                self.assertNotIn(self.cg.ORGANIC, self.groups(name))
+
+    def test_classes(self):
+        self.assertIn(self.cg.PFAS, self.groups("perfluorooctanoic acid"))
+        self.assertIn(self.cg.PFAS, self.groups("PFHxS"))
+        self.assertIn(self.cg.METALS, self.groups("Hg(II)"))
+        self.assertIn(self.cg.METALS, self.groups("methylmercury"))
+        self.assertNotIn(self.cg.METALS, self.groups("NaCl"))
+        self.assertNotIn(self.cg.METALS, self.groups("PFCAs"))
+        self.assertIn(self.cg.FLAME_RETARDANTS, self.groups("BDE-47"))
+        self.assertIn(self.cg.HYDROCARBONS, self.groups("benzo[a]pyrene"))
+        self.assertIn(self.cg.PESTICIDES, self.groups("chlorpyrifos"))
+        self.assertIn(self.cg.PHARMACEUTICALS, self.groups("17β-estradiol"))
+        self.assertIn(self.cg.PLASTICS, self.groups("polystyrene"))
+        self.assertIn(self.cg.AIR, self.groups("NO2"))
+        self.assertIn(self.cg.NUTRIENTS, self.groups("phosphate"))
+        self.assertIn(self.cg.DBPS, self.groups("trihalomethanes"))
+        self.assertNotIn(self.cg.HALOGENATED, self.groups("chlorine dioxide"))
+
+    def test_cobalt_is_not_carbon_monoxide(self):
+        self.assertNotIn(self.cg.AIR, self.groups("Co"))
+        self.assertIn(self.cg.AIR, self.groups("CO"))
+
+    def test_unrecognised_names_are_only_in_all(self):
+        self.assertEqual(self.groups("Degussa"), frozenset())
+        self.assertTrue(self.cg.in_group("Degussa", "All"))
+        self.assertFalse(self.cg.in_group("Degussa", "Organic"))
+        self.assertFalse(self.cg.in_group("EPA", "All"))
+
+    def test_group_names_resolve_from_slugs(self):
+        self.assertEqual(self.cg.resolve_group("organic"), self.cg.ORGANIC)
+        self.assertEqual(self.cg.resolve_group("metals_and_metalloids"), self.cg.METALS)
+        self.assertEqual(self.cg.resolve_group("nonsense"), self.cg.ALL)
+        self.assertEqual(self.cg.group_slug(self.cg.NUTRIENTS), "nutrients_nitrogen_and_phosphorus")
