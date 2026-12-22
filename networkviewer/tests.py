@@ -284,7 +284,7 @@ class FunderAliasTests(TestCase):
         from networkviewer.utils.funder_aliases import canonicalize_funding_text
 
         text = "division of chemistry; national science foundation; dow; directorate for engineering"
-        self.assertEqual(canonicalize_funding_text(text), "national science foundation; dow")
+        self.assertEqual(canonicalize_funding_text(text), "National Science Foundation; dow")
 
     def test_non_nsf_divisions_are_left_alone(self):
         from networkviewer.utils.funder_aliases import canonical_funder
@@ -306,7 +306,7 @@ class FunderAliasTests(TestCase):
         ]
         self.assertEqual(
             canonicalize_classified_funders(items),
-            ["national science foundation [Government]", "shell [Company]"],
+            ["National Science Foundation [Government]", "shell [Company]"],
         )
 
     def test_funder_lists_use_current_classifications(self):
@@ -455,3 +455,34 @@ class FunderNameRepairTests(TestCase):
         self.assertEqual(repair.repair_name('Universit?t Bremen'), 'Universität Bremen')
         # A '?' nothing explains is left alone rather than guessed.
         self.assertEqual(repair.repair_name('Xyz?q Fund'), 'Xyz?q Fund')
+
+
+class DisplayCaseTests(TestCase):
+    """Names keep their published capitals, one spelling per name."""
+
+    def test_unify_case_picks_the_most_common_spelling(self):
+        from networkviewer.utils.display_case import unify_case
+
+        affiliations = pd.Series([
+            'Dept. of Chemistry, University of Toronto, Canada | UNIVERSITY OF TORONTO, Canada',
+            'University of Toronto, Canada',
+            '',
+        ])
+        self.assertEqual(
+            unify_case(affiliations, 'Affiliations').tolist(),
+            ['Dept. of Chemistry, University of Toronto, Canada | University of Toronto, Canada',
+             'University of Toronto, Canada', ''],
+        )
+        funders = pd.Series(['national science foundation; Shell', 'National Science Foundation'])
+        self.assertEqual(
+            unify_case(funders, 'Funding Sources').tolist(),
+            ['National Science Foundation; Shell', 'National Science Foundation'],
+        )
+
+    def test_case_insensitive_dict(self):
+        from networkviewer.utils.display_case import CaseInsensitiveDict
+
+        classifications = CaseInsensitiveDict({'health effects institute': 'Industry Nonprofit'})
+        self.assertEqual(classifications.get('Health Effects Institute'), 'Industry Nonprofit')
+        self.assertIn('HEALTH EFFECTS INSTITUTE', classifications)
+        self.assertIsNone(classifications.get('Shell'))
