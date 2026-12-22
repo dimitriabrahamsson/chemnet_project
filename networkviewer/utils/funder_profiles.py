@@ -5,6 +5,10 @@ dated record of documented actions (court rulings, agency findings, internal
 documents, peer-reviewed research), every entry with at least one source link.
 Matching is by exact funder name, ignoring case and surrounding spaces, against
 the profile's display name and its aliases.
+
+A profile with "review": "description" is a short sourced description of who
+the funder is; its track record has not been reviewed yet, so its empty record
+means "not checked", not "nothing found".
 """
 
 import json
