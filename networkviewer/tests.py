@@ -317,3 +317,28 @@ class FunderAliasTests(TestCase):
             refresh_funder_categories(items, {"health effects institute": "Industry Nonprofit"}),
             ["health effects institute [Industry Nonprofit]", "mystery fund [Unknown]"],
         )
+
+
+class GraphStyleTests(TestCase):
+    def test_nodes_sized_by_studies_with_full_labels(self):
+        from pyvis.network import Network
+        from networkviewer.utils.graph_style import style_network
+
+        long_name = 'national institute of environmental health sciences and some more words'
+        net = Network(notebook=True)
+        net.add_node('center', label='center', color='red', shape='ellipse', size=55)
+        net.add_node('big', label='big', color='#DD403A', shape='ellipse', size=15)
+        net.add_node(long_name, label=long_name, color='lightgreen', shape='ellipse')
+        net.add_edge('center', 'big', width=40, title='Studies: 40')
+        net.add_edge('center', long_name, width=1, title='Studies: 1')
+        style_network(net, 'center')
+
+        nodes = {node['id']: node for node in net.nodes}
+        self.assertTrue(all(node['shape'] == 'dot' for node in nodes.values()))
+        self.assertGreater(nodes['big']['size'], nodes[long_name]['size'])
+        self.assertEqual(nodes[long_name]['label'], long_name)
+        self.assertEqual(nodes['big']['color']['background'], '#DD403A')
+        edges = {edge['to']: edge for edge in net.edges}
+        self.assertLess(edges['big']['length'], edges[long_name]['length'])
+        self.assertLess(edges['big']['width'], 6)
+        self.assertEqual(edges['big']['title'], 'Studies: 40')
