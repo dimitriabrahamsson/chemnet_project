@@ -1148,3 +1148,38 @@ class DataInfoAPI(APIView):
                 'data_sources': DATA_SOURCES,
             }
         return Response(DataInfoAPI._cached)
+
+
+class FunderFamiliesAPI(APIView):
+    """Funders grouped into families, for the periodic table of funders.
+
+    Without parameters: every family with the members its tiles show.
+    With ?family=<id>: that family with all its members.
+    """
+
+    _cached = None
+
+    def get(self, request):
+        from .utils.funder_families import FAMILY_IDS, build_funder_families
+
+        if FunderFamiliesAPI._cached is None:
+            table = load_funding_source_table_for_category('all', top_n=None)
+            FunderFamiliesAPI._cached = (len(table), build_funder_families(
+                zip(table['company'], table['study_count'], table['classification'])
+            ))
+        total_funders, families = FunderFamiliesAPI._cached
+
+        family_id = (request.GET.get('family') or '').strip()
+        if family_id:
+            if family_id not in FAMILY_IDS:
+                return Response({'success': False, 'error': 'Unknown family'}, status=404)
+            family = next(item for item in families if item['id'] == family_id)
+            return Response({'success': True, 'family': family})
+
+        shown = [{**family, 'members': family['members'][:family['size']]} for family in families]
+        return Response({
+            'success': True,
+            'families': shown,
+            # Ranks count every funder, including the few not yet classified.
+            'total_funders': total_funders,
+        })

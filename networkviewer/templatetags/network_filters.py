@@ -17,7 +17,8 @@ def colorize_categories(text):
 
     display_map = {
         'Unknown': 'Not Recognized',
-        'Industry Nonprofit': 'Industry-funded nonprofit',
+        'Company': 'Corporate',
+        'Industry Nonprofit': 'Industry-backed',
     }
     
     for category, color in color_map.items():

@@ -242,7 +242,8 @@ class IndustryNonprofitCategoryTests(TestCase):
 
         self.assertEqual(company_classification_dict["health effects institute"], "Industry Nonprofit")
         self.assertEqual(company_classification_dict["american chemistry council"], "Industry Nonprofit")
-        self.assertEqual(get_category_display_name("Industry Nonprofit"), "Industry-funded nonprofit")
+        self.assertEqual(get_category_display_name("Industry Nonprofit"), "Industry-backed")
+        self.assertEqual(get_category_display_name("Company"), "Corporate")
         self.assertNotEqual(get_category_color("Industry Nonprofit"), get_category_color("Unknown-ish"))
 
         totals, by_category, summary = compute_funding_stats(
@@ -814,3 +815,77 @@ class ChemicalGroupTests(TestCase):
         self.assertEqual(self.cg.resolve_group("metals_and_metalloids"), self.cg.METALS)
         self.assertEqual(self.cg.resolve_group("nonsense"), self.cg.ALL)
         self.assertEqual(self.cg.group_slug(self.cg.NUTRIENTS), "nutrients_nitrogen_and_phosphorus")
+
+
+class FunderFamilyTests(TestCase):
+    def test_hand_placed_funders_keep_their_family(self):
+        from .utils.funder_families import funder_family
+        self.assertEqual(funder_family('Shell', 'Company'), 'co-oil-gas')
+        self.assertEqual(funder_family('Health Effects Institute', 'Industry Nonprofit'), 'inp-research')
+        self.assertEqual(funder_family('Deutsche Forschungsgemeinschaft', 'Foundation'), 'fdn-research')
+
+    def test_rules_place_other_funders_within_their_type(self):
+        from .utils.funder_families import funder_family
+        self.assertEqual(funder_family('Natural Science Foundation of Hubei Province', 'Government'), 'gov-china-regional')
+        self.assertEqual(funder_family('Petrobras', 'Company'), 'co-oil-gas')
+        self.assertEqual(funder_family('Solvay', 'Company'), 'co-chemicals')
+        self.assertEqual(funder_family('Sydney Water Corporation', 'Company'), 'co-utilities-water')
+        self.assertEqual(funder_family('Portland Cement Association', 'Industry Nonprofit'), 'inp-associations')
+        self.assertEqual(funder_family('Some Family Foundation', 'Foundation'), 'fdn-philanthropy')
+        self.assertEqual(funder_family('Some Agency', 'Government'), 'gov-other')
+        self.assertIsNone(funder_family('Mystery', 'Unknown'))
+
+    def test_hand_placement_never_overrides_the_type(self):
+        from .utils.funder_families import funder_family
+        # A name placed among companies but classified otherwise follows its type.
+        self.assertEqual(funder_family('Shell', 'Foundation'), 'fdn-philanthropy')
+
+    def test_every_family_has_a_slot_and_a_type_colour(self):
+        from .utils.funder_families import FAMILIES, FAMILY_MEMBERS
+        slots = [family[3] for family in FAMILIES]
+        self.assertEqual(len(slots), len(set(slots)))
+        self.assertEqual(sorted(position for kind, position in slots if kind == 'group'), list(range(1, 19)))
+        ids = {family[0] for family in FAMILIES}
+        self.assertTrue(set(FAMILY_MEMBERS) <= ids)
+
+    def test_build_ranks_members_and_keeps_shown_symbols_unique(self):
+        from .utils.funder_families import build_funder_families
+        families = build_funder_families([
+            ('Shell', 30, 'Company'), ('Chevron', 23, 'Company'), ('National Science Foundation', 2445, 'Government'),
+            ('Acme Oil', 3, 'Company'), ('Acme Oil Gas', 2, 'Company'),
+        ])
+        oil = next(family for family in families if family['id'] == 'co-oil-gas')
+        self.assertEqual([m['name'] for m in oil['members']], ['Shell', 'Chevron', 'Acme Oil', 'Acme Oil Gas'])
+        self.assertEqual([m['rank'] for m in oil['members']], [2, 3, 4, 5])
+        self.assertEqual(oil['studies'], 58)
+        symbols = [m['symbol'] for family in families for m in family['members'][:family['size']]]
+        self.assertEqual(len(symbols), len({s.casefold() for s in symbols}))
+
+    def test_symbols(self):
+        from .utils.funder_families import funder_symbol
+        self.assertEqual(funder_symbol('National Science Foundation'), 'NSF')
+        self.assertEqual(funder_symbol('Agência Nacional (ANP)'), 'ANP')
+        self.assertEqual(funder_symbol('Water Research Foundation'), 'WRF')
+        self.assertEqual(funder_symbol('Petrobras'), 'Pe')
+
+
+class FunderFamiliesAPITests(TestCase):
+    def test_families_endpoint_shows_slot_sized_families_and_full_family(self):
+        from django.test import Client
+        from .api_views import FunderFamiliesAPI
+        FunderFamiliesAPI._cached = (3, [{
+            'id': 'co-oil-gas', 'name': 'Oil and gas', 'type': 'Company', 'slot': 'group', 'position': 8,
+            'size': 1, 'funders': 2, 'studies': 53,
+            'members': [{'name': 'Shell', 'studies': 30, 'rank': 1, 'symbol': 'Sh'},
+                        {'name': 'Chevron', 'studies': 23, 'rank': 2, 'symbol': 'Cv'}],
+        }])
+        try:
+            client = Client()
+            data = client.get('/api/funder-families/').json()
+            self.assertEqual(data['total_funders'], 3)
+            self.assertEqual([m['name'] for m in data['families'][0]['members']], ['Shell'])
+            data = client.get('/api/funder-families/?family=co-oil-gas').json()
+            self.assertEqual(len(data['family']['members']), 2)
+            self.assertEqual(client.get('/api/funder-families/?family=nope').status_code, 404)
+        finally:
+            FunderFamiliesAPI._cached = None

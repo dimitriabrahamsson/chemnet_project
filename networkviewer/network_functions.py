@@ -590,8 +590,8 @@ def get_category_color(category):
         'Government': '#2F5D8C',      # Government blue
         'University': '#6B4C9A',      # University purple
         'Foundation': '#3E8E7E',      # Foundation teal
-        'Company': '#C8553D',         # Company red-orange
-        'Industry Nonprofit': '#E39B4B',  # Industry-funded nonprofit amber
+        'Company': '#C8553D',         # Corporate red-orange
+        'Industry Nonprofit': '#E39B4B',  # Industry-backed amber
         'Unknown': '#A0A4AB'          # Unknown grey
       }
     return color_map.get(category, "#DDD6FE")
@@ -599,9 +599,11 @@ def get_category_color(category):
 
 CATEGORY_DISPLAY_NAMES = {
     'Unknown': 'Not Recognized',
+    # A company's own money.
+    'Company': 'Corporate',
     # Nonprofits funded mainly by an industry (trade associations, industry
     # research institutes, corporate foundations), which can act as its proxy.
-    'Industry Nonprofit': 'Industry-funded nonprofit',
+    'Industry Nonprofit': 'Industry-backed',
 }
 
 
@@ -1614,8 +1616,8 @@ def _build_funding_category_legend_html(title='Funding Source Categories:', inte
         ('Government', '#2F5D8C'),
         ('University', '#6B4C9A'),
         ('Foundation', '#3E8E7E'),
-        ('Company', '#C8553D'),
-        ('Industry-funded nonprofit', '#E39B4B'),
+        ('Corporate', '#C8553D'),
+        ('Industry-backed', '#E39B4B'),
         ('Not Recognized', '#A0A4AB'),
     ]
 

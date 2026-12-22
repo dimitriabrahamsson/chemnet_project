@@ -502,8 +502,8 @@ def funding_table_view(request):
         'government': 'Government',
         'university': 'University',
         'foundation': 'Foundation',
-        'company': 'Company',
-        'industry nonprofit': 'Industry-funded nonprofit',
+        'company': 'Corporate',
+        'industry nonprofit': 'Industry-backed',
         'unknown': 'Not Recognized',
     }
 
@@ -517,8 +517,8 @@ def funding_table_view(request):
             {'value': 'government', 'label': 'Government'},
             {'value': 'university', 'label': 'University'},
             {'value': 'foundation', 'label': 'Foundation'},
-            {'value': 'company', 'label': 'Company'},
-            {'value': 'industry nonprofit', 'label': 'Industry-funded nonprofit'},
+            {'value': 'company', 'label': 'Corporate'},
+            {'value': 'industry nonprofit', 'label': 'Industry-backed'},
             {'value': 'unknown', 'label': 'Not Recognized'},
         ],
         'show_main_nav': True
