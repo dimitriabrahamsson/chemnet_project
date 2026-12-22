@@ -506,3 +506,52 @@ class ResearcherNameTests(TestCase):
         self.assertEqual(matching_names('Nikiforov, Vladimir', names), ['Nikiforov, Vladimir'])
         self.assertEqual(matching_names('Nikiforov', names), names[:3])
         self.assertEqual(matching_names('Anna Nikiforov', names), [])
+
+
+class FunderRuleTests(TestCase):
+    def test_names_point_to_categories(self):
+        from networkviewer.utils.funder_rules import classify_by_name
+        cases = {
+            "State Key Laboratory of Urban Water Resource and Environment": "Government",
+            "Ministerio de Ciencia e Innovación": "Government",
+            "Agencia Estatal de Investigación, Ministerio de Ciencia, Innovación y Universidades": "Government",
+            "Det Frie Forskningsråd": "Government",
+            "Ohio Sea Grant College Program, Ohio State University": "Government",
+            "Program for New Century Excellent Talents in University": "Government",
+            "100 Talents Program of Tongji University": "University",
+            "Sveriges Lantbruksuniversitet": "University",
+            "Institute for Critical Technology and Applied Science, Virginia Tech": "University",
+            "Stiftelsen för Strategisk Forskning": "Foundation",
+            "Maj ja Tor Nesslingin Säätiö": "Foundation",
+            "National Geographic Air and Water Conservation Fund": "Foundation",
+            "Total S.A.": "Company",
+            "Canadian Natural Resources Limited": "Company",
+            "Procter and Gamble": "Company",
+            "Shell": "Company",
+            "ExxonMobil Foundation": "Industry Nonprofit",
+            "Dow Chemical Company Foundation": "Industry Nonprofit",
+            "Ford Foundation": "Foundation",
+            "Total Phosphorus Program": "Government",
+            "Hauser Bears": "Unknown",
+        }
+        for name, category in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(classify_by_name(name), category)
+
+    def test_fill_only_changes_unknown_names(self):
+        from networkviewer.utils.display_case import CaseInsensitiveDict
+        from networkviewer.utils.funder_rules import fill_unknown_categories
+        records = CaseInsensitiveDict({
+            "ministry of magic": "Foundation",
+            "acme ltd": {"category": "Unknown", "chemical_relationships": [{"relation_type": "importer"}]},
+        })
+        categories = CaseInsensitiveDict({"ministry of magic": "Foundation", "acme ltd": "Unknown"})
+        filled = fill_unknown_categories(
+            categories, records, ["Ministry of Magic", "Acme Ltd", "Stiftelsen X", "Hauser Bears", ""])
+        self.assertEqual(filled, 2)
+        self.assertEqual(categories["Ministry of Magic"], "Foundation")
+        self.assertEqual(categories["Acme Ltd"], "Company")
+        self.assertEqual(records["acme ltd"]["category"], "Company")
+        self.assertEqual(records["acme ltd"]["chemical_relationships"], [{"relation_type": "importer"}])
+        self.assertEqual(categories["stiftelsen x"], "Foundation")
+        self.assertNotIn("Hauser Bears", categories)

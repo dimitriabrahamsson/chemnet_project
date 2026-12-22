@@ -53,6 +53,7 @@ from .utils.researcher_names import matching_names, name_readings
 from .utils.display_case import CaseInsensitiveDict, unify_case
 from .utils.substring_index import casefold_text, count_studies_containing, rows_containing
 from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text, refresh_funder_categories
+from .utils.funder_rules import fill_unknown_categories
 from .utils.graph_style import style_network
 from .utils.derived_tables import build_all as build_derived_tables, merge_university_rows, with_collaborators
 from .utils.chemical_matching import (
@@ -3217,6 +3218,16 @@ except Exception as e:
     company_classification_records = {}
     company_classification_dict = {}
     print(f"Error loading company classifications: {e}; using empty cache")
+
+# Funders the classifications file misses (or lists as Unknown) get the
+# category their name points to: "Ministerio de ...", "... Stiftelse", "... Ltd".
+if isinstance(company_classification_dict, CaseInsensitiveDict):
+    _filled = fill_unknown_categories(
+        company_classification_dict,
+        company_classification_records,
+        {name.strip() for text in main['Funding Sources'].dropna() for name in str(text).split(';')},
+    )
+    print(f"Categorized {_filled} more funders by name")
 
 # The funder lists above were built by the pipeline with the categories of
 # that time; label them with the current classifications.
