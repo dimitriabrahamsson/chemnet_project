@@ -51,6 +51,7 @@ from .utils.data_info import record_data_source
 from .utils.author_matching import author_rows, count_author_studies
 from .utils.substring_index import count_studies_containing, rows_containing
 from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text, refresh_funder_categories
+from .utils.graph_style import style_network
 from .utils.chemical_matching import (
     add_chemical_tokens,
     parse_chemical_cell,
@@ -1103,6 +1104,15 @@ company_assoc['ResearcherDetails'] = company_assoc.apply(_populate_company_resea
 
 company_assoc['Company'] = company_assoc['Company'].fillna('').astype(str).str.strip()
 company_assoc = company_assoc[company_assoc['Company'] != ''].reset_index(drop=True)
+_company_assoc_lower = company_assoc['Company'].str.lower()
+
+
+def _company_assoc_row(company_name):
+    """Rows of company_assoc for a funder, exact name first, then ignoring case."""
+    row = company_assoc[company_assoc['Company'] == company_name]
+    if row.empty:
+        row = company_assoc[_company_assoc_lower == str(company_name).strip().lower()]
+    return row
 
 
 def inject_node_slider(html, center_node):
@@ -1126,6 +1136,11 @@ def inject_node_slider(html, center_node):
     (function() {{
         var _cid = {json.dumps(center_node)};
         var _an = nodes.get(), _ae = edges.get();
+
+        // Settle the layout once, then hold it still.
+        network.once("stabilizationIterationsDone", function() {{
+            network.setOptions({{ physics: false }});
+        }});
 
         function _normalizeColor(value) {{
             if (!value) return "";
@@ -1661,7 +1676,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
     if _graph_output_exists(output_file):
         return True
     # Filter for the selected company
-    row = company_assoc[company_assoc['Company'] == company_name]
+    row = _company_assoc_row(company_name)
     if row.empty:
         print(f"Company '{company_name}' not found.")
         return False
@@ -2014,6 +2029,7 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
         company_funding_rows,
         empty_message="No studies found for this funding source."
     )
+    style_network(net, company_name)
     net.show(output_file)
     with open(output_file, "r", encoding="utf-8") as f:
         html = f.read()
@@ -2342,6 +2358,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
         empty_message="No studies found for this university."
     )
     os.makedirs(os.path.dirname(output_file), exist_ok=True)
+    style_network(net, uni_name)
     net.show(output_file)
     with open(output_file, "r", encoding="utf-8") as f:
         html = f.read()
@@ -2558,6 +2575,7 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
         chem_rows,
         empty_message="No studies found for this chemical."
     )
+    style_network(net, chemical)
     net.show(output_file)
     with open(output_file, "r", encoding="utf-8") as f:
         html = f.read()
@@ -2752,6 +2770,7 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
         researcher_main,
         empty_message="No studies found for this researcher."
     )
+    style_network(net, researcher)
     net.show(output_file)
     with open(output_file, "r", encoding="utf-8") as f:
         html = f.read()
@@ -2863,7 +2882,7 @@ def sort_chemicals_specific_first(labeled_chemicals):
         return (is_generic_chemical(name), -count_key(label))
     return sorted(labeled_chemicals, key=_key)
 def show_company_connections(company_name, company_funding_rows=None):
-    row = company_assoc[company_assoc['Company'] == company_name]
+    row = _company_assoc_row(company_name)
     if row.empty:
         print(f"Company '{company_name}' not found.")
         return False
