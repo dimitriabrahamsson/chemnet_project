@@ -49,6 +49,7 @@ from chemnet_data_pipeline.classification import (
 from chemnet_data_pipeline.classification_updates import classification_category
 from .utils.data_info import record_data_source
 from .utils.author_matching import author_rows, count_author_studies
+from .utils.researcher_names import matching_names, name_readings
 from .utils.display_case import CaseInsensitiveDict, unify_case
 from .utils.substring_index import casefold_text, count_studies_containing, rows_containing
 from .utils.funder_aliases import canonicalize_classified_funders, canonicalize_funding_text, refresh_funder_categories
@@ -1644,9 +1645,31 @@ def get_university_profile(university):
 
 
 def get_researcher_matches(researcher):
-    """Rows of comparing_researchers for ``researcher``, with their collaborators."""
-    matches = comparing_researchers[comparing_researchers['Researcher'].str.lower() == researcher.lower()]
+    """Rows of comparing_researchers for ``researcher``, with their collaborators.
+
+    ``researcher`` may be typed either way round and without middle initials
+    ("Dimitri Abrahamsson", "Vladimir Nikiforov"); see utils/researcher_names.py.
+    """
+    names = _researcher_names_for(researcher)
+    matches = comparing_researchers[comparing_researchers['Researcher'].isin(names)]
     return with_collaborators(main, matches, is_country=_is_country)
+
+
+_RESEARCHERS_BY_FAMILY = None
+
+
+def _researcher_names_for(query):
+    global _RESEARCHERS_BY_FAMILY
+    if _RESEARCHERS_BY_FAMILY is None:
+        by_family = {}
+        for name in comparing_researchers['Researcher'].dropna().unique():
+            family = name.split(',', 1)[0].casefold().replace('.', ' ')
+            by_family.setdefault(' '.join(family.split()), []).append(name)
+        _RESEARCHERS_BY_FAMILY = by_family
+    candidates = []
+    for family, _ in name_readings(query):
+        candidates.extend(_RESEARCHERS_BY_FAMILY.get(family, []))
+    return matching_names(query, list(dict.fromkeys(candidates)))
 
 
 def get_researcher_rows(researcher):
@@ -2726,7 +2749,7 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
             company = node.get('id')  # Company name is the label
             if company:
                 if category_key == 'collaborators':
-                    studies = author_rows(researcher_rows, company)
+                    study_count = int(author_rows(researcher_rows, company)['DOI'].nunique())
                 else:
                     # Count studies mentioning this researcher with this company
                     study_count = count_studies_containing(researcher_rows, 'Funding Sources', company, normalize=casefold_text)
