@@ -43,6 +43,7 @@ from .network_functions import (
     get_category_color,
     get_category_display_name,
 )
+from .utils.researcher_names import as_stored_order
 from .utils.search_helpers import (
     build_normalized_lookup,
     resolve_case_insensitive_name,
@@ -745,7 +746,12 @@ class ResearcherSearchAPI(APIView):
         matches = all_matches.to_dict('records')
         
         if not matches:
+            # Names are stored "Last, First"; also try the typed name that way round.
             suggestions = get_close_matches_custom(
+                as_stored_order(researcher),
+                ALL_RESEARCHER_NAMES,
+                normalized_lookup=ALL_RESEARCHER_NAME_LOOKUP,
+            ) or get_close_matches_custom(
                 researcher,
                 ALL_RESEARCHER_NAMES,
                 normalized_lookup=ALL_RESEARCHER_NAME_LOOKUP,

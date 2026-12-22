@@ -486,3 +486,23 @@ class DisplayCaseTests(TestCase):
         self.assertEqual(classifications.get('Health Effects Institute'), 'Industry Nonprofit')
         self.assertIn('HEALTH EFFECTS INSTITUTE', classifications)
         self.assertIsNone(classifications.get('Shell'))
+
+
+class ResearcherNameTests(TestCase):
+    """Typed researcher names match "Last, First" names either way round."""
+
+    def test_matching_names(self):
+        from networkviewer.utils.researcher_names import matching_names
+
+        names = ['Nikiforov, Vladimir A.', 'Nikiforov, Vladimir', 'Nikiforov, Anton',
+                 'Abrahamsson, Dimitri', 'Oduro, Abraham']
+        self.assertEqual(matching_names('Dimitri Abrahamsson', names), ['Abrahamsson, Dimitri'])
+        self.assertEqual(matching_names('abrahamsson, dimitri', names), ['Abrahamsson, Dimitri'])
+        self.assertEqual(matching_names('Abrahamsson Dimitri', names), ['Abrahamsson, Dimitri'])
+        self.assertEqual(matching_names('Vladimir Nikiforov', names),
+                         ['Nikiforov, Vladimir A.', 'Nikiforov, Vladimir'])
+        self.assertEqual(matching_names('V. A. Nikiforov', names), ['Nikiforov, Vladimir A.'])
+        # The exact stored name wins over looser readings.
+        self.assertEqual(matching_names('Nikiforov, Vladimir', names), ['Nikiforov, Vladimir'])
+        self.assertEqual(matching_names('Nikiforov', names), names[:3])
+        self.assertEqual(matching_names('Anna Nikiforov', names), [])
