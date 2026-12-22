@@ -119,7 +119,21 @@ FUNDER_MERGES = {
         'National Science Foundation of China',
     ),
     'National Science Foundation': ('US National Science Foundation',),
-    'U.S. Environmental Protection Agency': ('United States Environmental Protection Agency',),
+    # A bare "Environmental Protection Agency" or "EPA" is resolved per study
+    # (funder_aliases.resolve_us_epa); state agencies keep their own names.
+    'U.S. Environmental Protection Agency': (
+        'United States Environmental Protection Agency',
+        'United States Environmental Protection Agency grant',
+        'US EPA',
+        'US Environmental Protection Agency (STAR Fellowship)',
+        'U.S. EPA STAR Fellowship Program',
+        'U.S. Environmental Protection Agency Science to Achieve Results (STAR) Program',
+        'Environmental Protection Agency STAR',
+        'Office of Research and Development, U.S. Environmental Protection Agency',
+        'Office of Research and Development of the U.S. Environmental Protection Agency',
+        'National Center for Environmental Research, U.S. Environmental Protection Agency',
+        'Office of Water, U.S. Environmental Protection Agency',
+    ),
     'U.S. Department of Energy': ('Department of Energy',),  # all bare uses have US authors
     'U.S. Bureau of Reclamation': ('Bureau of Reclamation',),
     'National Key Research and Development Program of China': (

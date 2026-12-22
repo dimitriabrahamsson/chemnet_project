@@ -58,6 +58,7 @@ from .utils.funder_aliases import (
     inherit_merged_categories,
     merge_funder_variants,
     refresh_funder_categories,
+    resolve_us_epa,
 )
 from .utils.funder_rules import classify_by_name, fill_unknown_categories
 from .utils.graph_style import style_network
@@ -267,6 +268,11 @@ for column in ('Authors', 'Affiliations', 'Funding Sources'):
 # utils/funder_merges.py).
 merge_funder_variants(main['Funding Sources'])
 main['Funding Sources'] = main['Funding Sources'].map(canonicalize_funding_text)
+# A bare "Environmental Protection Agency" is the U.S. EPA unless no author is in the US.
+main['Funding Sources'] = [
+    resolve_us_epa(text, affiliations)
+    for text, affiliations in zip(main['Funding Sources'], main['Affiliations'])
+]
 
 # Parse each study's chemical list once so lookups match whole entries.
 main = add_chemical_tokens(main)

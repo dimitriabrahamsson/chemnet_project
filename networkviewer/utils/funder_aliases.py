@@ -141,6 +141,44 @@ def canonical_funder(name):
     return _MERGE_TARGETS.get(key) or _PREFERRED.get(key) or text
 
 
+US_EPA = 'U.S. Environmental Protection Agency'
+_BARE_EPA = frozenset({name_key('Environmental Protection Agency'), name_key('EPA')})
+_US_STATES = (
+    'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|'
+    'Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|'
+    'Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|'
+    'North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|'
+    'South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|'
+    'District of Columbia'
+)
+_US_AFFILIATION = re.compile(r'\b(?:USA|U\.S\.A?\.?|United States|' + _US_STATES + r')\b')
+_KNOWN_AFFILIATION = re.compile(r'[A-Za-z]{3,}')
+
+
+def resolve_us_epa(funding_text, affiliations):
+    """Show a bare "Environmental Protection Agency" or "EPA" as the U.S. EPA,
+    unless the study lists author affiliations and none of them is in the US
+    (then it is likely another country's agency and stays as written).
+    State agencies such as "California Environmental Protection Agency" have
+    their own names and are not touched."""
+    if not isinstance(funding_text, str) or not funding_text.strip():
+        return funding_text
+    parts = [part.strip() for part in funding_text.split(';')]
+    if not any(name_key(part) in _BARE_EPA for part in parts):
+        return funding_text
+    affiliations = affiliations if isinstance(affiliations, str) else ''
+    known = _KNOWN_AFFILIATION.search(re.sub(r'(?i)not found', '', affiliations))
+    if known and not _US_AFFILIATION.search(affiliations):
+        return funding_text
+    seen, merged = set(), []
+    for part in parts:
+        name = US_EPA if name_key(part) in _BARE_EPA else part
+        if name and name.lower() not in seen:
+            seen.add(name.lower())
+            merged.append(name)
+    return '; '.join(merged)
+
+
 def merge_funder_variants(funding_texts):
     """Learn each funder's most used spelling from the studies' "a; b; c"
     funding strings, so that every spelling of a name is shown as one funder.

@@ -392,6 +392,19 @@ class FunderMergeTests(TestCase):
                 key = name_key(name)
                 self.assertIn(seen.setdefault(key, canonical), (canonical,), name)
 
+    def test_bare_epa_is_us_epa_unless_no_us_author(self):
+        from networkviewer.utils.funder_aliases import resolve_us_epa
+
+        us = 'Dept. of Civil Engineering, University of Minnesota, Minneapolis, Minnesota 55455'
+        irish = 'Ryan Institute, National University of Ireland Galway, Ireland'
+        self.assertEqual(resolve_us_epa('Environmental Protection Agency; NSF', us),
+                         'U.S. Environmental Protection Agency; NSF')
+        self.assertEqual(resolve_us_epa('Environmental Protection Agency', 'Not Found | Not Found'),
+                         'U.S. Environmental Protection Agency')
+        self.assertEqual(resolve_us_epa('Environmental Protection Agency', irish), 'Environmental Protection Agency')
+        self.assertEqual(resolve_us_epa('California Environmental Protection Agency', us),
+                         'California Environmental Protection Agency')
+
     def test_merged_funder_inherits_category(self):
         from networkviewer.utils.funder_aliases import inherit_merged_categories, merge_funder_variants
 
