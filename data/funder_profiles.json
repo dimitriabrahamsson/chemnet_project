@@ -8,7 +8,7 @@
         "the dow chemical company",
         "dow"
       ],
-      "summary": "Dow, based in Midland, Michigan, is one of the world's largest makers of plastics and industrial chemicals, and until 2019 of agricultural chemicals (Dow AgroSciences, now part of Corteva). The record below shows Dow paying penalties for withholding adverse-effect reports from EPA, over safety claims for a pesticide, and over payments to Indian officials who registered its pesticides. Dow's own records show early knowledge of reproductive and skin toxicity in products it made.",
+      "summary": "Dow, based in Midland, Michigan, is one of the world's largest makers of plastics and industrial chemicals, and until 2019 of agricultural chemicals (Dow AgroSciences, now part of Corteva). The record below shows Dow paying penalties for withholding adverse-effect reports from EPA, over safety claims for a pesticide, and over payments to Indian officials who registered its pesticides. Dow was among the companies that kept animal evidence of vinyl chloride's cancer risk from a US health agency in 1973. Dow's own records show early knowledge of reproductive and skin toxicity in products it made.",
       "last_reviewed": "2026-12-22",
       "record": [
         {
@@ -45,6 +45,17 @@
             {
               "label": "EPA press release, May 1995",
               "url": "https://www.epa.gov/archive/epapages/newsroom_archive/newsreleases/c242c22e55b84f5c8525644c005d4c85.html"
+            }
+          ]
+        },
+        {
+          "period": "1972–1974",
+          "what": "Under a secrecy agreement, US and European vinyl chloride makers, including Dow, were shown Cesare Maltoni's findings that vinyl chloride caused cancer in animals, at the Manufacturing Chemists Association's Washington headquarters in November 1972. At a July 1973 meeting with the US National Institute for Occupational Safety and Health, which had asked for all hazard information, Dow, Ethyl, Union Carbide and the association did not mention Maltoni's evidence of cancer at 250 ppm.",
+          "outcome": "The findings stayed confidential until 1974.",
+          "sources": [
+            {
+              "label": "Soffritti et al., \"Vinyl chloride: a saga of secrecy\", Late Lessons from Early Warnings II, ch. 8, European Environment Agency (2013)",
+              "url": "https://eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-8"
             }
           ]
         },
@@ -478,6 +489,403 @@
               "url": "https://ppsc-sppc.gc.ca/eng/nws-nvs/2010/22_10_10.html"
             }
           ]
+        }
+      ]
+    },
+    {
+      "funder": "AstraZeneca",
+      "aliases": [],
+      "summary": "AstraZeneca is a British-Swedish pharmaceutical company. Its documented record includes a US settlement over allegations that it promoted the antipsychotic Seroquel for unapproved uses, partly through ghostwritten articles and paid doctors.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2010",
+          "what": "The US alleged that from 2001 to 2006 AstraZeneca marketed Seroquel for uses the FDA had not approved, including aggression, Alzheimer's disease, anxiety, ADHD, dementia and depression. The allegations included influencing the content of company-sponsored medical education, using ghostwritten articles and studies that doctors had not conducted, and paying doctors as authors and speakers in violation of the Anti-Kickback Statute.",
+          "outcome": "AstraZeneca paid $520 million to resolve the allegations and signed a five-year Corporate Integrity Agreement.",
+          "sources": [
+            {
+              "label": "US Department of Justice, 27 Apr 2010",
+              "url": "https://www.justice.gov/opa/pr/2010/April/10-civ-487.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "American Chemistry Council",
+      "aliases": [
+        "chemical manufacturers association",
+        "manufacturing chemists association"
+      ],
+      "summary": "The American Chemistry Council is the main US chemical industry trade association, known until 2000 as the Chemical Manufacturers Association and before that the Manufacturing Chemists Association (MCA). The record shows the MCA hosting a 1972 industry meeting where secret evidence that vinyl chloride causes cancer was shared, and the evidence then being withheld from a US health agency. More recently, ACC sued over the scientific review of EPA's formaldehyde assessment.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2023–2024",
+          "what": "ACC sued the National Academy of Sciences and EPA, alleging the Academy's committee reviewing EPA's draft formaldehyde assessment was unbalanced and had undisclosed conflicts. The committee's report had supported EPA's draft.",
+          "outcome": "The court dismissed the case in March 2024 without ruling on the merits: no jurisdiction over the Academy, and no standing against EPA.",
+          "sources": [
+            {
+              "label": "ACC v. National Academy of Sciences, D.D.C., 15 Mar 2024",
+              "url": "https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2023cv02113/257706/31"
+            }
+          ]
+        },
+        {
+          "period": "1972–1974",
+          "what": "Under a secrecy agreement, US and European vinyl chloride makers, including Dow and Union Carbide, were shown Cesare Maltoni's findings that vinyl chloride caused cancer in animals at the MCA's Washington headquarters in November 1972. At a July 1973 meeting with the US National Institute for Occupational Safety and Health, which had asked for all hazard information, Dow, Ethyl, Union Carbide and the MCA did not mention Maltoni's evidence of cancer at 250 ppm.",
+          "outcome": "The findings stayed confidential until 1974.",
+          "sources": [
+            {
+              "label": "Soffritti et al., \"Vinyl chloride: a saga of secrecy\", Late Lessons from Early Warnings II, ch. 8, European Environment Agency (2013)",
+              "url": "https://eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Energy Biosciences Institute",
+      "aliases": [],
+      "summary": "The EBI was created in 2007 with $500 million from BP over ten years ($50 million a year), shared by UC Berkeley, the University of Illinois and Lawrence Berkeley National Laboratory. About $35 million a year went to open academic research published in journals; about $15 million went to a separate, confidential BP research unit housed on the campuses, staffed only by BP and owned by BP. BP appointed four of the eight members of the board governing the open research and received a royalty-free licence to inventions in the energy field. This review found no court, agency or peer-reviewed finding of interference with EBI research. For BP's own record, see BP's profile.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "UC Berkeley, EBI contract summary, Nov 2007",
+          "url": "https://newsarchive.berkeley.edu/news/media/releases/2007/11/14_ebi-contract.shtml"
+        }
+      ]
+    },
+    {
+      "funder": "TotalEnergies",
+      "aliases": [
+        "total s.a.",
+        "total"
+      ],
+      "summary": "TotalEnergies, known as Total until 2021, is a French oil and gas company. A peer-reviewed history based on company documents found that Total was warned about global warming in 1971 and promoted doubt about climate science from the late 1980s. France's highest court upheld its criminal conviction for the 1999 Erika oil spill.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2021",
+          "what": "A peer-reviewed history based on company documents found that Total staff received warnings in 1971 of the potential for catastrophic global warming from its products, and that the company was more fully informed in the 1980s. From the late 1980s it promoted doubt about the scientific basis for global warming. By the late 1990s it publicly accepted the science while promoting delay.",
+          "outcome": "Peer-reviewed.",
+          "sources": [
+            {
+              "label": "Bonneuil, Choquet & Franta 2021, Global Environmental Change 71:102386",
+              "url": "https://ora.ox.ac.uk/objects/uuid:cf9ca402-686e-4997-8c9b-7db286fea111"
+            }
+          ]
+        },
+        {
+          "period": "1999–2012",
+          "what": "The tanker Erika, chartered by Total, broke apart off Brittany in December 1999 and fouled the French coast with oil.",
+          "outcome": "France's Cour de cassation upheld Total's criminal liability in September 2012: a €375,000 fine and €200 million in civil damages, including for ecological harm.",
+          "sources": [
+            {
+              "label": "French Ministry of Justice",
+              "url": "https://www.justice.gouv.fr/actualites/actualite/proces-erika"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Agilent Technologies",
+      "aliases": [],
+      "summary": "Agilent is a US maker of laboratory instruments, such as chromatographs and mass spectrometers, used widely in environmental chemistry. In 2014 the SEC and the US Justice Department closed an investigation into sales through intermediaries in China without taking action; the Justice Department cited Agilent's voluntary disclosure. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Agilent Form 8-K, Sep 2014",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001090872/000109087214000032/form8-kreclosureofsecdojma.htm"
+        }
+      ]
+    },
+    {
+      "funder": "BASF",
+      "aliases": [],
+      "summary": "BASF, based in Ludwigshafen, Germany, is the world's largest chemical company by sales and makes agricultural chemicals, including the herbicide dicamba. A US jury and appeals court found BASF jointly liable with Monsanto for crop damage from dicamba drift.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2020–2022",
+          "what": "Bader Farms sued Monsanto and BASF after dicamba drifting from nearby fields damaged its peach orchards. Monsanto had sold dicamba-tolerant cotton seed in 2015, before a low-volatility dicamba herbicide was approved. A jury awarded $15 million in compensatory and $250 million in punitive damages.",
+          "outcome": "The Eighth Circuit upheld the $15 million and found the evidence supported a conspiracy finding, making BASF jointly liable for it. It vacated the punitive award and ordered a new trial on punitive damages for each company separately.",
+          "sources": [
+            {
+              "label": "Bader Farms v. BASF, 8th Cir., 7 Jul 2022",
+              "url": "https://law.justia.com/cases/federal/appellate-courts/ca8/20-3665/20-3665-2022-07-07.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Semiconductor Research Corporation",
+      "aliases": [],
+      "summary": "SRC is a semiconductor-industry consortium founded in 1982 that funds precompetitive research, mainly at universities. The industry share of funding ranges from nearly all of some programs to 15 to 30% of others, with US agencies such as NIST and NSF co-funding. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "NIST profile of SRC",
+          "url": "https://www.nist.gov/document/semiconductor-research-corporationpdf"
+        }
+      ]
+    },
+    {
+      "funder": "Coordinating Research Council",
+      "aliases": [],
+      "summary": "CRC is a nonprofit that directs research on how vehicles and engines interact with petroleum fuels, including emissions and air-quality studies. Its sustaining members are the American Petroleum Institute and eight carmakers (Chrysler, Ford, General Motors, Honda, Mitsubishi, Nissan, Toyota and Volkswagen). It has no labs of its own: committees of member experts design each program, choose the researchers and monitor the work. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "CRC testimony to the House Science Committee, Feb 2013",
+          "url": "https://democrats-science.house.gov/imo/media/doc/Leister%20Written%20Testimony.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "EFPIA",
+      "aliases": [
+        "european federation of pharmaceutical industries and associations"
+      ],
+      "summary": "EFPIA, the European Federation of Pharmaceutical Industries and Associations, is the Brussels trade body of the drug industry. With the European Commission it runs the Innovative Medicines Initiative, now the Innovative Health Initiative. In IMI2 (2014–2021) the Commission put in €1.45 billion and EFPIA companies €1.3 billion, mostly as in-kind work, and EFPIA held five of ten governing-board seats. This review found no court, agency or peer-reviewed finding of misconduct by EFPIA itself.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "IMI2 final evaluation, European Commission",
+          "url": "https://www.ihi.europa.eu/sites/default/files/uploads/Documents/About/Reports/Evaluation_IMI2final_IHImidterm.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "BP",
+      "aliases": [
+        "bp global",
+        "bp international",
+        "bp p.l.c."
+      ],
+      "summary": "BP is a British oil and gas company. It funded two large research programs whose studies appear on this site: the Gulf of Mexico Research Initiative ($500 million after the 2010 Deepwater Horizon spill) and the Energy Biosciences Institute. Its own record includes criminal pleas for the Deepwater Horizon spill, including lying to Congress about the oil flow rate, and for a fatal refinery explosion and an Alaska pipeline leak.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2010–2016",
+          "what": "The Macondo well blowout of 20 April 2010 caused the Deepwater Horizon spill in the Gulf of Mexico. The US and the Gulf states sued BP under the Clean Water Act and other laws.",
+          "outcome": "A court-entered consent decree (April 2016): a $5.5 billion Clean Water Act penalty, $8.1 billion for natural resource damage, up to $700 million more for unknown injuries and $600 million for other claims, together more than $20 billion.",
+          "sources": [
+            {
+              "label": "US Department of Justice, Deepwater Horizon",
+              "url": "https://www.justice.gov/enrd/deepwater-horizon"
+            }
+          ]
+        },
+        {
+          "period": "2013",
+          "what": "BP pleaded guilty to 14 criminal counts over the spill, including obstruction of Congress. It admitted that a senior executive gave Congress false information and manipulated internal estimates to understate the oil flow rate: BP said 5,000 barrels a day, while a government group later found more than 60,000.",
+          "outcome": "$4 billion in criminal fines and penalties.",
+          "sources": [
+            {
+              "label": "US Department of Justice, Jan 2013",
+              "url": "https://www.justice.gov/opa/pr/bp-exploration-and-production-inc-pleads-guilty-sentencedto-pay-record-4-billion-crimes"
+            }
+          ]
+        },
+        {
+          "period": "2005–2007",
+          "what": "An explosion at BP's Texas City refinery on 23 March 2005 killed 15 contract workers and injured more than 170. In 2006 BP's Alaska unit's pipeline leaked more than 200,000 gallons of oil at Prudhoe Bay.",
+          "outcome": "BP Products North America pleaded guilty to a felony Clean Air Act violation ($50 million fine); BP Exploration (Alaska) pleaded guilty to a Clean Water Act violation ($20 million in fine, restitution and payments).",
+          "sources": [
+            {
+              "label": "US Department of Justice, 25 Oct 2007",
+              "url": "https://www.cftc.gov/sites/default/files/idc/groups/public/@newsroom/documents/file/pr5405-07_prdoj.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Water Corporation of Western Australia",
+      "aliases": [
+        "water corporation"
+      ],
+      "summary": "The Water Corporation supplies water, sewerage and drainage across Western Australia. It is a state-owned corporation: all its shares are held by the state's water minister, who appoints its board and approves its plans. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Water Corporation Act 1995 (WA)",
+          "url": "https://legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_5897.htm/$FILE/Water%20Corporation%20Act%201995%20-%20[02-d0-03].html?OpenElement="
+        }
+      ]
+    },
+    {
+      "funder": "Suncor Energy",
+      "aliases": [
+        "suncor energy inc.",
+        "suncor energy inc",
+        "suncor"
+      ],
+      "summary": "Suncor is a Canadian oil company and one of the largest oil sands producers. The one conviction this review could confirm from a regulator's own record is an offshore safety case; Alberta environmental fines against Suncor were found only in news reports and are not listed.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2019–2024",
+          "what": "A worker was injured falling from a ladder during gas testing on the Terra Nova production vessel off Newfoundland in December 2019. Suncor did not take all reasonable measures to protect its employees and did not ensure workers in a confined space wore a harness tied to a lifeline.",
+          "outcome": "Suncor pleaded guilty to two charges in September 2024: $90,000 in fines and $20,000 to a college health and safety program.",
+          "sources": [
+            {
+              "label": "Canada-Newfoundland and Labrador Offshore Energy Regulator, Sep 2024",
+              "url": "https://www.cnloer.ca/news/suncor-energy-inc-pleads-guilty-to-offences/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Canadian Natural Resources Limited",
+      "aliases": [
+        "canadian natural resources",
+        "cnrl"
+      ],
+      "summary": "Canadian Natural Resources (CNRL) is one of Canada's largest oil and gas producers, with oil sands mines and in-situ operations in Alberta. Regulators have penalised it for an oil spill into a creek and for birds killed by bitumen.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2022–2024",
+          "what": "Between May and August 2022, CNRL failed to prevent a hazardous substance containing bitumen from contacting birds and other wildlife, and birds died.",
+          "outcome": "The Alberta Energy Regulator imposed a $278,000 administrative penalty in July 2024.",
+          "sources": [
+            {
+              "label": "Alberta Energy Regulator, 15 Jul 2024",
+              "url": "https://www.aer.ca/about-aer/media-centre/news-releases/news-release-2024-07-15"
+            }
+          ]
+        },
+        {
+          "period": "2010–2015",
+          "what": "About 6,000 litres of crude oil spilled at a CNRL site near Spirit River, Alberta, in May 2010; about 750 litres reached Sneddon Creek, a tributary of the Peace River. Valves had been left open and procedures not followed.",
+          "outcome": "CNRL pleaded guilty under the Fisheries Act in March 2015: $125,000, mostly to the Environmental Damages Fund.",
+          "sources": [
+            {
+              "label": "Environment Canada, Mar 2015",
+              "url": "https://www.canada.ca/en/environment-climate-change/services/environmental-enforcement/notifications/canadian-natural-resources-penalty-spill.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Syngenta",
+      "aliases": [
+        "syngenta international",
+        "syngenta crop protection",
+        "syngenta seeds"
+      ],
+      "summary": "Syngenta is a Swiss-based agrochemical and seed company, owned since 2017 by ChemChina, that makes the herbicides atrazine and paraquat. A peer-reviewed account based on company documents obtained in litigation describes Syngenta campaigning against a scientist whose research found atrazine harmed frogs. The US EPA penalised it over pesticide exposure of farm workers in Hawaii.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2021",
+          "what": "A review in a peer-reviewed journal describes subpoenaed Syngenta documents setting out plans against biologist Tyrone Hayes, whose work found atrazine harmed amphibians. They included buying his name as an internet search term, a list of 130 people and groups it could recruit as experts without disclosing ties, and asking journals to retract. The review also reports that Syngenta and its contractor EcoRisk blocked Hayes from publishing results of the work they funded.",
+          "outcome": "Peer-reviewed. The author was himself involved in the atrazine research and EPA panel he describes.",
+          "sources": [
+            {
+              "label": "Rohr 2021, Environmental Toxicology and Chemistry 40(6):1544",
+              "url": "https://academic.oup.com/etc/article/40/6/1544/7734283"
+            }
+          ]
+        },
+        {
+          "period": "2018",
+          "what": "In two incidents at Syngenta's Kekaha farm on Kauai, workers were not warned to stay out of recently treated fields and were exposed to pesticides and hospitalised. EPA also found inadequate decontamination supplies and transport to medical care.",
+          "outcome": "$150,000 civil penalty and $400,000 for farmworker-safety training.",
+          "sources": [
+            {
+              "label": "US EPA, 12 Feb 2018",
+              "url": "https://www.epa.gov/archive/epa/newsreleases/epa-reaches-agreement-syngenta-farmworker-safety-violations-kauai.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Steel Foundation for Environmental Protection Technology",
+      "aliases": [],
+      "summary": "The Steel Foundation for Environmental Protection Technology is a Japanese public-interest foundation that funds university research on environmental technology for steelmaking, with grants of up to ¥1.5 million per project. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Nagoya University grant notice, 2025",
+          "url": "https://jigyoka.aip.nagoya-u.ac.jp/contents/6932.html"
+        }
+      ]
+    },
+    {
+      "funder": "Nickel Producers Environmental Research Association",
+      "aliases": [
+        "nipera",
+        "nipera inc."
+      ],
+      "summary": "NiPERA was set up in 1980 by nickel refinery physicians and safety officers to study workplace health effects of nickel, and since 2004 has been the independently incorporated science division of the Nickel Institute, the industry's association. It sponsored a 1990 study of about 80,000 workers that found more than one form of nickel causes lung and nasal cancer. It led the drafting of the EU risk assessment for nickel, and the Nickel Institute runs the consortia that registered nickel substances under REACH. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Nickel Institute, NiPERA 1980–2020",
+          "url": "https://nickelinstitute.org/en/science/nipera-1980-2020/"
+        }
+      ]
+    },
+    {
+      "funder": "International Zinc Association",
+      "aliases": [],
+      "summary": "The IZA was formed in 1991 by 18 zinc companies to grow and protect the global markets for zinc; member fees fund under half its programs. By its own account in its 2016 annual report, it successfully fought the European zinc risk assessment, partly by developing new scientific tools, and its technical and advocacy work kept zinc off the first update of the EU Water Framework Directive's priority substances list. It is secretariat of the REACH Zinc Consortium of almost 100 companies and drafted their registration files. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "IZA Annual Report 2016",
+          "url": "https://latiza.zinc.org/wp-content/uploads/sites/10/2016/11/2016_IZA_AR_VFinal3.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "International Copper Association",
+      "aliases": [
+        "copper alliance"
+      ],
+      "summary": "The ICA is the copper industry's international association; its 31 members at the end of 2020 included miners and refiners such as Codelco, Freeport-McMoRan and Rio Tinto. It runs market-development programs, funds health and environment research, and worked on the industry's response to EU REACH and on keeping copper eligible for EU emissions-trading compensation. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "ICA Annual Report 2020",
+          "url": "https://internationalcopper.org/wp-content/uploads/2021/04/ICA-AnnualReport2020-Final-SinglePages.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "Google",
+      "aliases": [
+        "google llc"
+      ],
+      "summary": "Google is a US technology company (part of Alphabet). Courts and regulators have found it abused or illegally kept dominant positions: the European Commission fined it €4.34 billion in 2018 over Android, and a US federal court found in 2024 that it illegally maintained monopolies in general search and search text advertising. This review found no court, agency or peer-reviewed finding about its influence on science.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "European Commission, 18 Jul 2018",
+          "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_18_4581/IP_18_4581_EN.pdf"
+        },
+        {
+          "label": "United States v. Google, D.D.C.",
+          "url": "https://www.courtlistener.com/opinion/10748434/united-states-of-america-v-google-llc/"
         }
       ]
     }
