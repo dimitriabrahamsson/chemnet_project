@@ -888,6 +888,211 @@
           "url": "https://www.courtlistener.com/opinion/10748434/united-states-of-america-v-google-llc/"
         }
       ]
+    },
+    {
+      "funder": "Samsung",
+      "aliases": [
+        "samsung electronics",
+        "samsung advanced institute of technology"
+      ],
+      "summary": "Samsung is a South Korean electronics group and one of the world's largest chipmakers; its studies here include those funded through the Samsung Advanced Institute of Technology. Korea's Supreme Court found that a worker's rare disease could be linked to his work at a Samsung LCD plant, and weighed in his favour that the company had withheld information on the chemicals used there as trade secrets. The 2011 Seoul court ruling and Samsung's 2018 apology and compensation scheme are not listed because only news reports of them were found.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2017",
+          "what": "A worker developed multiple sclerosis at about age 21 after inspecting panels at Samsung Electronics' Cheonan LCD plant (2002–2007), where he used isopropyl alcohol and fumes from nearby processes could reach his area. The state compensation agency refused his claim. In the litigation, the employer redacted chemical-exposure information in a plant safety report, claiming trade secrets. The Supreme Court held that where an employer's refusal to disclose prevents identifying hazards and exposure levels, this can count in the worker's favour.",
+          "outcome": "The Supreme Court reversed the denial and sent the case back (case 2015Du3867, 29 Aug 2017).",
+          "sources": [
+            {
+              "label": "Supreme Court of Korea press release, 29 Aug 2017",
+              "url": "https://scourt.go.kr/portal/news/NewsViewAction.work?gubun=6&searchOption=&searchWord=&seqnum=1344"
+            },
+            {
+              "label": "Judgment text, 2015Du3867",
+              "url": "https://www.nepla.ai/case/%EB%8C%80%EB%B2%95%EC%9B%90/2015%EB%91%903867"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Concawe",
+      "aliases": [],
+      "summary": "Concawe describes itself as the oil companies' European organization for environment, health and safety. Founded in 1963 in The Hague and based in Brussels since 1990, it carries out technical and economic studies on refining, distribution and marketing of oil products in Europe. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Concawe Review, April 2001",
+          "url": "https://www.concawe.eu/wp-content/uploads/concawe_cr101-2002-00037-01-e-1.pdf"
+        }
+      ]
+    },
+    {
+      "funder": "EPCOR Utilities Inc.",
+      "aliases": [
+        "epcor",
+        "epcor water services inc."
+      ],
+      "summary": "EPCOR Utilities builds and runs water, wastewater, electricity and gas systems in Canada and the southwestern US. The City of Edmonton is its sole common shareholder. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "EPCOR Annual Information Form 2022",
+          "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/780611/File/document"
+        }
+      ]
+    },
+    {
+      "funder": "Rio Tinto",
+      "aliases": [
+        "rio tinto limited",
+        "rio tinto group"
+      ],
+      "summary": "Rio Tinto is an Anglo-Australian mining company producing iron ore, copper and aluminium. The US SEC found it failed to record or control payments to a consultant who offered a bribe to a Guinean official over mining rights.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2011–2023",
+          "what": "In 2011 Rio Tinto hired a French investment banker, a close friend of a senior Guinean official, to help keep its Simandou mining rights, paying him $10.5 million without a written contract or checks. Acting for Rio Tinto, he offered an improper payment of at least $822,000 to a Guinean official.",
+          "outcome": "Rio Tinto paid a $15 million SEC penalty in March 2023 for books-and-records and internal-controls violations, without admitting or denying the findings.",
+          "sources": [
+            {
+              "label": "US SEC, 6 Mar 2023",
+              "url": "https://www.sec.gov/newsroom/press-releases/2023-46"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "IOWC Technologies Inc.",
+      "aliases": [
+        "iowc technologies"
+      ],
+      "summary": "IOWC Technologies co-funded six University of Alberta studies (2015–2019) on characterising and treating oil sands process-affected water, alongside NSERC, Syncrude, Shell Canada and Total E&P Canada. This review could not find a primary description of the company itself, and found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Example study: Environ. Sci. Technol. 2015, doi:10.1021/acs.est.5b03178",
+          "url": "https://doi.org/10.1021/acs.est.5b03178"
+        }
+      ]
+    },
+    {
+      "funder": "Hydro-Québec",
+      "aliases": [],
+      "summary": "Hydro-Québec generates and distributes most of Québec's electricity, mainly from hydropower. It is a government-owned corporation whose sole shareholder is the Québec government. This review found no court, agency or peer-reviewed finding of misconduct.",
+      "last_reviewed": "2026-12-22",
+      "record": [],
+      "summary_sources": [
+        {
+          "label": "Hydro-Québec investor relations",
+          "url": "https://www.hydroquebec.com/investor-relations/faq.html"
+        }
+      ]
+    },
+    {
+      "funder": "General Electric",
+      "aliases": [
+        "ge",
+        "general electric company"
+      ],
+      "summary": "General Electric is a US industrial company. From about 1947 to 1977 its capacitor plants discharged as much as 1.3 million pounds of PCBs into the Hudson River, creating one of the largest Superfund sites in the US, which GE was required to dredge.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "1947–2009",
+          "what": "GE discharged as much as 1.3 million pounds of PCBs from its Hudson Falls and Fort Edward plants into the Hudson River between about 1947 and 1977. EPA's 2002 Record of Decision selected dredging of about 2.65 million cubic yards of contaminated sediment.",
+          "outcome": "Under a 2005 agreement with the US Justice Department and a 2006 consent decree, GE was required to carry out the dredging.",
+          "sources": [
+            {
+              "label": "US EPA, Hudson River PCBs site background",
+              "url": "https://www3.epa.gov/hudson/CIP_04_section2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Chemours",
+      "aliases": [
+        "chemours company",
+        "the chemours company"
+      ],
+      "summary": "Chemours was spun off from DuPont in 2015 and makes fluorochemicals, including GenX (HFPO-DA), the replacement for PFOA. North Carolina regulators took it to court over PFAS from its Fayetteville Works plant reaching the Cape Fear River and nearby wells. For the earlier PFOA record of the same business, see DuPont's profile.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2019",
+          "what": "PFAS including GenX from Chemours' Fayetteville Works reached the Cape Fear River and private wells. The North Carolina Department of Environmental Quality and Cape Fear River Watch brought an action in Bladen County Superior Court.",
+          "outcome": "A court-entered consent order (Feb 2019) requires Chemours to cut GenX air emissions by 99%, sharply reduce PFAS reaching surface water and provide permanent clean water to homes whose wells exceed set PFAS levels.",
+          "sources": [
+            {
+              "label": "NC Department of Environmental Quality, Chemours consent order",
+              "url": "https://www.deq.nc.gov/news/key-issues/genx-investigation/chemours-consent-order"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "Bayer",
+      "aliases": [
+        "bayer ag",
+        "monsanto",
+        "monsanto company"
+      ],
+      "summary": "Bayer is a German pharmaceutical and agricultural company. It bought Monsanto, maker of the glyphosate herbicide Roundup, in 2018, and has carried Monsanto's liabilities since. A peer-reviewed analysis of Monsanto documents from the Roundup litigation describes ghostwriting and interference in peer review, and a US appeals court upheld a verdict that Monsanto acted with malice.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2021 (Monsanto, owned by Bayer)",
+          "what": "A jury found Roundup caused a man's non-Hodgkin lymphoma. The appeals court found substantial evidence that Monsanto acted with malice by ignoring Roundup's carcinogenic risks: it largely failed to do further studies after its own hired expert raised possible genotoxicity, and helped author an article downplaying glyphosate's health concerns.",
+          "outcome": "The Ninth Circuit affirmed $5.27 million in compensatory damages and $20 million in punitive damages (cut from $75 million).",
+          "sources": [
+            {
+              "label": "Hardeman v. Monsanto, 9th Cir., 14 May 2021",
+              "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2021/05/14/19-16636.pdf"
+            }
+          ]
+        },
+        {
+          "period": "2018 (Monsanto)",
+          "what": "A peer-reviewed analysis of 141 Monsanto documents released in the Roundup litigation found Monsanto-sponsored ghostwriting of articles in toxicology journals and the lay media, interference in peer review, influence on a retraction and a so-called academic website set up as a front.",
+          "outcome": "Peer-reviewed.",
+          "sources": [
+            {
+              "label": "McHenry 2018, Int J Risk Saf Med 29(3–4):193",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/29843257/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "funder": "BHP",
+      "aliases": [
+        "bhp billiton",
+        "bhp group"
+      ],
+      "summary": "BHP is an Anglo-Australian mining company. Its Brazilian joint venture Samarco, owned 50/50 with Vale, ran the Fundão tailings dam, which collapsed on 5 November 2015, killing 19 people and polluting the Rio Doce to the sea. An English court found BHP liable in 2025.",
+      "last_reviewed": "2026-12-22",
+      "record": [
+        {
+          "period": "2015–2025",
+          "what": "The Fundão dam at Mariana, Brazil, collapsed in November 2015, releasing more than 40 million cubic metres of iron ore tailings and killing 19 people. The court found that by August 2014 BHP knew or should have known of serious problems at the dam, including inadequate drainage, no credible liquefaction or stability analysis, and seepage and cracking.",
+          "outcome": "The High Court found BHP strictly liable as a polluter under Brazilian environmental law, through its control of Samarco, and liable for fault under the Civil Code ([2025] EWHC 3001 (TCC), 14 Nov 2025). Damages are for a later stage; BHP disputes liability.",
+          "sources": [
+            {
+              "label": "Judiciary of England and Wales, judgment summary, 14 Nov 2025",
+              "url": "https://www.judiciary.uk/wp-content/uploads/2025/11/Municipio-de-Mariana-v-BHP-Group-Summary.pdf"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
