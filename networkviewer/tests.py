@@ -1381,3 +1381,59 @@ class ChemicalSummariesFileTests(TestCase):
                 self.assertRegex(key, r'^[A-Z]{14}-[A-Z]{10}-[A-Z]$')
                 self.assertNotIn(key, seen, f'{key} has two summaries')
                 seen.add(key)
+
+
+class TextRepairTests(TestCase):
+    """Accents and encoding damage in names (utils/text_repair.py)."""
+
+    def test_decomposed_accents_are_composed(self):
+        from networkviewer.utils.text_repair import repair_text
+        self.assertEqual(repair_text('Sa\u0303o Paulo'), 'São Paulo')
+        self.assertEqual(repair_text('Jose\u0301'), 'José')
+        self.assertEqual(repair_text('Qu\u0131\u0301mica'), 'Química')
+
+    def test_mojibake_is_undone(self):
+        from networkviewer.utils.text_repair import repair_text
+        self.assertEqual(
+            repair_text('FundaÃ§Ã£o de Amparo Ã Pesquisa do Estado de SÃ£o Paulo'),
+            'Fundação de Amparo à Pesquisa do Estado de São Paulo',
+        )
+        self.assertEqual(
+            repair_text('CouncilÂ ofÂ Scientific and Industrial Research, India'),
+            'Council of Scientific and Industrial Research, India',
+        )
+        self.assertEqual(repair_text('SecretarÃa de EnergÃa'), 'Secretaría de Energía')
+        self.assertEqual(repair_text('Istanbul Ã?niversitesi'), 'Istanbul Üniversitesi')
+
+    def test_clean_text_is_unchanged(self):
+        from networkviewer.utils.text_repair import repair_text
+        for text in ('Müller, Jürgen', 'Université de Montréal', '"Lucian Blaga" University', ''):
+            self.assertEqual(repair_text(text), text)
+        self.assertIsNone(repair_text(None))
+
+
+class NonChemicalNameTests(TestCase):
+    def test_companies_and_crop_events_are_not_chemicals(self):
+        from networkviewer.utils.chemical_groups import is_non_chemical
+        for name in ('Monsanto Co', 'MON 87427', 'NK603', 'DAS-40278-9', 'mon-89034'):
+            self.assertTrue(is_non_chemical(name), name)
+        for name in ('monensin', 'glyphosate', 'NK-1'):
+            self.assertFalse(is_non_chemical(name), name)
+
+
+class ForeignFunderNameRuleTests(TestCase):
+    def test_names_in_other_languages(self):
+        from networkviewer.utils.funder_rules import classify_by_name
+        cases = {
+            'Uniwersytet Warszawski': 'University',
+            'Jyväskylän Yliopisto': 'University',
+            'Kementerian Pendidikan Malaysia': 'Government',
+            'Regione Toscana': 'Government',
+            'Consejería de Salud, Junta de Andalucía': 'Government',
+            'Fundacja na rzecz Nauki Polskiej': 'Foundation',
+            'Saskatchewan Pulse Growers': 'Industry Nonprofit',
+            'CSIR - Indian Institute of Chemical Biology': 'Government',
+            'Indian Institute of Science Education and Research Pune': 'University',
+        }
+        for name, category in cases.items():
+            self.assertEqual(classify_by_name(name), category, name)
