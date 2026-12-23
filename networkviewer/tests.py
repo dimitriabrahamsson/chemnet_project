@@ -1180,3 +1180,33 @@ class ClassLabelLookupTests(TestCase):
         self.assertEqual(class_for_label_or_term("PAHs (polycyclic aromatic hydrocarbons)").key, "pahs")
         self.assertEqual(class_for_label_or_term("PAHs").key, "pahs")
         self.assertIsNone(class_for_label_or_term("Pyrene"))
+
+
+class FunderSearchTests(TestCase):
+    """Funder search resolves merged names and aliases and suggests real funders."""
+
+    def setUp(self):
+        from collections import Counter
+        from networkviewer.utils.search_helpers import build_normalized_lookup
+        self.names = [
+            'BASF', 'National Natural Science Foundation of China', 'Natural Science Foundation of Ningbo',
+            'Major Program of National Natural Science Foundation of China', 'Bayer', 'FMC Corporation',
+            'Waters Corporation',
+        ]
+        self.lookup = build_normalized_lookup(self.names)
+        self.counts = Counter({'National Natural Science Foundation of China': 900, 'BASF': 9, 'Bayer': 7,
+                               'Major Program of National Natural Science Foundation of China': 20})
+
+    def test_resolves_merged_names_and_profile_aliases(self):
+        from networkviewer.utils.funder_search import resolve_funder_name
+        self.assertEqual(resolve_funder_name(' basf ', self.lookup), 'BASF')
+        self.assertEqual(resolve_funder_name('Monsanto', self.lookup), 'Bayer')
+        self.assertEqual(resolve_funder_name('Unknown Funder X', self.lookup), 'Unknown Funder X')
+
+    def test_suggestions_contain_the_words_typed_ranked_by_studies(self):
+        from networkviewer.utils.funder_search import suggest_funders
+        suggestions = suggest_funders('Natural Science Foundation of China', self.lookup, self.counts)
+        self.assertEqual(suggestions[0], 'National Natural Science Foundation of China')
+        self.assertNotIn('Natural Science Foundation of Ningbo', suggestions)
+        suggestions = suggest_funders('BASF Corp', self.lookup, self.counts)
+        self.assertEqual(suggestions, ['BASF'])
