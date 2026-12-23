@@ -46,10 +46,12 @@ LAST_YEAR = 2024
 NOT_FOUND = 'Not Found'
 
 # Mirrors the pipeline's journals.py: file prefix and first year per journal.
+# Journals added after ES&T start in 2014, when ACS began depositing funder
+# data in CrossRef (ACS Omega's first volume is 2016).
 JOURNALS = {
     'est': ('Environmental Science & Technology', 'esandt_papers_', 2002),
-    'crt': ('Chemical Research in Toxicology', 'crt_papers_', 2002),
-    'jafc': ('Journal of Agricultural and Food Chemistry', 'jafc_papers_', 2002),
+    'crt': ('Chemical Research in Toxicology', 'crt_papers_', 2014),
+    'jafc': ('Journal of Agricultural and Food Chemistry', 'jafc_papers_', 2014),
     'omega': ('ACS Omega', 'omega_papers_', 2016),
 }
 
