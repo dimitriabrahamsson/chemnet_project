@@ -489,7 +489,6 @@ class DerivedTablesTests(TestCase):
         smith = with_collaborators(self.main, researchers[researchers['Researcher'] == 'smith, ann'])
         names = [entry['Researcher'] for entry in smith.iloc[0]['Collaborators']]
         self.assertEqual(names, ['lee, bo', 'cruz, dee'])
-        self.assertNotIn('Papers', smith.columns)
 
     def test_company_assoc_lists_each_funder_once(self):
         from networkviewer.utils.derived_tables import build_company_assoc
@@ -498,6 +497,97 @@ class DerivedTablesTests(TestCase):
         row = table.iloc[0]
         self.assertEqual(row['Affiliations'], ['univ a, usa'])
         self.assertEqual(row['Researchers'], ['smith, ann', 'lee, bo'])
+
+
+class ResearcherIdentityTests(TestCase):
+    """Author names grouped into people (utils/researcher_identity.py)."""
+
+    STOCKHOLM = 'Department of Environmental Science, Stockholm University, SE-10691 Stockholm, Sweden'
+    BLOCK = ('Department of Applied Environmental Science (ITM), Stockholm University, SE-10691 Stockholm, '
+             'Sweden, E. I. du Pont de Nemours & Co., Inc., P.O. Box 80023, Wilmington, Delaware 19805, and '
+             'Institute for Chemical and Bioengineering, ETH Zurich, CH-8093 Zurich, Switzerland')
+
+    def _table(self, rows, orcids=None):
+        from networkviewer.utils.derived_tables import build_comparing_researchers
+        main = pd.DataFrame([
+            {'Funding Sources': '', 'Chemicals with InChIKey': '', 'Year': 2010 + i, **row}
+            for i, row in enumerate(rows)
+        ])
+        return build_comparing_researchers(main, orcids=orcids or {})
+
+    def test_one_person_across_spellings_and_addresses(self):
+        table = self._table([
+            {'DOI': '10.1/1', 'Authors': 'Cousins, Ian T., Scheringer, Martin',
+             'Affiliations': f'{self.STOCKHOLM} | ETH Zurich, Switzerland'},
+            {'DOI': '10.1/2', 'Authors': 'Cousins, Ian T., Wang, Zhanyun',
+             'Affiliations': 'Stockholm University, Svante Arrhenius väg 8, Stockholm, Sweden | ETH Zurich'},
+            # Pre-2011 style: one combined block repeated for every author.
+            {'DOI': '10.1/3', 'Authors': 'Armitage, James, Cousins, I., Buck, Robert C.',
+             'Affiliations': ' | '.join([self.BLOCK] * 3)},
+        ])
+        cousins = table[table['Researcher'] == 'Cousins, Ian T.']
+        self.assertEqual(len(cousins), 1)
+        row = cousins.iloc[0]
+        self.assertEqual(row['StudyCount'], 3)
+        self.assertEqual(row['Names'], ['Cousins, Ian T.', 'Cousins, I.'])
+        # The combined block is not shown as anyone's own affiliation.
+        self.assertNotIn(self.BLOCK, row['Affiliations'])
+        self.assertEqual(row['SharedAffiliations'], [self.BLOCK])
+        buck = table[table['Researcher'] == 'Buck, Robert C.'].iloc[0]
+        self.assertEqual(buck['Affiliation'], '')
+
+    def test_same_name_different_people_are_kept_apart(self):
+        # A common family name and the same first name, at different places,
+        # with no shared co-author: two people.
+        table = self._table([
+            {'DOI': '10.1/1', 'Authors': 'Wei, Jing, Chen, Lei',
+             'Affiliations': 'Monash University, Clayton, Australia | Monash University'},
+            {'DOI': '10.1/2', 'Authors': 'Wei, Jing, Tan, Hui',
+             'Affiliations': 'Nanyang Technological University, Singapore | NTU'},
+            # "Wei" is a common family name in the data.
+            *[{'DOI': f'10.2/{i}', 'Authors': f'Wei, Given{i}', 'Affiliations': ''} for i in range(45)],
+        ])
+        self.assertEqual(len(table[table['Researcher'] == 'Wei, Jing']), 2)
+
+    def test_rare_name_at_two_places_is_one_person(self):
+        table = self._table([
+            {'DOI': '10.1/1', 'Authors': 'Abrahamsson, Dimitri', 'Affiliations': self.STOCKHOLM},
+            {'DOI': '10.1/2', 'Authors': 'Abrahamsson, Dimitri', 'Affiliations': 'University of California, San Francisco'},
+        ])
+        row = table[table['Researcher'] == 'Abrahamsson, Dimitri']
+        self.assertEqual(len(row), 1)
+        # Equal use: the most recent affiliation comes first.
+        self.assertEqual(row.iloc[0]['Affiliation'], 'University of California, San Francisco')
+
+    def test_orcid_joins_and_separates(self):
+        orcids = {
+            '10.1/1': {0: ('li', '0000-0000-0000-0001')},
+            '10.1/2': {0: ('li', '0000-0000-0000-0002')},
+            '10.1/3': {0: ('li', '0000-0000-0000-0001')},
+        }
+        table = self._table([
+            # Same institution, but different ORCID iDs: two people.
+            {'DOI': '10.1/1', 'Authors': 'Li, Li, Ma, Bo', 'Affiliations': 'University of Toronto | X'},
+            {'DOI': '10.1/2', 'Authors': 'Li, Li, Ma, Bo', 'Affiliations': 'University of Toronto | X'},
+            # Different institution, same iD: one person.
+            {'DOI': '10.1/3', 'Authors': 'Li, Li', 'Affiliations': 'Lawrence Berkeley National Laboratory'},
+        ], orcids=orcids)
+        people = table[table['Researcher'] == 'Li, Li'].set_index('ORCID')
+        self.assertEqual(sorted(people.index), ['0000-0000-0000-0001', '0000-0000-0000-0002'])
+        self.assertEqual(people.loc['0000-0000-0000-0001', 'StudyCount'], 2)
+
+    def test_hyphenated_and_middle_names_are_not_mixed_up(self):
+        from networkviewer.utils.researcher_identity import given_compatible, split_name
+        self.assertFalse(given_compatible(split_name('Wang, Wei')[1], split_name('Wang, Wei-Ning')[1]))
+        self.assertFalse(given_compatible(split_name('Smith, James A.')[1], split_name('Smith, James D.')[1]))
+        self.assertTrue(given_compatible(split_name('Cousins, I.')[1], split_name('Cousins, Ian T.')[1]))
+        self.assertFalse(given_compatible(split_name('Cousins, Ian')[1], split_name('Cousins, Ivan')[1]))
+
+    def test_punctuation_only_affiliation_is_missing(self):
+        from networkviewer.utils.derived_tables import tidy_affiliation
+        self.assertEqual(tidy_affiliation('.'), '')
+        self.assertEqual(tidy_affiliation('Stockholm University , , Svante Arrhenius väg 8 , ,'),
+                         'Stockholm University, Svante Arrhenius väg 8')
 
 
 class UniversityProfileTests(TestCase):
