@@ -1101,11 +1101,13 @@ class FundingSourceStudiesAPI(APIView):
                     continue
                 seen.add(dedupe_key)
 
+                journal_raw = row.get('Journal')
                 studies.append({
                     'title': title or 'Untitled Study',
                     'doi': doi or None,
                     'url': url or None,
                     'year': year,
+                    'journal': str(journal_raw).strip() if pd.notna(journal_raw) and str(journal_raw).strip() else None,
                 })
 
             studies.sort(key=lambda item: (item['year'] is None, -(item['year'] or 0), item['title']))
@@ -1133,7 +1135,7 @@ class DataInfoAPI(APIView):
 
     def get(self, request):
         from django.conf import settings
-        from .utils.data_info import DATA_SOURCES, code_version, file_fingerprint, pipeline_version
+        from .utils.data_info import DATA_SOURCES, code_version, file_fingerprint, pipeline_version, journal_coverage
 
         if DataInfoAPI._cached is None:
             years = pd.to_numeric(main['Year'], errors='coerce').dropna() if 'Year' in main.columns else pd.Series(dtype=float)
@@ -1149,6 +1151,7 @@ class DataInfoAPI(APIView):
                     'first_year': int(years.min()) if not years.empty else None,
                     'last_year': int(years.max()) if not years.empty else None,
                 },
+                'journals': journal_coverage(main),
                 'funding_mentions_by_category': {category: int(category_totals[category]) for category in CATEGORY_ORDER},
                 'classifications': {
                     'file_fingerprint': file_fingerprint(Path(settings.BASE_DIR) / 'data' / 'company_classifications.json'),

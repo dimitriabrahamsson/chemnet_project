@@ -1,12 +1,15 @@
-"""Build the site's main.csv from the ES&T pipeline's yearly files.
+"""Build the site's main.csv from the chemical pipeline's yearly files.
 
 Usage:
     python scripts/build_main_csv.py <pipeline folder> <output main.csv>
+    python scripts/build_main_csv.py <pipeline folder> <output> --journals est crt
 
-The pipeline folder holds esandt_papers_<YEAR>_with_inchikeys_affil_fixed.csv
-for each year (see that folder's README). The output has the columns the
-backend reads, one row per paper. Only pandas is needed, so this runs without
-the Django project.
+The pipeline folder holds <prefix><YEAR>_with_inchikeys_affil_fixed.csv for
+each journal and year (see that folder's README and journals.py), e.g.
+esandt_papers_2020_... for ES&T and crt_papers_2020_... for Chemical Research
+in Toxicology. The output has the columns the backend reads, one row per
+paper, with the journal's full name in ``Journal``. Only pandas is needed, so
+this runs without the Django project.
 
 Choices made here, so they are visible in one place:
 
@@ -39,13 +42,20 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from funder_names import FunderNameRepair, fix_mojibake  # noqa: E402
 
-FIRST_YEAR = 2002
 LAST_YEAR = 2024
 NOT_FOUND = 'Not Found'
 
+# Mirrors the pipeline's journals.py: file prefix and first year per journal.
+JOURNALS = {
+    'est': ('Environmental Science & Technology', 'esandt_papers_', 2002),
+    'crt': ('Chemical Research in Toxicology', 'crt_papers_', 2002),
+    'jafc': ('Journal of Agricultural and Food Chemistry', 'jafc_papers_', 2002),
+    'omega': ('ACS Omega', 'omega_papers_', 2016),
+}
+
 OUTPUT_COLUMNS = [
     'DOI', 'Title', 'Authors', 'Affiliations', 'Funding Sources', 'Abstract',
-    'Year', 'URL', 'Chemicals Mentioned', 'Chemicals with InChIKey',
+    'Year', 'URL', 'Journal', 'Chemicals Mentioned', 'Chemicals with InChIKey',
 ]
 
 # Name as extracted -> the InChIKey it should carry (NOT_FOUND = no compound).
@@ -87,23 +97,26 @@ def fix_chemical_items(cell):
     return '; '.join(items)
 
 
-def load_years(folder):
+def load_years(folder, journals=('est',)):
     frames = []
-    for year in range(FIRST_YEAR, LAST_YEAR + 1):
-        path = Path(folder) / f'esandt_papers_{year}_with_inchikeys_affil_fixed.csv'
-        if not path.exists():
-            sys.exit(f'Missing {path.name}; refusing to write a partial main.csv.')
-        frame = pd.read_csv(path, low_memory=False)
-        frame['Year'] = year
-        frames.append(frame)
+    for key in journals:
+        name, prefix, first_year = JOURNALS[key]
+        for year in range(first_year, LAST_YEAR + 1):
+            path = Path(folder) / f'{prefix}{year}_with_inchikeys_affil_fixed.csv'
+            if not path.exists():
+                sys.exit(f'Missing {path.name}; refusing to write a partial main.csv.')
+            frame = pd.read_csv(path, low_memory=False)
+            frame['Year'] = year
+            frame['Journal'] = name
+            frames.append(frame)
     return pd.concat(frames, ignore_index=True)
 
 
-def build(folder):
-    papers = load_years(folder)
+def build(folder, journals=('est',)):
+    papers = load_years(folder, journals)
     if papers['DOI'].duplicated().any():
         dupes = papers.loc[papers['DOI'].duplicated(), 'DOI'].head().tolist()
-        sys.exit(f'Duplicate DOIs across years, e.g. {dupes}')
+        sys.exit(f'Duplicate DOIs across years or journals, e.g. {dupes}')
 
     if 'Affiliations Normalized' in papers.columns:
         papers['Affiliations'] = papers['Affiliations Normalized'].fillna(papers['Affiliations'])
@@ -125,15 +138,19 @@ def build(folder):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('folder', help='ES&T pipeline folder with the yearly files')
+    parser.add_argument('folder', help='Pipeline folder with the yearly files')
     parser.add_argument('output', help='Path of the main.csv to write')
+    parser.add_argument('--journals', nargs='+', default=list(JOURNALS), choices=list(JOURNALS),
+                        help='Journals to include (default: all of them)')
     args = parser.parse_args(argv)
 
-    papers = build(args.folder)
+    papers = build(args.folder, args.journals)
     papers.to_csv(args.output, index=False)
     with_chemicals = (papers['Chemicals with InChIKey'] != '').sum()
     print(f'Wrote {len(papers):,} papers ({with_chemicals:,} with chemicals), '
           f'{papers.Year.min()}-{papers.Year.max()}, to {args.output}')
+    for journal, count in papers['Journal'].value_counts().items():
+        print(f'  {journal}: {count:,}')
 
 
 if __name__ == '__main__':

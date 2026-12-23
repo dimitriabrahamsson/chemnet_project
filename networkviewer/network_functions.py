@@ -1,4 +1,5 @@
 import hashlib
+import html as html_lib
 import pandas as pd
 from pyvis.network import Network
 import re
@@ -271,6 +272,14 @@ if 'Chemicals with InChIKey' in main.columns:
     register_chemical_spellings(main['Chemicals with InChIKey'])
 main = normalize_dataframe_text_columns(main, _CASEFOLDED_COLUMNS)
 main = main.dropna(subset=['Authors'])
+# Which journal each study comes from. Tables built before the site covered
+# more than one journal have no Journal column: they are all ES&T.
+DEFAULT_JOURNAL = 'Environmental Science & Technology'
+if 'Journal' not in main.columns:
+    main['Journal'] = DEFAULT_JOURNAL
+main['Journal'] = main['Journal'].fillna(DEFAULT_JOURNAL).map(
+    lambda value: collapse_whitespace(html_lib.unescape(str(value))) or DEFAULT_JOURNAL
+)
 
 for column in _CASEFOLDED_COLUMNS + _CASED_COLUMNS:
     if column in main.columns:

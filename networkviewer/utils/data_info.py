@@ -71,3 +71,21 @@ def pipeline_version():
     except Exception:
         pass
     return {'version': distribution.version, 'commit': commit}
+
+
+def journal_coverage(main):
+    """One entry per journal in the study table: name, studies and years, largest first."""
+    if 'Journal' not in main.columns or main.empty:
+        return []
+    years = pd.to_numeric(main['Year'], errors='coerce') if 'Year' in main.columns else None
+    entries = []
+    for name, positions in main.groupby('Journal', sort=False).indices.items():
+        journal_years = years.iloc[positions].dropna() if years is not None else pd.Series(dtype=float)
+        entries.append({
+            'name': str(name),
+            'studies': int(len(positions)),
+            'first_year': int(journal_years.min()) if not journal_years.empty else None,
+            'last_year': int(journal_years.max()) if not journal_years.empty else None,
+        })
+    entries.sort(key=lambda entry: (-entry['studies'], entry['name']))
+    return entries

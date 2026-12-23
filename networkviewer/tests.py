@@ -206,6 +206,45 @@ class DataInfoTests(TestCase):
         self.assertGreater(data["studies"]["rows"], 0)
         self.assertIn("main.csv", data["data_sources"])
         self.assertEqual(set(data["funding_mentions_by_category"]), set(api_views.CATEGORY_ORDER))
+        self.assertEqual(sum(j["studies"] for j in data["journals"]), data["studies"]["rows"])
+
+    def test_journal_coverage_counts_each_journal(self):
+        from networkviewer.utils.data_info import journal_coverage
+
+        table = pd.DataFrame({
+            "Journal": ["ES&T", "ES&T", "CRT", "ES&T"],
+            "Year": [2002, 2024, 2010, "2003"],
+        })
+        self.assertEqual(journal_coverage(table), [
+            {"name": "ES&T", "studies": 3, "first_year": 2002, "last_year": 2024},
+            {"name": "CRT", "studies": 1, "first_year": 2010, "last_year": 2010},
+        ])
+        self.assertEqual(journal_coverage(pd.DataFrame({"Year": [2020]})), [])
+
+
+class BuildMainCsvTests(TestCase):
+    """scripts/build_main_csv.py stacks every journal's yearly files."""
+
+    def test_loads_each_journal_with_its_name(self):
+        import sys
+        import tempfile
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+        import build_main_csv
+
+        with tempfile.TemporaryDirectory() as folder:
+            original = build_main_csv.LAST_YEAR
+            build_main_csv.LAST_YEAR = 2017
+            try:
+                for key, (_, prefix, first) in build_main_csv.JOURNALS.items():
+                    for year in range(first, 2018):
+                        pd.DataFrame({"DOI": [f"10.1/{key}{year}"], "Title": ["t"]}).to_csv(
+                            Path(folder) / f"{prefix}{year}_with_inchikeys_affil_fixed.csv", index=False)
+                papers = build_main_csv.load_years(folder, ["est", "omega"])
+            finally:
+                build_main_csv.LAST_YEAR = original
+        self.assertEqual(set(papers["Journal"]), {"Environmental Science & Technology", "ACS Omega"})
+        self.assertEqual(len(papers), (2017 - 2002 + 1) + (2017 - 2016 + 1))
 
 
 class FundingStatsTests(TestCase):
@@ -735,6 +774,10 @@ class FunderRuleTests(TestCase):
             "Dow Chemical Company Foundation": "Industry Nonprofit",
             "Ford Foundation": "Foundation",
             "Total Phosphorus Program": "Government",
+            "China Pharmaceutical University": "University",
+            "Beijing University of Chemical Technology": "University",
+            "Universal Display Corporation": "Company",
+            "ExxonMobil research grant for Rutgers University": "Company",
             "Hauser Bears": "Unknown",
         }
         for name, category in cases.items():
