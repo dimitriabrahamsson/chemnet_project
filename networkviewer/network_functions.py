@@ -1912,7 +1912,9 @@ def show_company_network_pyvis(company_name, category='Affiliations', chemical_g
     if category != 'Affiliations':
         data = row.iloc[0][category]
     else:
-        data = row.iloc[0]['Affs']
+        # Authors without an affiliation of their own carry '' in Affs; a blank
+        # name would match every study (substring of everything).
+        data = [affil for affil in row.iloc[0]['Affs'] if str(affil or '').strip()]
     if sep_country == True and category == 'Affiliations':
         data = row.iloc[0][[category,'Countries']]
     if category == 'Chemicals':
@@ -3035,6 +3037,8 @@ def show_company_connections(company_name, company_funding_rows=None, chemical_g
     labeled_affiliations = []
     
     for affil in affiliations:
+        if not str(affil or '').strip():
+            continue  # author with no affiliation of their own
         if affil not in unique_affiliations:
             study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil, normalize=casefold_text)
             labeled_affiliations.append(f"{affil} ({study_count})")
