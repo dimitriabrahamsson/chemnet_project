@@ -1150,6 +1150,27 @@ class DataInfoAPI(APIView):
         return Response(DataInfoAPI._cached)
 
 
+class FundingInsightsAPI(APIView):
+    """Industry share by year, chemical classes by funder type and the top
+    industry funders, for the charts on the Data Charts page."""
+
+    _cached = None
+
+    def get(self, request):
+        from .utils.funding_insights import compute_funding_insights
+
+        if FundingInsightsAPI._cached is None:
+            def column(name):
+                return main[name] if name in main.columns else pd.Series([''] * len(main))
+            FundingInsightsAPI._cached = compute_funding_insights(
+                column('Funding Sources').fillna(''),
+                column('Year'),
+                column('Chemicals Mentioned').fillna(''),
+                company_classification_dict,
+            )
+        return Response({'success': True, **FundingInsightsAPI._cached})
+
+
 class FunderFamiliesAPI(APIView):
     """Funders grouped into families, for the periodic table of funders.
 

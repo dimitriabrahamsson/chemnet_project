@@ -889,3 +889,29 @@ class FunderFamiliesAPITests(TestCase):
             self.assertEqual(client.get('/api/funder-families/?family=nope').status_code, 404)
         finally:
             FunderFamiliesAPI._cached = None
+
+
+class FundingInsightsTests(TestCase):
+    def test_counts_studies_once_and_splits_industry_types(self):
+        from .utils.funding_insights import compute_funding_insights
+        classifications = {
+            'Shell': 'Company', 'EPRI': 'Industry Nonprofit', 'NSF': 'Government',
+        }
+        data = compute_funding_insights(
+            ['Shell; Shell; NSF', 'EPRI; Shell', 'NSF', '', 'not found'],
+            [2015, 2016, 2016, 2016, 2016],
+            ['benzo[a]pyrene', 'lead; mercury', 'lead', 'lead', 'lead'],
+            classifications,
+        )
+        self.assertEqual(data['totals']['funded'], 3)
+        self.assertEqual(data['totals']['corporate'], 2)
+        self.assertEqual(data['totals']['industryBacked'], 1)
+        self.assertEqual(data['totals']['industry'], 2)
+        self.assertEqual([row['year'] for row in data['years']], [2015, 2016])
+        self.assertEqual(data['years'][1]['funded'], 2)
+        shell = data['topIndustryFunders'][0]
+        self.assertEqual((shell['name'], shell['studies'], shell['years']), ('Shell', 2, {'2015': 1, '2016': 1}))
+        self.assertEqual(shell['classes']['Metals and metalloids'], 1)
+        metals = next(row for row in data['chemicalClasses'] if row['name'] == 'Metals and metalloids')
+        self.assertEqual((metals['government'], metals['industry']), (1, 1))
+        self.assertEqual(metals['industryShare'], 50.0)

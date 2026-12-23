@@ -10,6 +10,7 @@ from .api_views import (
     FundingSourceStudiesAPI,
     DataInfoAPI,
     FunderFamiliesAPI,
+    FundingInsightsAPI,
 )
 
 urlpatterns = [
@@ -20,6 +21,7 @@ urlpatterns = [
     path('funding-table/', FundingTableAPI.as_view(), name='funding-table-api'),
     path('funding-stats/', FundingSourceStatsAPI.as_view(), name='funding-stats-api'),
     path('funding-hierarchy/', FundingSourceHierarchyAPI.as_view(), name='funding-hierarchy-api'),
+    path('funding-insights/', FundingInsightsAPI.as_view(), name='funding-insights-api'),
     path('funder-families/', FunderFamiliesAPI.as_view(), name='funder-families-api'),
     path('data-info/', DataInfoAPI.as_view(), name='data-info-api'),
     path('funding-source-studies/', FundingSourceStudiesAPI.as_view(), name='funding-source-studies-api'),
