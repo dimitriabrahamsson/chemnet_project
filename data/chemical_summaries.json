@@ -185,10 +185,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "EPA air quality standards",
-          "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table"
         }
       ],
       "batch": 1,
@@ -232,10 +228,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "ATSDR ToxFAQs",
-          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
         }
       ],
       "batch": 1,
@@ -379,10 +371,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "ATSDR ToxFAQs",
-          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
         }
       ],
       "batch": 1,
@@ -402,10 +390,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "ATSDR ToxFAQs",
-          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
         }
       ],
       "batch": 1,
@@ -672,10 +656,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "ATSDR ToxFAQs",
-          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
         }
       ],
       "batch": 1,
@@ -696,10 +676,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "EPA drinking water regulations",
-          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
         }
       ],
       "batch": 1,
@@ -774,10 +750,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "EPA drinking water regulations",
-          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
         }
       ],
       "batch": 1,
@@ -798,10 +770,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "EPA greenhouse gas overview",
-          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
         }
       ],
       "batch": 1,
@@ -871,10 +839,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "ATSDR ToxFAQs",
-          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
         }
       ],
       "batch": 1,
@@ -1098,10 +1062,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "EPA greenhouse gas overview",
-          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
         }
       ],
       "batch": 1,
@@ -1145,10 +1105,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "ATSDR ToxFAQs",
-          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
         }
       ],
       "batch": 1,
@@ -1219,10 +1175,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "ATSDR ToxFAQs",
-          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
         }
       ],
       "batch": 1,
@@ -1242,10 +1194,6 @@
         {
           "label": "EPA CompTox",
           "auto": "comptox"
-        },
-        {
-          "label": "ATSDR ToxFAQs",
-          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
         }
       ],
       "batch": 1,

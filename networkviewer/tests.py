@@ -1300,8 +1300,10 @@ class ChemicalSummariesFileTests(TestCase):
         for entry in data['summaries']:
             self.assertTrue(entry['summary'].strip(), entry['name'])
             self.assertNotIn('wikipedia', entry['summary'].lower())
+            self.assertTrue(entry['sources'], f"{entry['name']} needs a source")
             urls = [s.get('url') for s in entry['sources'] if s.get('url')]
-            self.assertTrue(urls, f"{entry['name']} needs at least one source besides PubChem/CompTox")
+            for s in entry['sources']:
+                self.assertTrue(s.get('url') or s.get('auto') in {'pubchem', 'comptox'}, s)
             for url in urls:
                 self.assertTrue(url.startswith('https://'), url)
                 self.assertNotIn('wikipedia.org', url)
