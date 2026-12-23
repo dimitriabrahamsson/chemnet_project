@@ -11,6 +11,7 @@ from .serializers import (
 )
 from .network_functions import (
     chemical_class_members,
+    chemical_class_rows,
     chemical_graph_suffix,
     show_chem_class_connections,
     show_chem_class_network,
@@ -60,7 +61,7 @@ from .utils.search_helpers import (
 )
 from .utils.company_classifications import get_company_classification_details, get_relationship_key
 from .utils.funder_profiles import get_funder_profile
-from .utils.chemical_classes import class_for_term
+from .utils.chemical_classes import class_for_label_or_term, class_for_term
 from .utils.chemical_groups import GROUP_OPTIONS as CHEMICAL_GROUP_OPTIONS
 from .utils.chemical_groups import chemical_groups as chemical_group_names
 from .utils.chemical_matching import chemical_display_name
@@ -213,7 +214,7 @@ class ChemicalSearchAPI(APIView):
 
         # A class name ("siloxanes", "PFAS") covers every member of the class
         # instead of the one structure PubChem gives that name.
-        chemical_class = class_for_term(data.get('chemical', '')) if not inchikey else None
+        chemical_class = class_for_label_or_term(data.get('chemical', '')) if not inchikey else None
         if chemical_class:
             return Response(_chemical_class_payload(chemical_class, mode, connection_threshold))
 
@@ -1265,7 +1266,8 @@ class IndustryTiesAPI(APIView):
 
         if kind == 'chemical':
             key = inchikey if inchikey and inchikey not in ('Error', 'Not Found') else name
-            rows = chemical_rows(main, key)
+            chemical_class = None if inchikey else class_for_label_or_term(name)
+            rows = chemical_class_rows(chemical_class) if chemical_class else chemical_rows(main, key)
         elif kind == 'funder':
             rows = get_company_funding_rows(name)
         elif kind == 'university':

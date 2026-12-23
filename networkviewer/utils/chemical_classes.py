@@ -391,6 +391,7 @@ CHEMICAL_CLASSES = [
 ]
 
 _BY_TERM = {term: cls for cls in CHEMICAL_CLASSES for term in cls.terms}
+_BY_LABEL = {cls.label.casefold(): cls for cls in CHEMICAL_CLASSES}
 
 
 def _normalize(name):
@@ -418,3 +419,11 @@ def class_names(cls, all_names):
         name for name in all_names
         if _normalize(name) in cls.terms or is_member(cls, name)
     ]
+
+
+def class_for_label_or_term(name):
+    """The class whose display label or search term is ``name`` (as the
+    class search returns its label, follow-up requests may send either)."""
+    if not isinstance(name, str):
+        return None
+    return _BY_LABEL.get(name.strip().casefold()) or class_for_term(name)

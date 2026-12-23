@@ -1172,3 +1172,11 @@ class DisambiguationDescriptionTests(TestCase):
         for cls in CHEMICAL_CLASSES:
             self.assertGreater(len(cls.description), 150, cls.key)
             self.assertGreaterEqual(len(cls.examples), 3, cls.key)
+
+
+class ClassLabelLookupTests(TestCase):
+    def test_label_and_term_both_find_class(self):
+        from networkviewer.utils.chemical_classes import class_for_label_or_term
+        self.assertEqual(class_for_label_or_term("PAHs (polycyclic aromatic hydrocarbons)").key, "pahs")
+        self.assertEqual(class_for_label_or_term("PAHs").key, "pahs")
+        self.assertIsNone(class_for_label_or_term("Pyrene"))
