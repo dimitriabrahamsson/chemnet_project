@@ -66,6 +66,7 @@ from .utils.funder_rules import classify_by_name, fill_unknown_categories
 from .utils.graph_style import style_network
 from .utils.industry_ties import IndustryTies
 from .utils.derived_tables import build_all as build_derived_tables, merge_university_rows, with_collaborators
+from .utils.chemical_classes import class_for_term, is_member as is_class_member
 from .utils.chemical_groups import (
     ALL as ALL_CHEMICALS,
     chemical_groups as chemical_group_names,
@@ -82,6 +83,8 @@ from .utils.chemical_matching import (
     chemical_rows,
     count_chemical_studies,
     is_generic_chemical,
+    is_valid_inchikey,
+    normalize_chemical_name,
 )
 
 logger = logging.getLogger(__name__)
@@ -2518,7 +2521,7 @@ ALL_RESEARCHER_SPELLINGS = sorted({name for names in comparing_researchers['Name
 chem_per_row = _derived_tables['chem_per_row']
 chem_per_row['company'] = chem_per_row['company'].apply(canonicalize_classified_funders)
 
-def show_chemical_network(chemical, inch='Error', output_file=None, row=None, max_connection_count=0):
+def show_chemical_network(chemical, inch='Error', output_file=None, row=None, max_connection_count=0, study_rows=None):
     if output_file is None:
         safe_chemical = chemical.replace(' ', '_').replace('/', '_').replace('\\', '_').replace('.', '_')
         if inch != 'Error':
@@ -2578,7 +2581,8 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
     # counts here and the study tooltips below, instead of scanning all of
     # `main` for every company node.
     chem_key = inch if (inch and inch != 'Error' and inch != 'Not Found') else chemical
-    chem_rows = chemical_rows(main, chem_key)
+    # A class search ("siloxanes") passes the studies of all its members.
+    chem_rows = study_rows if study_rows is not None else chemical_rows(main, chem_key)
     for node in net.nodes:
         if node['id'] != chemical:  # Skip the chemical node itself
             company = node.get('id')  # Company name is the id
@@ -3212,6 +3216,118 @@ def show_chem_connections(chemical=None, inchikey=None, row=None):
         "Funding Sources": labeled_companies
     }
 
+# --- Searches for a class of chemicals ("siloxanes", "PFAS") ---------------
+
+_CLASS_CACHE = {}
+
+
+def _class_chem_rows(cls):
+    """Rows of chem_per_row whose names name ``cls`` or one of its members."""
+    names = chem_per_row['chemical']
+    return chem_per_row[[
+        any(name_is_in_class(cls, name) for name in (row_names or []))
+        for row_names in names
+    ]]
+
+
+def name_is_in_class(cls, name):
+    return is_class_member(cls, name) or normalize_chemical_name(name) in cls.terms
+
+
+def chemical_class_rows(cls):
+    """Studies that name the class or any of its members, each study once."""
+    cached = _CLASS_CACHE.get(('rows', cls.key))
+    if cached is not None:
+        return cached
+    frames = []
+    for _, entry in _class_chem_rows(cls).iterrows():
+        key = entry['inchikey']
+        if key and key not in ('Error', 'Not Found') and is_valid_inchikey(key):
+            frames.append(chemical_rows(main, key))
+        else:
+            for name in entry['chemical'] or []:
+                frames.append(chemical_rows(main, name))
+    rows = pd.concat(frames) if frames else main.iloc[0:0]
+    rows = rows[~rows.index.duplicated()]
+    _CLASS_CACHE[('rows', cls.key)] = rows
+    return rows
+
+
+def chemical_class_members(cls):
+    """["Member (studies)", ...] for the class's members found in the data.
+
+    Names that share an InChIKey are one member, shown by their most common name.
+    """
+    cached = _CLASS_CACHE.get(('members', cls.key))
+    if cached is not None:
+        return cached
+    canonical = canonical_names_by_inchikey(chemical_class_rows(cls))
+    labelled = {}
+    for _, entry in _class_chem_rows(cls).iterrows():
+        member_names = [name for name in (entry['chemical'] or []) if is_class_member(cls, name)]
+        if not member_names:
+            continue
+        key = entry['inchikey']
+        if key and key not in ('Error', 'Not Found') and is_valid_inchikey(key):
+            label = canonical.get(key) or chemical_display_name(member_names[0])
+            count = count_chemical_studies(main, key)
+            labelled[label] = max(count, labelled.get(label, 0))
+        else:
+            for name in member_names:
+                label = chemical_display_name(name)
+                labelled[label] = labelled.get(label, 0) + count_chemical_studies(main, name)
+    members = [f"{label} ({count})" for label, count in labelled.items() if count]
+    members = sorted(members, key=count_key, reverse=True)
+    _CLASS_CACHE[('members', cls.key)] = members
+    return members
+
+
+def chemical_class_funder_labels(cls):
+    """Every "Funder [Category]" entry of the class's studies, each once."""
+    labels = []
+    for companies in _class_chem_rows(cls)['company']:
+        labels.extend(companies or [])
+    return canonicalize_classified_funders(labels)
+
+
+def show_chem_class_connections(cls):
+    """Funders of every study on the class, and the class's members."""
+    cached = _CLASS_CACHE.get(('connections', cls.key))
+    if cached is not None:
+        return cached
+    rows = chemical_class_rows(cls)
+    labeled_companies = []
+    for comp in chemical_class_funder_labels(cls):
+        original_name, _ = extract_name_and_class(comp)
+        studies = rows[funding_source_match_mask(rows["Funding Sources"], original_name)]
+        study_count = len(studies.drop_duplicates(subset=['DOI']))
+        if study_count:
+            labeled_companies.append(f"{comp} ({study_count})")
+    connections = {
+        "Funding Sources": sorted(labeled_companies, key=count_key, reverse=True),
+        "Chemicals in this class": chemical_class_members(cls),
+    }
+    _CLASS_CACHE[('connections', cls.key)] = connections
+    return connections
+
+
+def show_chem_class_network(cls, max_connection_count=0):
+    """Detailed graph of a class search; returns its /networks/ URL or None."""
+    safe_key = cls.key.replace(' ', '_')
+    suffix = _with_connection_filter_suffix('.html', max_connection_count=max_connection_count)
+    output_file = os.path.join(_GRAPH_DIR, f"network_class_{safe_key}{suffix}")
+    row = pd.DataFrame([{
+        'chemical': [cls.label],
+        'inchikey': 'Error',
+        'company': chemical_class_funder_labels(cls),
+    }])
+    found = show_chemical_network(
+        cls.label, inch='Error', output_file=output_file, row=row,
+        max_connection_count=max_connection_count, study_rows=chemical_class_rows(cls),
+    )
+    return f"/networks/{os.path.basename(output_file)}" if found else None
+
+
 # code for creating "periodic table of companies"
 classification_file_path = os.path.join(settings.BASE_DIR, 'data', 'company_classifications.json')
 try:
@@ -3477,6 +3593,17 @@ def get_top_chemicals_for_company(company_name, limit=5):
         return []
 
 
+_DISAMBIGUATION_RE = re.compile(r'\b(?:may|might|can) (?:also )?refer to\b|\bmay stand for\b', re.IGNORECASE)
+
+
+def is_disambiguation_text(text):
+    """True for Wikipedia disambiguation stubs such as "PAHS may refer to:"."""
+    if not isinstance(text, str):
+        return False
+    stripped = text.strip()
+    return bool(stripped) and len(stripped) < 400 and bool(_DISAMBIGUATION_RE.search(stripped))
+
+
 def get_wikipedia_description_chemical(chemical_name):
     """Fetch a short Wikipedia summary for a chemical term (e.g., PAHs, PFAS)."""
     if not chemical_name or pd.isna(chemical_name):
@@ -3497,8 +3624,12 @@ def get_wikipedia_description_chemical(chemical_name):
         if response.status_code != 200:
             return None
         data = response.json()
+        if data.get('type') == 'disambiguation':
+            return None
         extract = data.get('extract', '')
-        return extract.strip() if isinstance(extract, str) and extract.strip() else None
+        if not isinstance(extract, str) or not extract.strip() or is_disambiguation_text(extract):
+            return None
+        return extract.strip()
 
     try:
         # 1) Exact title lookup first.
@@ -3534,6 +3665,9 @@ def get_wikipedia_description_chemical(chemical_name):
     return None
 
 def _normalize_cached_chemical_description(cached_value):
+    text = cached_value.get('description') if isinstance(cached_value, dict) else cached_value
+    if is_disambiguation_text(text):
+        return None
     if isinstance(cached_value, dict):
         description = cached_value.get('description')
         source = cached_value.get('source')
@@ -4021,6 +4155,8 @@ def get_pubchem_description(chemical_name, inchikey=None, include_source=False):
             enriched_description = _append_pubchem_additional_details(enriched_description, record_data, proxy_names)
             enriched_description = _append_pubchem_proxy_names(enriched_description, proxy_names)
         if not isinstance(enriched_description, str) or not enriched_description.strip():
+            return None
+        if is_disambiguation_text(enriched_description):
             return None
         payload = {
             'description': enriched_description.strip(),

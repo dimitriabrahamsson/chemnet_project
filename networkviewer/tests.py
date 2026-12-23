@@ -1111,3 +1111,72 @@ class IndustryTiesTests(TestCase):
         self.assertEqual((dow['studies'], dow['also_funded_by_it'], dow['no_industry_funder']), (1, 1, 0))
         self.assertEqual((summary['authored_only_with_funding_data'], summary['authored_only_without_funding_data']), (1, 0))
         self.assertIsNone(ties.organisation_for_funder('National Science Foundation'))
+
+
+class ChemicalClassTests(TestCase):
+    def setUp(self):
+        from networkviewer.utils import chemical_classes
+        self.cc = chemical_classes
+
+    def test_class_names_are_recognised(self):
+        self.assertEqual(self.cc.class_for_term("Siloxane").key, "siloxanes")
+        self.assertEqual(self.cc.class_for_term(" PFAS ").key, "pfas")
+        self.assertEqual(self.cc.class_for_term("phthalates").key, "phthalates")
+        self.assertIsNone(self.cc.class_for_term("decamethylcyclopentasiloxane"))
+        self.assertIsNone(self.cc.class_for_term("benzene"))
+
+    def test_members(self):
+        siloxanes = self.cc.class_for_term("siloxane")
+        for name in ["D4", "D5", "D6", "decamethylcyclopentasiloxane", "PDMS"]:
+            with self.subTest(name=name):
+                self.assertTrue(self.cc.is_member(siloxanes, name))
+        self.assertFalse(self.cc.is_member(siloxanes, "siloxanes"))
+        self.assertFalse(self.cc.is_member(siloxanes, "silica"))
+        phthalates = self.cc.class_for_term("phthalates")
+        self.assertTrue(self.cc.is_member(phthalates, "DEHP"))
+        self.assertFalse(self.cc.is_member(phthalates, "polyethylene terephthalate"))
+        self.assertTrue(self.cc.is_member(self.cc.class_for_term("PCBs"), "PCB-153"))
+        self.assertTrue(self.cc.is_member(self.cc.class_for_term("pyrethroids"), "permethrin"))
+
+    def test_class_search_returns_members_not_one_structure(self):
+        from unittest.mock import patch
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+
+        factory = APIRequestFactory()
+        connections = {"Funding Sources": ["NSF [Government] (2)"], "Chemicals in this class": ["D5 (3)"]}
+        with patch.object(api_views, "show_chem_class_connections", return_value=connections), \
+             patch.object(api_views, "chemical_class_members", return_value=["D5 (3)"]):
+            request = factory.post("/api/chemicals/?mode=connections", {"chemical": "siloxane"}, format="json")
+            response = api_views.ChemicalSearchAPI.as_view()(request)
+        self.assertTrue(response.data["success"])
+        self.assertEqual(response.data["chemical"], "Siloxanes")
+        self.assertIsNone(response.data["inchikey"])
+        self.assertIsNone(response.data["image_url"])
+        self.assertEqual(response.data["chemical_class"]["member_count"], 1)
+        self.assertEqual(response.data["connections"], connections)
+        self.assertIn("D5", " ".join(response.data["chemical_class"]["examples"]))
+        self.assertGreater(len(response.data["description"]), 200)
+
+
+class DisambiguationDescriptionTests(TestCase):
+    def test_disambiguation_stub_is_dropped(self):
+        from networkviewer.network_functions import is_disambiguation_text
+        self.assertTrue(is_disambiguation_text("PAHS may refer to:"))
+        self.assertTrue(is_disambiguation_text("CPS may refer to: Chlorinated paraffins"))
+        self.assertFalse(is_disambiguation_text("Benzene is an organic chemical compound."))
+        self.assertFalse(is_disambiguation_text(None))
+
+    def test_every_class_has_description_and_examples(self):
+        from networkviewer.utils.chemical_classes import CHEMICAL_CLASSES, is_member
+        for cls in CHEMICAL_CLASSES:
+            self.assertGreater(len(cls.description), 150, cls.key)
+            self.assertGreaterEqual(len(cls.examples), 3, cls.key)
+
+
+class ClassLabelLookupTests(TestCase):
+    def test_label_and_term_both_find_class(self):
+        from networkviewer.utils.chemical_classes import class_for_label_or_term
+        self.assertEqual(class_for_label_or_term("PAHs (polycyclic aromatic hydrocarbons)").key, "pahs")
+        self.assertEqual(class_for_label_or_term("PAHs").key, "pahs")
+        self.assertIsNone(class_for_label_or_term("Pyrene"))
