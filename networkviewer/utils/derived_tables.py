@@ -28,6 +28,9 @@ from ``company_classifications.json`` (``refresh_funder_categories``).
 All functions take ``main`` after it has been normalized (lowercase text,
 empty strings for missing values).
 """
+import gzip
+import os
+import pickle
 import re
 from collections import defaultdict
 
@@ -334,6 +337,33 @@ def build_company_assoc(main, studies=None, is_country=None, universities_of=Non
     columns = ['Company', 'Affiliations', 'Chemicals', 'Researchers', 'Affs', 'Universities', 'Countries']
     frame = pd.DataFrame(rows, columns=columns)
     return frame.sort_values('Company', kind='stable').reset_index(drop=True)
+
+
+def build_all_cached(main, cache_path, key, **kwargs):
+    """build_all, saved to cache_path and reused while `key` stays the same.
+
+    Building the tables is most of the server's start-up time (minutes on
+    80,000 studies). The key should change whenever the data or the code that
+    shapes it changes; a stale or unreadable cache is simply rebuilt.
+    """
+    try:
+        with gzip.open(cache_path, 'rb') as handle:
+            cached = pickle.load(handle)
+        if isinstance(cached, dict) and cached.get('key') == key:
+            return cached['tables']
+    except (OSError, EOFError, gzip.BadGzipFile, pickle.UnpicklingError, AttributeError, ImportError, TypeError, ValueError):
+        pass
+    tables = build_all(main, **kwargs)
+    try:
+        os.makedirs(os.path.dirname(cache_path) or '.', exist_ok=True)
+        temporary = f'{cache_path}.{os.getpid()}.tmp'
+        # Compressed: about a quarter of the size, for a few seconds more to load.
+        with gzip.open(temporary, 'wb', compresslevel=1) as handle:
+            pickle.dump({'key': key, 'tables': tables}, handle, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(temporary, cache_path)
+    except OSError:
+        pass  # caching is best-effort
+    return tables
 
 
 def build_all(main, is_country=None, universities_of=None, countries_of=None):

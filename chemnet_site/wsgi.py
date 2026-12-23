@@ -14,3 +14,8 @@ from django.core.wsgi import get_wsgi_application
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "chemnet_site.settings")
 
 application = get_wsgi_application()
+
+# Load the study data now, in the process that starts the server, instead of
+# in the first request each worker gets: loading takes longer than the host's
+# limit on one request, and the workers then share one copy of the data.
+import networkviewer.network_functions  # noqa: E402,F401
