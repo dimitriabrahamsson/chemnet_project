@@ -12,9 +12,10 @@ are built here instead, in the same shapes the rest of the code expects:
   (``"name [Category]"`` funders of its studies).
 * ``comparing_unis``: one row per affiliation string with ``University``,
   ``Chemicals`` (``"name (KEY)"``) and ``Companies``.
-* ``comparing_researchers``: one row per researcher and affiliation with
-  ``Researcher``, ``Affiliation``, ``Companies`` and ``Papers`` (positions of
-  their studies in ``main``). Collaborators are worked out from ``Papers``
+* ``comparing_researchers``: one row per researcher (a person, told apart
+  from others of the same name by ``researcher_identity``) with
+  ``Researcher``, ``Affiliation``, ``Companies``, ``Papers`` (positions of
+  their studies in ``main``) and more (``build_comparing_researchers``). Collaborators are worked out from ``Papers``
   only for the researcher being looked at (``with_collaborators``), because
   storing them for every researcher would take hundreds of megabytes.
 * ``company_assoc``: one row per funder with ``Company``, ``Affiliations``,
@@ -27,12 +28,21 @@ from ``company_classifications.json`` (``refresh_funder_categories``).
 All functions take ``main`` after it has been normalized (lowercase text,
 empty strings for missing values).
 """
+import re
 from collections import defaultdict
 
 import pandas as pd
 
 from .chemical_matching import parse_chemical_cell
 from .funding_stats import FUNDING_PLACEHOLDERS
+from .researcher_identity import (
+    assign_identities,
+    clear_name_caches,
+    load_orcids,
+    occurrences,
+    person_table,
+    shared_affiliation_block,
+)
 
 NO_INCHIKEY = 'Error'
 NOT_FOUND = 'Not Found'  # what the old chem_per_row.csv used for "no InChIKey"
@@ -41,6 +51,25 @@ UNKNOWN = 'Unknown'
 
 def _text(value):
     return value if isinstance(value, str) else ''
+
+
+RESEARCHER_COLUMNS = [
+    'Person', 'Researcher', 'Names', 'ORCID', 'Affiliation', 'Affiliations', 'SharedAffiliations',
+    'Companies', 'Papers', 'StudyCount', 'FirstYear', 'LastYear',
+]
+
+_LOOSE_COMMAS = re.compile(r'\s*,(?:\s*,)+')
+_SPACE_BEFORE_COMMA = re.compile(r'\s+,')
+
+
+def tidy_affiliation(text):
+    """Collapse the empty fields some deposits leave (", , ,") and trim.
+
+    An affiliation that is only punctuation (".") counts as missing.
+    """
+    text = _SPACE_BEFORE_COMMA.sub(',', _LOOSE_COMMAS.sub(',', _text(text)))
+    text = ' '.join(text.split()).strip(' ,;')
+    return text if any(ch.isalnum() for ch in text) else ''
 
 
 def split_funders(cell):
@@ -182,46 +211,62 @@ def merge_university_rows(matches, name):
     return pd.DataFrame([{'University': name, 'Chemicals': list(chemicals), 'Companies': list(companies)}])
 
 
-def build_comparing_researchers(main, studies=None, is_country=None):
+def build_comparing_researchers(main, studies=None, is_country=None, orcids=None):
+    """One row per researcher (person), not per name and address string.
+
+    Author occurrences are grouped into people by ``researcher_identity``
+    (ORCID iDs, shared co-authors and institutions). Columns:
+    ``Researcher`` (display name), ``Names`` (every spelling used),
+    ``ORCID``, ``Affiliation`` (their most used affiliation of their own),
+    ``Affiliations`` (all of them, most used first), ``SharedAffiliations``
+    (combined address blocks of papers that did not say which author was
+    where), ``Companies``, ``Papers`` (positions in ``main``),
+    ``StudyCount``, ``FirstYear`` and ``LastYear``. Rows are ordered by
+    number of studies.
+    """
     studies = studies or _studies(main, is_country)
     funders, _, authors, affiliations = studies
-    companies = defaultdict(dict)
-    papers = defaultdict(list)
-    for position, (study_funders, study_authors, study_affiliations) in enumerate(
-        zip(funders, authors, affiliations)
-    ):
-        labelled = _labelled(study_funders)
-        for pair in _ordered(_author_affiliation_pairs(study_authors, study_affiliations)):
-            if not pair[0]:
-                continue
-            papers[pair].append(position)
-            for item in labelled:
-                companies[pair].setdefault(item, None)
-    rows = [
-        {'Researcher': name, 'Affiliation': affiliation, 'Companies': list(companies[(name, affiliation)]),
-         'Papers': positions}
-        for (name, affiliation), positions in papers.items()
-    ]
-    return pd.DataFrame(rows, columns=['Researcher', 'Affiliation', 'Companies', 'Papers'])
+    if orcids is None:
+        orcids = load_orcids()
+    records = occurrences(main, authors, affiliations, orcids)
+    assign_identities(records, authors)
+    rows = person_table(records)
+    clear_name_caches()
+    for row in rows:
+        companies = {}
+        for position in row['Papers']:
+            companies.update(dict.fromkeys(_labelled(funders[position])))
+        row['Companies'] = list(companies)
+        row['Affiliation'] = tidy_affiliation(row['Affiliation'])
+        row['Affiliations'] = list(dict.fromkeys(tidy_affiliation(a) for a in row['Affiliations']))
+        row['SharedAffiliations'] = list(dict.fromkeys(tidy_affiliation(a) for a in row['SharedAffiliations']))
+    frame = pd.DataFrame(rows, columns=RESEARCHER_COLUMNS)
+    frame = frame.sort_values(['StudyCount', 'Researcher'], ascending=[False, True], kind='stable')
+    return frame.drop(columns=['Person']).reset_index(drop=True)
 
 
-def collaborators(main, researcher, positions, is_country=None):
+def collaborators(main, researcher, positions, is_country=None, names=()):
     """Co-authors of ``researcher`` on the studies at ``positions``.
 
     Returns ``[{'Researcher', 'Affiliation', 'Category'}, ...]``, each
-    co-author and affiliation once. The category is left ``Unknown``; the
+    co-author and affiliation once, leaving out the researcher under any of
+    their spellings (``names``). The category is left ``Unknown``; the
     graph and connection views classify the affiliation when they show it.
+    A combined address block repeated for every author is not anyone's own
+    affiliation, so co-authors on such papers get an empty one.
     """
-    me = str(researcher or '').strip().lower()
+    me = {str(name or '').strip().lower() for name in (researcher, *names)}
     seen, result = set(), []
     for position in positions:
         row = main.iloc[position]
-        pairs = _author_affiliation_pairs(
-            split_authors(row['Authors']), split_affiliations(row['Affiliations'], is_country)
-        )
-        for name, affiliation in pairs:
+        study_authors = split_authors(row['Authors'])
+        study_affiliations = split_affiliations(row['Affiliations'], is_country)
+        if shared_affiliation_block(study_authors, study_affiliations):
+            study_affiliations = [''] * len(study_authors)
+        for name, affiliation in _author_affiliation_pairs(study_authors, study_affiliations):
+            affiliation = tidy_affiliation(affiliation)
             key = (name.lower(), affiliation)
-            if not name or name.lower() == me or key in seen:
+            if not name or name.lower() in me or key in seen:
                 continue
             seen.add(key)
             result.append({'Researcher': name, 'Affiliation': affiliation, 'Category': UNKNOWN})
@@ -229,14 +274,14 @@ def collaborators(main, researcher, positions, is_country=None):
 
 
 def with_collaborators(main, matches, is_country=None):
-    """``matches`` (rows of comparing_researchers) with a Collaborators column
-    in place of ``Papers``."""
+    """``matches`` (rows of comparing_researchers) with a Collaborators column."""
     matches = matches.copy()
+    names = matches['Names'] if 'Names' in matches.columns else [()] * len(matches)
     matches['Collaborators'] = [
-        collaborators(main, name, positions, is_country)
-        for name, positions in zip(matches['Researcher'], matches['Papers'])
+        collaborators(main, name, positions, is_country, spellings)
+        for name, positions, spellings in zip(matches['Researcher'], matches['Papers'], names)
     ]
-    return matches.drop(columns=['Papers'])
+    return matches
 
 
 def build_company_assoc(main, studies=None, is_country=None, universities_of=None, countries_of=None):

@@ -13,6 +13,10 @@ from .network_functions import (
     show_uni_network_pyvis,
     show_researcher_network_pyvis_from_row,
     comparing_researchers,
+    ALL_RESEARCHER_SPELLINGS,
+    combine_researcher_rows,
+    researcher_graph_filename,
+    researcher_study_rows,
     show_chem_connections,
     show_company_connections,
     show_uni_connections,
@@ -383,7 +387,7 @@ def researcher_view(request):
     category = 'Funding Sources'
     connections = None 
 
-    all_researcher_names = sorted(comparing_researchers['Researcher'].dropna().unique())
+    all_researcher_names = ALL_RESEARCHER_SPELLINGS
     example_researchers = [
         'Abrahamsson, Dimitri',
         'Jiang, Guibin',
@@ -404,10 +408,9 @@ def researcher_view(request):
         selected_index = request.POST.get('selected_index')
         combine = request.POST.get('combine', '') == 'on'
         category = request.POST.get('category', 'Funding Sources')
-        # Find all matches
-        all_matches = get_researcher_matches(researcher)
+        # Find all matches: one row per person who goes by this name.
+        all_matches = get_researcher_matches(researcher).reset_index(drop=True)
         matches = all_matches.to_dict('records')
-        researcher_rows = get_researcher_rows(researcher)
 
         if not matches:
             suggestions = get_close_matches_custom(researcher, all_researcher_names)
@@ -418,41 +421,21 @@ def researcher_view(request):
         else:
             researcher = all_matches.iloc[0]['Researcher']
 
+        row, chosen = None, all_matches
         if matches and len(matches) == 1:
-            # Only one match, generate graph immediately
             row = matches[0]
-            found = show_researcher_network_pyvis_from_row(row, researcher_rows=researcher_rows, category=category)
-            if found:
-                safe_researcher = researcher.replace(' ', '_').replace(',', '').replace('/', '_').replace('\\', '_').replace('.', '_')
-                safe_aff = str(row['Affiliation'])[:20].replace(' ', '_').replace('/', '_').replace('\\', '_').replace('.', '_')
-                safe_category = category.strip().lower().replace(' ', '_')
-                iframe = f"/networks/network_{safe_researcher}_{safe_aff}_{safe_category}.html"
-            connections = show_res_connections(researcher=researcher, matches=all_matches, researcher_rows=researcher_rows, category=category)
-        elif selected_index is not None or combine:
-            if combine:
-                # Combine all compare targets and affiliations
-                if category == 'Collaborators':
-                    all_companies = sum(all_matches['Collaborators'], []) if 'Collaborators' in all_matches.columns else []
-                else:
-                    all_companies = sum(all_matches['Companies'], [])
-                unique_affiliations = all_matches['Affiliation'].dropna().unique()
-                combined_aff = '; '.join(unique_affiliations)
-                row = {
-                    'Researcher': researcher,
-                    'Affiliation': combined_aff,
-                    'Companies': all_companies,
-                    'Collaborators': sum(all_matches['Collaborators'], []) if 'Collaborators' in all_matches.columns else []
-                }
-            else:
-                row = matches[int(selected_index)]
-            found = show_researcher_network_pyvis_from_row(row, researcher_rows=researcher_rows, category=category)
-            if found:
-                safe_researcher = researcher.replace(' ', '_').replace(',', '').replace('/', '_').replace('\\', '_').replace('.', '_')
-                safe_aff = str(row['Affiliation'])[:20].replace(' ', '_').replace('/', '_').replace('\\', '_').replace('.', '_')
-                safe_category = category.strip().lower().replace(' ', '_')
-                iframe = f"/networks/network_{safe_researcher}_{safe_aff}_{safe_category}.html"
-        # If multiple matches and no selection yet, just show the options
-            connections = show_res_connections(researcher, matches=all_matches, researcher_rows=researcher_rows, category=category)
+        elif matches and combine:
+            row = combine_researcher_rows(all_matches, researcher)
+        elif matches and selected_index not in (None, '') and 0 <= int(selected_index) < len(matches):
+            row = matches[int(selected_index)]
+            chosen = all_matches.iloc[[int(selected_index)]]
+        if row is not None:
+            researcher_rows = researcher_study_rows(row)
+            if show_researcher_network_pyvis_from_row(row, researcher_rows=researcher_rows, category=category):
+                iframe = f"/networks/{researcher_graph_filename(row, category)}"
+            connections = show_res_connections(
+                row['Researcher'], matches=chosen, researcher_rows=researcher_rows, category=category,
+            )
     context = {
         'researcher': researcher,
         'iframe': iframe,

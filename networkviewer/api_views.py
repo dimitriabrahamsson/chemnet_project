@@ -18,6 +18,11 @@ from .network_functions import (
     show_uni_network_pyvis,
     show_researcher_network_pyvis_from_row,
     comparing_researchers,
+    ALL_RESEARCHER_SPELLINGS,
+    combine_researcher_rows,
+    researcher_graph_filename,
+    researcher_match_summaries,
+    researcher_study_rows,
     show_chem_connections,
     show_company_connections,
     show_uni_connections,
@@ -68,7 +73,7 @@ ALL_COMPANY_NAMES = sorted(set(no_dup_comp))
 ALL_COMPANY_NAME_LOOKUP = build_normalized_lookup(ALL_COMPANY_NAMES)
 ALL_UNIVERSITY_NAMES = sorted(comparing_unis['University'].dropna().unique())
 ALL_UNIVERSITY_NAME_LOOKUP = build_normalized_lookup(ALL_UNIVERSITY_NAMES)
-ALL_RESEARCHER_NAMES = sorted(comparing_researchers['Researcher'].dropna().unique())
+ALL_RESEARCHER_NAMES = ALL_RESEARCHER_SPELLINGS
 ALL_RESEARCHER_NAME_LOOKUP = build_normalized_lookup(ALL_RESEARCHER_NAMES)
 from .utils.funding_stats import CATEGORY_ORDER, FUNDING_PLACEHOLDERS, compute_funding_stats
 
@@ -749,10 +754,11 @@ class ResearcherSearchAPI(APIView):
         combine = data.get('combine', False)
         category = data.get('category', 'Funding Sources')
         
-        # Find all matches
-        all_matches = get_researcher_matches(researcher)
-        matches = all_matches.to_dict('records')
-        
+        # Find all matches: one row per person who goes by this name.
+        typed = researcher
+        all_matches = get_researcher_matches(researcher).reset_index(drop=True)
+        matches = researcher_match_summaries(all_matches)
+
         if not matches:
             # Names are stored "Last, First"; also try the typed name that way round.
             suggestions = get_close_matches_custom(
@@ -773,70 +779,46 @@ class ResearcherSearchAPI(APIView):
             })
 
         researcher = all_matches.iloc[0]['Researcher']
-        
+
+        row = None
+        chosen = all_matches
         if len(matches) == 1:
-            # Only one match, generate graph immediately
-            row = matches[0]
-            found = show_researcher_network_pyvis_from_row(row, category=category)
+            row = all_matches.iloc[0].to_dict()
+        elif combine:
+            row = combine_researcher_rows(all_matches, researcher)
+        elif selected_index is not None and 0 <= int(selected_index) < len(matches):
+            chosen = all_matches.iloc[[int(selected_index)]]
+            row = chosen.iloc[0].to_dict()
+            researcher = row['Researcher']
+
+        if row is not None:
+            researcher_rows = researcher_study_rows(row)
+            found = show_researcher_network_pyvis_from_row(row, category=category, researcher_rows=researcher_rows)
             if found:
-                safe_researcher = researcher.replace(' ', '_').replace(',', '').replace('/', '_').replace('\\', '_').replace('.', '_')
-                safe_aff = str(row['Affiliation'])[:20].replace(' ', '_').replace('/', '_').replace('\\', '_').replace('.', '_')
-                safe_category = category.strip().lower().replace(' ', '_')
-                iframe_url = f"/networks/network_{safe_researcher}_{safe_aff}_{safe_category}.html"
-                connections = show_res_connections(researcher=researcher, matches=all_matches, category=category)
-                
+                iframe_url = f"/networks/{researcher_graph_filename(row, category)}"
+                connections = show_res_connections(
+                    researcher, matches=chosen, researcher_rows=researcher_rows, category=category,
+                )
                 return Response({
                     'success': True,
                     'researcher': researcher,
                     'iframe_url': iframe_url,
                     'graph_html': load_graph_html(iframe_url),
                     'connections': connections,
-                    'matches': matches
+                    'matches': matches,
+                    'profile': matches[0] if len(matches) == 1 else (
+                        None if combine else matches[int(selected_index)]
+                    ),
                 })
-        
-        elif selected_index is not None or combine:
-            if combine:
-                # Combine all compare targets and affiliations
-                if category == 'Collaborators':
-                    all_companies = sum(all_matches['Collaborators'], []) if 'Collaborators' in all_matches.columns else []
-                else:
-                    all_companies = sum(all_matches['Companies'], [])
-                unique_affiliations = all_matches['Affiliation'].dropna().unique()
-                combined_aff = '; '.join(unique_affiliations)
-                row = {
-                    'Researcher': researcher,
-                    'Affiliation': combined_aff,
-                    'Companies': all_companies,
-                    'Collaborators': sum(all_matches['Collaborators'], []) if 'Collaborators' in all_matches.columns else []
-                }
-            else:
-                row = matches[int(selected_index)]
-            
-            found = show_researcher_network_pyvis_from_row(row, category=category)
-            if found:
-                safe_researcher = researcher.replace(' ', '_').replace(',', '').replace('/', '_').replace('\\', '_').replace('.', '_')
-                safe_aff = str(row['Affiliation'])[:20].replace(' ', '_').replace('/', '_').replace('\\', '_').replace('.', '_')
-                safe_category = category.strip().lower().replace(' ', '_')
-                iframe_url = f"/networks/network_{safe_researcher}_{safe_aff}_{safe_category}.html"
-                connections = show_res_connections(researcher, matches=all_matches, category=category)
-                
-                return Response({
-                    'success': True,
-                    'researcher': researcher,
-                    'iframe_url': iframe_url,
-                    'graph_html': load_graph_html(iframe_url),
-                    'connections': connections,
-                    'matches': matches
-                })
-        
-        # Multiple matches and no selection yet, return options
+
+        # Several people share this name and none is chosen yet: list them.
         return Response({
             'success': False,
             'researcher': researcher,
             'matches': matches,
             'needs_selection': True,
             'category': category,
-            'message': f"Multiple matches found for '{researcher}'. Please select one or combine all."
+            'message': f"{len(matches)} researchers match '{typed}'. Pick one or combine them."
         })
 
 class FundingTableAPI(APIView):

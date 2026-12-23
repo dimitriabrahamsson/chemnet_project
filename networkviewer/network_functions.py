@@ -1,3 +1,4 @@
+import hashlib
 import pandas as pd
 from pyvis.network import Network
 import re
@@ -50,6 +51,7 @@ from chemnet_data_pipeline.classification_updates import classification_category
 from .utils.data_info import record_data_source
 from .utils.author_matching import author_rows, count_author_studies
 from .utils.researcher_names import matching_names, name_readings
+from .utils.researcher_identity import fold as fold_text, institution_keys, split_name as split_person_name
 from .utils.display_case import CaseInsensitiveDict, unify_case
 from .utils.substring_index import casefold_text, count_studies_containing, rows_containing
 from .utils.funder_aliases import (
@@ -1670,24 +1672,45 @@ def get_university_profile(university):
 
 
 def get_researcher_matches(researcher):
-    """Rows of comparing_researchers for ``researcher``, with their collaborators.
+    """People in comparing_researchers who go by ``researcher``, with their collaborators.
 
     ``researcher`` may be typed either way round and without middle initials
     ("Dimitri Abrahamsson", "Vladimir Nikiforov"); see utils/researcher_names.py.
+    Each row is one person (see utils/researcher_identity.py), most studies first.
     """
-    names = _researcher_names_for(researcher)
-    matches = comparing_researchers[comparing_researchers['Researcher'].isin(names)]
-    return with_collaborators(main, matches, is_country=_is_country)
+    names = set(_prefer_whole_given_names(researcher, _researcher_names_for(researcher)))
+    mask = comparing_researchers['Names'].apply(lambda spellings: any(name in names for name in spellings))
+    return with_collaborators(main, comparing_researchers[mask], is_country=_is_country)
 
 
 _RESEARCHERS_BY_FAMILY = None
+
+
+def _prefer_whole_given_names(query, names):
+    """Drop "Wang, Weigang" from a search for "Wang Wei" when "Wang, Wei" exists.
+
+    Typed given names may still be the start of a stored one ("Vladimir"
+    finds "Vladimir A."), but a whole-name match wins over a longer name.
+    """
+    def whole(name, reading):
+        family, typed = reading
+        stored_family, stored = split_person_name(name)
+        typed = [fold_text(part) for part in typed if fold_text(part)]
+        return stored_family == fold_text(family) and all(
+            want == part or len(want) == 1 or len(part) == 1 for want, part in zip(typed, stored)
+        )
+    for reading in name_readings(query):
+        exact = [name for name in names if whole(name, reading)]
+        if exact:
+            return exact
+    return names
 
 
 def _researcher_names_for(query):
     global _RESEARCHERS_BY_FAMILY
     if _RESEARCHERS_BY_FAMILY is None:
         by_family = {}
-        for name in comparing_researchers['Researcher'].dropna().unique():
+        for name in ALL_RESEARCHER_SPELLINGS:
             family = name.split(',', 1)[0].casefold().replace('.', ' ')
             by_family.setdefault(' '.join(family.split()), []).append(name)
         _RESEARCHERS_BY_FAMILY = by_family
@@ -1695,6 +1718,81 @@ def _researcher_names_for(query):
     for family, _ in name_readings(query):
         candidates.extend(_RESEARCHERS_BY_FAMILY.get(family, []))
     return matching_names(query, list(dict.fromkeys(candidates)))
+
+
+def researcher_study_rows(row):
+    """The studies of one researcher row (or a combined row) from ``main``."""
+    positions = row.get('Papers') if hasattr(row, 'get') else None
+    if positions is None or len(positions) == 0:
+        return get_researcher_rows(row['Researcher'])
+    return main.iloc[sorted(set(positions))]
+
+
+def combine_researcher_rows(matches, researcher):
+    """One row standing for every researcher in ``matches`` ("Combine all")."""
+    affiliations = [a for a in dict.fromkeys(matches['Affiliation']) if a]
+    return {
+        'Researcher': researcher,
+        'Affiliation': '; '.join(affiliations),
+        'Companies': sum(matches['Companies'], []),
+        'Collaborators': sum(matches['Collaborators'], []) if 'Collaborators' in matches.columns else [],
+        'Papers': sorted({p for papers in matches['Papers'] for p in papers}),
+        'Names': list(dict.fromkeys(n for names in matches['Names'] for n in names)),
+        'ORCID': '',
+    }
+
+
+def distinct_places(primary, affiliations):
+    """Affiliations other than ``primary`` that name a different institution.
+
+    The same address is often written several ways (postcodes, "ETH Zurich"
+    / "ETH Zürich"); only the first spelling of each place is kept.
+    """
+    def place(text):
+        return institution_keys(text) or frozenset([text.casefold()])
+
+    seen = {place(primary)} if primary else set()
+    others = []
+    for affiliation in affiliations:
+        key = place(affiliation)
+        if affiliation and key not in seen:
+            seen.add(key)
+            others.append(affiliation)
+    return others
+
+
+def researcher_match_summaries(matches):
+    """What the site shows to tell same-named researchers apart, one dict each."""
+    summaries = []
+    for _, row in matches.iterrows():
+        others = distinct_places(row['Affiliation'], row['Affiliations'])
+        summaries.append({
+            'Researcher': row['Researcher'],
+            'Names': list(row['Names']),
+            'ORCID': row['ORCID'] or None,
+            'Affiliation': row['Affiliation'],
+            'OtherAffiliations': others[:3],
+            'OtherAffiliationCount': len(others),
+            'SharedAffiliation': (row['SharedAffiliations'][0] if row['SharedAffiliations'] else None),
+            'StudyCount': int(row['StudyCount']),
+            'FirstYear': None if pd.isna(row['FirstYear']) else int(row['FirstYear']),
+            'LastYear': None if pd.isna(row['LastYear']) else int(row['LastYear']),
+        })
+    return summaries
+
+
+def researcher_graph_filename(row, category):
+    safe_researcher = re.sub(r'[^\w-]+', '_', str(row['Researcher'])).strip('_')
+    safe_category = str(category).strip().lower().replace(' ', '_')
+    return f"network_{safe_researcher}_{researcher_graph_key(row)}_{safe_category}.html"
+
+
+def researcher_graph_key(row):
+    """Short, stable file-name part telling one researcher's graph from another's."""
+    if row.get('ORCID'):
+        return str(row['ORCID'])
+    positions = ','.join(str(p) for p in sorted(set(row.get('Papers') or [])))
+    return hashlib.sha1(positions.encode('utf-8')).hexdigest()[:12]
 
 
 def get_researcher_rows(researcher):
@@ -2414,6 +2512,7 @@ def show_uni_network_pyvis(uni_name, category='Funding Sources', chemical_group=
 
 comparing_researchers = _derived_tables['comparing_researchers']
 comparing_researchers['Companies'] = comparing_researchers['Companies'].apply(canonicalize_classified_funders)
+ALL_RESEARCHER_SPELLINGS = sorted({name for names in comparing_researchers['Names'] for name in names})
 
 chem_per_row = _derived_tables['chem_per_row']
 chem_per_row['company'] = chem_per_row['company'].apply(canonicalize_classified_funders)
@@ -2607,12 +2706,7 @@ def show_chemical_network(chemical, inch='Error', output_file=None, row=None, ma
 
 def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_rows=None, category='Funding Sources'):
     if output_file is None:
-        researcher = row['Researcher']
-        safe_researcher = researcher.replace(' ', '_').replace(',', '').replace('/', '_').replace('\\', '_').replace('.', '_')
-        # Use first 20 chars of affiliation to make filename more unique
-        safe_aff = str(row['Affiliation'])[:20].replace(' ', '_').replace('/', '_').replace('\\', '_').replace('.', '_')
-        safe_category = str(category).strip().lower().replace(' ', '_')
-        output_file = os.path.join(_GRAPH_DIR, f"network_{safe_researcher}_{safe_aff}_{safe_category}.html")
+        output_file = os.path.join(_GRAPH_DIR, researcher_graph_filename(row, category))
     if _graph_output_exists(output_file):
         return True
     category_key = str(category).strip().lower()
@@ -2620,12 +2714,10 @@ def show_researcher_network_pyvis_from_row(row, output_file=None, researcher_row
         data = row.get('Collaborators', [])
     else:
         data = row['Companies']
-    aff = row['Affiliation']
+    aff = row['Affiliation'] or 'Not listed'
     researcher = row['Researcher']
-    if aff == '':
-        aff = 'Not Found'
     if researcher_rows is None:
-        researcher_rows = get_researcher_rows(researcher)
+        researcher_rows = researcher_study_rows(row)
     # Initialize PyVis network
     net = Network(height="600px", width="100%", bgcolor="#ffffff", font_color="black",notebook=True)
     net.barnes_hut()  # for better layout dynamics
@@ -3021,29 +3113,17 @@ def show_res_connections(researcher, matches=None, researcher_rows=None, categor
     if matches.empty:
         print(f"Researcher: '{researcher}' not found.")
         return False
-    if researcher_rows is None:
-        researcher_rows = get_researcher_rows(researcher)
-    
     if len(matches) > 1:
-        all_companies = sum(matches['Companies'], [])
-        all_collaborators = sum(matches['Collaborators'], []) if 'Collaborators' in matches.columns else []
-        unique_affiliations = matches['Affiliation'].dropna().unique()
-        combined_aff = '; '.join(unique_affiliations)
-        row = {
-            'Researcher': researcher,
-            'Affiliation': combined_aff,
-            'Companies': all_companies,
-            'Collaborators': all_collaborators,
-        }
+        row = combine_researcher_rows(matches, researcher)
     else:
         row = matches.iloc[0]
+    if researcher_rows is None:
+        researcher_rows = researcher_study_rows(row)
 
     category_key = 'Collaborators' if str(category).strip().lower() == 'collaborators' else 'Funding Sources'
     collaborator_data = row['Collaborators']
     funding_data = row['Companies']
-    aff = row['Affiliation']
-    if aff == '':
-        aff = 'Not Found'
+    aff = row['Affiliation'] or 'Not listed'
 
     seen_company_keys = set()
     seen_collaborator_keys = set()
