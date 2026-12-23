@@ -140,8 +140,19 @@ def _studies(main, is_country=None):
     return funders, chemicals, authors, affiliations
 
 
+def author_affiliations(main):
+    """Per study, one affiliation entry per author, in author order.
+
+    Unlike ``split_affiliations(..., is_country)``, an author's entry that
+    lists several places ("Univ. A, China; Center B, China") stays whole,
+    so entry i is still author i's. Splitting it moved every later author
+    onto the previous author's address.
+    """
+    return [split_affiliations(value) for value in main['Affiliations']]
+
+
 def _author_affiliation_pairs(authors, affiliations):
-    """Pair authors with affiliations by position, as the old builder did."""
+    """Pair authors with affiliations by position (see ``author_affiliations``)."""
     if len(affiliations) < len(authors):
         affiliations = affiliations + [''] * (len(authors) - len(affiliations))
     return list(zip(authors, affiliations[:len(authors)]))
@@ -225,7 +236,8 @@ def build_comparing_researchers(main, studies=None, is_country=None, orcids=None
     number of studies.
     """
     studies = studies or _studies(main, is_country)
-    funders, _, authors, affiliations = studies
+    funders, _, authors, _ = studies
+    affiliations = author_affiliations(main)
     if orcids is None:
         orcids = load_orcids()
     records = occurrences(main, authors, affiliations, orcids)
@@ -260,7 +272,7 @@ def collaborators(main, researcher, positions, is_country=None, names=()):
     for position in positions:
         row = main.iloc[position]
         study_authors = split_authors(row['Authors'])
-        study_affiliations = split_affiliations(row['Affiliations'], is_country)
+        study_affiliations = split_affiliations(row['Affiliations'])
         if shared_affiliation_block(study_authors, study_affiliations):
             study_affiliations = [''] * len(study_authors)
         for name, affiliation in _author_affiliation_pairs(study_authors, study_affiliations):
@@ -291,12 +303,12 @@ def build_company_assoc(main, studies=None, is_country=None, universities_of=Non
     chems = defaultdict(dict)
     researchers = defaultdict(list)
     researcher_affs = defaultdict(list)
-    for study_funders, (items, _), study_authors, study_affiliations in zip(
-        funders, chemicals, authors, affiliations
+    for study_funders, (items, _), study_authors, study_affiliations, own in zip(
+        funders, chemicals, authors, affiliations, author_affiliations(main)
     ):
         if not study_funders:
             continue
-        pairs = _author_affiliation_pairs(study_authors, study_affiliations)
+        pairs = _author_affiliation_pairs(study_authors, own)
         for funder in study_funders:
             for affiliation in study_affiliations:
                 if affiliation:
