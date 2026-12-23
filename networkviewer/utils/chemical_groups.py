@@ -118,8 +118,17 @@ NON_CHEMICAL_NAMES = frozenset({
 })
 
 
+# Companies named in methods sections ("Monsanto Co., St. Louis").
+NON_CHEMICAL_NAMES |= frozenset({'monsanto co', 'monsanto'})
+
+# Genetically modified crop events ("MON 87427", "NK603", "DAS-40278-9"):
+# names of plant lines, not of chemicals.
+_GM_EVENT = re.compile(r'^(?:mon|das|syn|dp|nk)[\s-]?\d{3,}(?:-\d)?\b')
+
+
 def is_non_chemical(name):
-    return re.sub(r'\s+', ' ', str(name or '').strip()).lower() in NON_CHEMICAL_NAMES
+    text = re.sub(r'\s+', ' ', str(name or '').strip()).lower()
+    return text in NON_CHEMICAL_NAMES or bool(_GM_EVENT.match(text))
 
 
 # --- Hand list --------------------------------------------------------------

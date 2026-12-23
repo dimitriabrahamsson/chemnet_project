@@ -31,6 +31,7 @@ def _any(*patterns):
 # Programmes and institutes whose names could fit several rules below.
 _GOVERNMENT_FIRST = _any(
     r'\bsea grant\b',
+    r'\bcsir\b',
     r'\bstate key (joint )?lab',
     r'\b(national|state|provincial|municipal|ministry|state environmental protection)\b.*\bkey lab',
     r'\bkey laborator(y|ies) of\b',
@@ -102,6 +103,7 @@ _INDUSTRY_NONPROFIT = _any(
     r'\bmanufacturers?\b.*\b(association|institute|council)\b',
     r'\b(association|federation|council|institute|board)\b.*\bmanufacturers?\b',
     r'\b(checkoff|promotion board|growers association|producers association)\b',
+    r'\b(growers|winegrowers|producers|farmers of|pulse growers)\b', r'\binterprofession',
     r'\bamerican petroleum institute\b', r'\bamerican chemistry council\b', r'\bcefic\b',
     r'\belectric power research institute\b', r'\bhealth effects institute\b',
     r'\bwater research foundation\b', r'\bwerf\b', r'\bpetroleum research fund\b',
@@ -123,10 +125,15 @@ _FOUNDATION = _any(
     r'\bfundacio\b', r'\bstiftung\b', r'\bstiftelse', r'\bstichting\b', r'\bsaatio\b', r'\bfonden\b',
     r'\bfondet\b', r'\btrusts?\b', r'\bendowments?\b', r'\bcharit', r'\bphilanthrop', r'\bbequest\b',
     r'\bnadace\b', r'\bfundusz\b',
+    r'\bfundacja\b', r'\balapitvany\b', r'\byayasan\b', r'\bvakfi\b', r'\bnadacia\b', r'\bfondazioni\b',
+    r'\bligue\b', r'\bsociety\b', r'\bsallskap', r'\bselskab\b', r'\bselskap\b', r'\bgesellschaft\b',
 )
 
 _UNIVERSITY = _any(
-    r'univers', r'\bhochschule\b', r'\bhogskola\b', r'\bhogskolen\b', r'\bpolytechn', r'\bpolitecnico\b',
+    r'univers', r'\byliopisto', r'\buniwersytet\b', r'\buniverzit', r'\buniverza\b', r'\begyetem\b',
+    r'\bpolitechnika\b', r'\bulikool\b', r'\bdaigaku\b', r'\binyuvesi\b', r'\bh\u00f8gsk', r'\bhogskulen\b',
+    r'\bakademia (medyczna|wychowania|gornicz|rolnicza|techniczna|ekonomiczna)', r'\bindian institutes? of\b',
+    r'\btecnologico de\b', r'\binstituto tecnologico\b', r'\bhochschule\b', r'\bhogskola\b', r'\bhogskolen\b', r'\bpolytechn', r'\bpolitecnico\b',
     r'\bpolitecnica\b', r'\binstitute of technology\b', r'\btechnische\b', r'\bcollege\b', r'\becole\b',
     r'\bschool of\b', r'\bmedical school\b', r'\bfaculty\b', r'\bescuela\b', r'\bkorkeakoulu\b',
     r'\bteknologian tutkimus\b', r'\bswiss federal institute\b', r'\beth zurich\b', r'\bepfl\b',
@@ -135,7 +142,14 @@ _UNIVERSITY = _any(
 )
 
 _GOVERNMENT = _any(
-    r'\bminist', r'\bdepartment\b', r'\bdepartement\b', r'\bdepartamento\b', r'\bdept\b',
+    r'\bminist', r'\bkementerian\b', r'\bkementrian\b', r'\bbadan\b', r'\bdirektorat', r'\blembaga\b',
+    r'\bhivatal\b', r'\bkormany', r'\bhukume', r'\bkurumu\b', r'\bbaskanlig', r'\btoimikunta\b',
+    r'\bopetushallitus\b', r'\bakademie ved\b', r'\bakademia nauk\b', r'\bakademie der wissenschaften\b',
+    r'\btudomanyos akademia\b', r'\bbilimler akademisi\b', r'\bpadome\b', r'\btaryba\b', r'\boverheid',
+    r'\blandesregierung\b', r'\bregione\b', r'\bjunta de\b', r'\bconsejeria\b', r'\bconselleria\b',
+    r'\bgeneralitat\b', r'\bxunta\b', r'\baxencia\b', r'\bdiputacion\b', r'\bcomunidad (de madrid|autonoma)\b',
+    r'\bforu aldundia\b', r'\beusko jaurlaritza\b', r'\bgoverno\b', r'\bsecretario\b', r'\bconsejo\b',
+    r'\bdepartment\b', r'\bdepartement\b', r'\bdepartamento\b', r'\bdept\b',
     r'\bagenc', r'\bagentur', r'\bagentschap\b', r'\bagentura\b', r'\bagenzia\b', r'\bagence\b',
     r'\bnational\b', r'\bnacional\b', r'\bnationale?\b', r'\bnazionale\b', r'\bnarodow',
     r'\bfederal\b', r'\bbundes', r'\bgovernment\b', r'\bgouvernement\b', r'\bgobierno\b', r'\bregering',

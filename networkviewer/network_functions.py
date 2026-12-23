@@ -51,6 +51,7 @@ from chemnet_data_pipeline.classification import (
 )
 from chemnet_data_pipeline.classification_updates import classification_category
 from .utils.data_info import DATA_SOURCES, record_data_source
+from .utils.text_repair import repair_text
 from .utils.author_matching import author_rows, count_author_studies
 from .utils.researcher_names import matching_names, name_readings
 from .utils.researcher_identity import fold as fold_text, institution_keys, split_name as split_person_name
@@ -285,6 +286,8 @@ main['Journal'] = main['Journal'].fillna(DEFAULT_JOURNAL).map(
 for column in _CASEFOLDED_COLUMNS + _CASED_COLUMNS:
     if column in main.columns:
         main[column] = main[column].fillna('')
+        # Composed accents and undone mojibake first (utils/text_repair.py).
+        main[column] = main[column].map(repair_text)
         if column in _CASEFOLDED_COLUMNS:
             main[column] = main[column].map(normalize_dataframe_string_value)
         else:
