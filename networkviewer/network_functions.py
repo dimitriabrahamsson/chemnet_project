@@ -3413,77 +3413,6 @@ def _normalize_cached_chemical_image(cached_value):
     return None
 
 
-def get_wikipedia_chemical_image_url(chemical_name, include_metadata=False):
-    """Fetch a representative Wikipedia image URL for chemical groups/terms."""
-    if not chemical_name or pd.isna(chemical_name):
-        return None
-
-    term = str(chemical_name).strip()
-    if not term:
-        return None
-
-    headers = {
-        'User-Agent': 'ChemNet Research Tool (no-email@example.com)'
-    }
-
-    def fetch_thumbnail(page_title):
-        encoded_title = str(page_title).replace(' ', '_')
-        url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{encoded_title}"
-        response = requests.get(url, headers=headers, timeout=20)
-        if response.status_code != 200:
-            return None
-        data = response.json()
-        thumbnail = data.get('thumbnail', {})
-        image_url = thumbnail.get('source') if isinstance(thumbnail, dict) else None
-        if not isinstance(image_url, str) or not image_url.strip():
-            return None
-
-        page_title_value = data.get('title')
-        page_description = data.get('description')
-        payload = {
-            'url': image_url.strip(),
-            'image_page_title': page_title_value.strip() if isinstance(page_title_value, str) and page_title_value.strip() else str(page_title).strip(),
-            'image_description': page_description.strip() if isinstance(page_description, str) and page_description.strip() else None,
-        }
-        image_title = payload['image_description'] or payload['image_page_title']
-        if image_title:
-            payload['image_title'] = image_title
-        return payload
-
-    try:
-        # 1) Exact title lookup first.
-        direct_image = fetch_thumbnail(term)
-        if direct_image:
-            return direct_image if include_metadata else direct_image['url']
-
-        # 2) Search fallback to resolve alternate page titles.
-        search_response = requests.get(
-            "https://en.wikipedia.org/w/api.php",
-            params={
-                'action': 'query',
-                'list': 'search',
-                'srsearch': term,
-                'srlimit': 1,
-                'format': 'json',
-            },
-            headers=headers,
-            timeout=20,
-        )
-        if search_response.status_code == 200:
-            payload = search_response.json()
-            matches = payload.get('query', {}).get('search', [])
-            if matches:
-                best_title = matches[0].get('title')
-                if best_title:
-                    fallback_image = fetch_thumbnail(best_title)
-                    if fallback_image:
-                        return fallback_image if include_metadata else fallback_image['url']
-    except Exception as e:
-        print(f"Error fetching Wikipedia chemical image for {chemical_name}: {e}")
-
-    return None
-
-
 def _get_chemical_image(chemical_name, inchikey=None, include_source=False):
     cache_key = _pubchem_cache_key(chemical_name=chemical_name, inchikey=inchikey)
     image_cache = _get_pubchem_image_cache()
@@ -3507,20 +3436,10 @@ def _get_chemical_image(chemical_name, inchikey=None, include_source=False):
         return payload if include_source else payload['url']
 
     cached = _normalize_cached_chemical_image(image_cache.get(cache_key))
+    if cached and cached.get('source') == 'Wikipedia':
+        # The site no longer uses Wikipedia; look the chemical up again.
+        cached = None
     if cached and cached.get('source') != 'Unknown (legacy cache)':
-        if cached.get('source') == 'Wikipedia' and not cached.get('image_title'):
-            wiki_meta = get_wikipedia_chemical_image_url(chemical_name, include_metadata=True)
-            if isinstance(wiki_meta, dict) and wiki_meta.get('url'):
-                refreshed_payload = {
-                    'url': wiki_meta.get('url'),
-                    'source': 'Wikipedia',
-                    'image_title': wiki_meta.get('image_title'),
-                    'image_description': wiki_meta.get('image_description'),
-                    'image_page_title': wiki_meta.get('image_page_title'),
-                }
-                image_cache[cache_key] = refreshed_payload
-                _save_json_cache(_PUBCHEM_IMAGE_CACHE_FILE, image_cache)
-                cached = _normalize_cached_chemical_image(refreshed_payload)
         return cached if include_source else cached['url']
 
     legacy_cached_url = cached.get('url') if cached else None
@@ -3546,17 +3465,6 @@ def _get_chemical_image(chemical_name, inchikey=None, include_source=False):
                 pass
     except Exception as e:
         print(f"Error fetching PubChem data for InChIKey {inchikey}: {e}")
-
-    # Wikipedia fallback for group-level terms (e.g., PFAS/PAHs).
-    wiki_image_info = get_wikipedia_chemical_image_url(chemical_name, include_metadata=True)
-    if isinstance(wiki_image_info, dict) and wiki_image_info.get('url'):
-        return _format_result(
-            wiki_image_info['url'],
-            'Wikipedia',
-            image_title=wiki_image_info.get('image_title'),
-            image_description=wiki_image_info.get('image_description'),
-            image_page_title=wiki_image_info.get('image_page_title'),
-        )
 
     # Final fallback: preserve pre-existing legacy cache if present.
     if legacy_cached_url:
@@ -3603,66 +3511,6 @@ def is_disambiguation_text(text):
     stripped = text.strip()
     return bool(stripped) and len(stripped) < 400 and bool(_DISAMBIGUATION_RE.search(stripped))
 
-
-def get_wikipedia_description_chemical(chemical_name):
-    """Fetch a short Wikipedia summary for a chemical term (e.g., PAHs, PFAS)."""
-    if not chemical_name or pd.isna(chemical_name):
-        return None
-
-    term = str(chemical_name).strip()
-    if not term:
-        return None
-
-    headers = {
-        'User-Agent': 'ChemNet Research Tool (no-email@example.com)'
-    }
-
-    def fetch_summary(page_title):
-        encoded_title = str(page_title).replace(' ', '_')
-        url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{encoded_title}"
-        response = requests.get(url, headers=headers, timeout=20)
-        if response.status_code != 200:
-            return None
-        data = response.json()
-        if data.get('type') == 'disambiguation':
-            return None
-        extract = data.get('extract', '')
-        if not isinstance(extract, str) or not extract.strip() or is_disambiguation_text(extract):
-            return None
-        return extract.strip()
-
-    try:
-        # 1) Exact title lookup first.
-        direct = fetch_summary(term)
-        if direct:
-            return direct
-
-        # 2) Search fallback to handle alternate page titles and abbreviations.
-        search_response = requests.get(
-            "https://en.wikipedia.org/w/api.php",
-            params={
-                'action': 'query',
-                'list': 'search',
-                'srsearch': term,
-                'srlimit': 1,
-                'format': 'json',
-            },
-            headers=headers,
-            timeout=20,
-        )
-        if search_response.status_code == 200:
-            payload = search_response.json()
-            matches = payload.get('query', {}).get('search', [])
-            if matches:
-                best_title = matches[0].get('title')
-                if best_title:
-                    fallback = fetch_summary(best_title)
-                    if fallback:
-                        return fallback
-    except Exception as e:
-        print(f"Error fetching Wikipedia chemical description for {chemical_name}: {e}")
-
-    return None
 
 def _normalize_cached_chemical_description(cached_value):
     text = cached_value.get('description') if isinstance(cached_value, dict) else cached_value
@@ -4168,6 +4016,8 @@ def get_pubchem_description(chemical_name, inchikey=None, include_source=False):
         return payload if include_source else payload['description']
 
     cached_description = _normalize_cached_chemical_description(desc_cache.get(cache_key))
+    if cached_description and cached_description.get('source') == 'Wikipedia':
+        cached_description = None  # Wikipedia is no longer used for chemicals.
     legacy_cached_description = None
     structured_cached_fallback = None
     if cached_description:
@@ -4336,16 +4186,10 @@ def get_pubchem_description(chemical_name, inchikey=None, include_source=False):
                 if description_parts:
                     description = " | ".join(description_parts)
                     proxy_names = get_pubchem_proxy_names(cid=compound.cid, max_names=12)
-                    wiki_description = get_wikipedia_description_chemical(chemical_name)
-                    if wiki_description:
-                        return _format_result(wiki_description, 'Wikipedia')
                     return _format_result(description, 'PubChem', proxy_names=proxy_names, compound_obj=full_record)
                 else:
                     description = f"PubChem CID: {compound.cid}"
                     proxy_names = get_pubchem_proxy_names(cid=compound.cid, max_names=12)
-                    wiki_description = get_wikipedia_description_chemical(chemical_name)
-                    if wiki_description:
-                        return _format_result(wiki_description, 'Wikipedia')
                     return _format_result(description, 'PubChem', proxy_names=proxy_names, compound_obj=full_record)
                     
             except Exception as e:
@@ -4356,22 +4200,13 @@ def get_pubchem_description(chemical_name, inchikey=None, include_source=False):
                     if hasattr(full_record, 'molecular_formula') and full_record.molecular_formula:
                         description = f"Molecular Formula: {full_record.molecular_formula}"
                         proxy_names = get_pubchem_proxy_names(cid=compound.cid, max_names=12)
-                        wiki_description = get_wikipedia_description_chemical(chemical_name)
-                        if wiki_description:
-                            return _format_result(wiki_description, 'Wikipedia')
                         return _format_result(description, 'PubChem', proxy_names=proxy_names, compound_obj=full_record)
                     description = f"PubChem CID: {compound.cid}"
                     proxy_names = get_pubchem_proxy_names(cid=compound.cid, max_names=12)
-                    wiki_description = get_wikipedia_description_chemical(chemical_name)
-                    if wiki_description:
-                        return _format_result(wiki_description, 'Wikipedia')
                     return _format_result(description, 'PubChem', proxy_names=proxy_names, compound_obj=full_record)
                 except:
                     description = f"PubChem CID: {compound.cid}"
                     proxy_names = get_pubchem_proxy_names(cid=compound.cid, max_names=12)
-                    wiki_description = get_wikipedia_description_chemical(chemical_name)
-                    if wiki_description:
-                        return _format_result(wiki_description, 'Wikipedia')
                     return _format_result(description, 'PubChem', proxy_names=proxy_names)
                 
     except Exception as e:
@@ -4388,9 +4223,6 @@ def get_pubchem_description(chemical_name, inchikey=None, include_source=False):
     if cached_description:
         return cached_description if include_source else cached_description['description']
 
-    wiki_description = get_wikipedia_description_chemical(chemical_name)
-    if wiki_description:
-        return _format_result(wiki_description, 'Wikipedia')
 
     return None
 def get_wikipedia_description_fundingsource(funding_source):

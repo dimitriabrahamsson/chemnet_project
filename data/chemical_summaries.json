@@ -1,0 +1,1301 @@
+{
+  "about": "Chemical summaries written for the Chemical Funding Atlas. Each cites its sources; 'auto' sources link to the chemical's own PubChem and CompTox records.",
+  "summaries": [
+    {
+      "name": "Carbon dioxide",
+      "inchikeys": [
+        "CURLTUGMZLYLDI-UHFFFAOYSA-N"
+      ],
+      "summary": "A colourless gas released by burning fossil fuels and biomass, by cement making and by respiration. It is the main long-lived greenhouse gas driving climate change, and as it dissolves in seawater it makes the oceans more acidic. Studies cover emissions, capture and storage, and its conversion into fuels and chemicals.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA greenhouse gas overview",
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Mercury",
+      "inchikeys": [
+        "QSHDDOUJBYECFT-UHFFFAOYSA-N"
+      ],
+      "summary": "A metal that is liquid at room temperature. It is released by coal burning, small-scale gold mining, metal smelting and chlor-alkali plants, travels long distances in the atmosphere and is converted in water and sediments to methylmercury, which builds up in fish. The Minamata Convention (2013) restricts its mining, use and emissions, and the US regulates it in drinking water.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "Minamata Convention",
+          "url": "https://minamataconvention.org/en/documents/minamata-convention-mercury-text-and-annexes"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Methylmercury",
+      "inchikeys": [
+        "JJWSNOOGIUMOEE-UHFFFAOYSA-N"
+      ],
+      "summary": "The organic form of mercury that microbes make from inorganic mercury in wetlands, sediments and the ocean. It accumulates up food chains, so large predatory fish carry the highest levels, and eating fish is the main way people are exposed. It harms the developing nervous system; industrial discharges of it caused Minamata disease in Japan in the 1950s.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "Minamata Convention",
+          "url": "https://minamataconvention.org/en/documents/minamata-convention-mercury-text-and-annexes"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Nitrate",
+      "inchikeys": [
+        "NHNBFGGVMKEFGY-UHFFFAOYSA-N"
+      ],
+      "summary": "An ion of nitrogen and oxygen (NO3-) and the main form of nitrogen in fertilisers, manure and treated wastewater. Runoff carries it into rivers, lakes and groundwater, where it feeds algal blooms and low-oxygen dead zones. In drinking water it can cause methaemoglobinaemia (\"blue baby syndrome\") in infants, and the US limit is 10 mg/L as nitrogen.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Nitrite",
+      "inchikeys": [
+        "IOVCWXUNBOPUCH-UHFFFAOYSA-M"
+      ],
+      "summary": "An ion of nitrogen and oxygen (NO2-) formed when bacteria convert ammonium to nitrate or nitrate to nitrogen gas. It is used to cure meat and is more toxic than nitrate; the US drinking water limit is 1 mg/L as nitrogen. Environmental studies follow it through nitrogen cycling in soils, water and treatment plants.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Copper",
+      "inchikeys": [
+        "RYGMFSIKBFXOCR-UHFFFAOYSA-N",
+        "JPVYNHNXODAKFH-UHFFFAOYSA-N"
+      ],
+      "summary": "A metal used in electrical wiring, plumbing, alloys, antifouling paints, wood preservatives and fungicides. It is an essential nutrient but toxic to aquatic life at low concentrations. Mining, corroding pipes, brake wear and agricultural sprays release it, and US water systems must act when tap water exceeds 1.3 mg/L.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Ozone",
+      "inchikeys": [
+        "CBENFWSGALASAD-UHFFFAOYSA-N"
+      ],
+      "summary": "A reactive gas made of three oxygen atoms. High in the stratosphere it shields the Earth from ultraviolet light; at ground level it forms when sunlight drives reactions between nitrogen oxides and volatile organic compounds from vehicles and industry, and it is a main part of smog that harms the lungs and crops. It is also used to disinfect water and treat wastewater. The US sets an air quality standard for it.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA air quality standards",
+          "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Sulfate",
+      "inchikeys": [
+        "QAOWNCQODCNURD-UHFFFAOYSA-L"
+      ],
+      "summary": "An ion of sulfur and oxygen (SO4 2-) found in natural waters, fertilisers and mine drainage. In the air, sulfate particles form from sulfur dioxide emitted by burning coal and oil; they make up much of fine particulate pollution and acid rain and they cool the climate by reflecting sunlight.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA air quality standards",
+          "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Methane",
+      "inchikeys": [
+        "VNWKTOKETHGBQD-UHFFFAOYSA-N"
+      ],
+      "summary": "The simplest hydrocarbon and the main component of natural gas. It is emitted by oil and gas production and pipelines, livestock, landfills, rice paddies and wetlands. It is a much stronger greenhouse gas than carbon dioxide over the short term, so studies measure leaks from oil and gas operations and other sources.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA greenhouse gas overview",
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Iron",
+      "inchikeys": [
+        "CWYNVVGOOAEACU-UHFFFAOYSA-N",
+        "VTLYFUHAOXGGBS-UHFFFAOYSA-N"
+      ],
+      "summary": "A metal that is abundant in soils and rocks. In water it is found as dissolved iron(II), stable without oxygen, and as iron(III), which forms rust-coloured oxides. These forms control how many contaminants such as arsenic and phosphate move in soils and sediments. Iron is also used to treat water, for example zero-valent iron to break down chlorinated solvents.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Arsenic",
+      "inchikeys": [
+        "RQNWIZPPADIBDY-UHFFFAOYSA-N",
+        "OWTFKEBRIAXSMO-UHFFFAOYSA-N",
+        "DJHGAFSJWGLOIV-UHFFFAOYSA-K"
+      ],
+      "summary": "A metalloid found naturally in rocks and released by mining, smelting, coal burning and past use in pesticides and wood preservatives. In water it occurs mainly as arsenite and arsenate. Groundwater with natural arsenic exposes many millions of people, notably in Bangladesh and India, and long-term exposure causes cancers and skin lesions. The WHO guideline and the US limit for drinking water are both 10 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "WHO fact sheet: arsenic",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/arsenic"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Ammonia",
+      "inchikeys": [
+        "QGZKDVFQNNGYKY-UHFFFAOYSA-N",
+        "QGZKDVFQNNGYKY-UHFFFAOYSA-O"
+      ],
+      "summary": "A gas of nitrogen and hydrogen (NH3) made industrially for fertilisers; in water much of it is present as ammonium (NH4+). Most emissions come from manure and fertilised fields. In the air it forms fine particles with sulfuric and nitric acids, and in rivers it is toxic to fish. Wastewater plants remove it by nitrification.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Zinc",
+      "inchikeys": [
+        "HCHKCACWOHOZIP-UHFFFAOYSA-N",
+        "PTFCDOFLOPIGGS-UHFFFAOYSA-N"
+      ],
+      "summary": "A metal used to galvanise steel, in alloys such as brass, batteries, tyres (as zinc oxide) and sunscreens. It is an essential nutrient but toxic to aquatic life at higher levels. Mining, tyre wear and runoff from galvanised roofs are common sources in the environment.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Quartz",
+      "inchikeys": [
+        "VYPSYNLAJGMNEJ-UHFFFAOYSA-N"
+      ],
+      "summary": "Crystalline silicon dioxide (silica), one of the most common minerals in rocks, sand and soil. It is used in glass, concrete and electronics. Breathing fine crystalline silica dust from mining, sandblasting, construction and hydraulic fracturing sand causes silicosis and lung cancer. Environmental studies also use quartz as a model mineral surface.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft",
+      "structure": "mineral"
+    },
+    {
+      "name": "Hydrogen peroxide",
+      "inchikeys": [
+        "MHAJPDPJQMAIIY-UHFFFAOYSA-N"
+      ],
+      "summary": "An oxidising liquid (H2O2) used to bleach pulp and paper and textiles, to disinfect and to treat water. Combined with ultraviolet light, ozone or iron it produces hydroxyl radicals that destroy organic contaminants, so many studies use it in advanced oxidation treatment. It also forms naturally in sunlit water and in the atmosphere.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Titanium dioxide",
+      "inchikeys": [
+        "GWEVSGVZZGPLCZ-UHFFFAOYSA-N"
+      ],
+      "summary": "A white mineral oxide (TiO2) used as a pigment in paints, plastics, paper, cosmetics and food, and in sunscreens. It is one of the most produced engineered nanomaterials, and under ultraviolet light it acts as a photocatalyst that breaks down pollutants. Studies look at its use in treatment and at the release and effects of its nanoparticles.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Phosphate",
+      "inchikeys": [
+        "NBIIXXVUZAFLBC-UHFFFAOYSA-K"
+      ],
+      "summary": "The form in which phosphorus occurs in fertilisers, detergents, manure and wastewater. Small increases in lakes and rivers feed algal blooms and eutrophication, so wastewater plants remove it and many studies trace it from farms to water. Phosphate rock is mined, and recovering phosphorus from waste is a research topic.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Cadmium",
+      "inchikeys": [
+        "BDOSMKKIYDKNTQ-UHFFFAOYSA-N"
+      ],
+      "summary": "A toxic metal released by zinc and lead smelting, burning coal and waste, phosphate fertilisers, and nickel-cadmium batteries. It builds up in the kidneys and bones; contamination of rice fields from mining caused itai-itai disease in Japan. People are exposed mainly through food and tobacco smoke, and the US drinking water limit is 5 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Lead",
+      "inchikeys": [
+        "WABPQHHGFIMREM-UHFFFAOYSA-N",
+        "RVPVRDXYQKGNMQ-UHFFFAOYSA-N"
+      ],
+      "summary": "A toxic metal once widely used in petrol, paint and water pipes, and still used in batteries. It harms the developing brain, and the WHO says no level of exposure is known to be safe. Remaining sources include old paint, lead service lines, contaminated soil, smelters and aviation fuel. The US regulates it in air and drinking water.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "WHO fact sheet: lead",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health"
+        },
+        {
+          "label": "EPA air quality standards",
+          "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Silver",
+      "inchikeys": [
+        "BQCADISMDOOEFD-UHFFFAOYSA-N",
+        "FOIXSVOLVBLSDH-UHFFFAOYSA-N"
+      ],
+      "summary": "A precious metal used in electronics, jewellery, photography and solar panels. Silver ions and silver nanoparticles kill bacteria, so they are added to textiles, wound dressings and consumer products; studies follow how these release silver into wastewater and how it affects aquatic life.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Sulfur dioxide",
+      "inchikeys": [
+        "RAHZWNYVWXNFOC-UHFFFAOYSA-N"
+      ],
+      "summary": "A pungent gas (SO2) produced mainly by burning coal and oil in power plants and industry, by metal smelting, by ships and by volcanoes. It irritates the lungs and forms sulfate particles and acid rain. It is one of the US criteria air pollutants.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA air quality standards",
+          "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Manganese",
+      "inchikeys": [
+        "PWHULOQIROXLJO-UHFFFAOYSA-N",
+        "WAEMQWOKJMHJLA-UHFFFAOYSA-N"
+      ],
+      "summary": "A metal used mostly in steel making and in batteries. It is an essential nutrient, but high exposure, from welding fumes, mining or drinking water, affects the nervous system. In soils and water its oxides take part in many reactions that oxidise or bind other contaminants.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Aluminium",
+      "inchikeys": [
+        "XAGFODPZIPBFFR-UHFFFAOYSA-N"
+      ],
+      "summary": "The most abundant metal in the Earth's crust, used in packaging, vehicles and construction. Aluminium salts are used to treat drinking water. Acid rain and acid mine drainage release dissolved aluminium from soils, which is toxic to fish and trees.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "PFOS (perfluorooctanesulfonic acid)",
+      "inchikeys": [
+        "YFSUTJLHUFNCNZ-UHFFFAOYSA-N",
+        "YFSUTJLHUFNCNZ-UHFFFAOYSA-M"
+      ],
+      "summary": "A fully fluorinated eight-carbon PFAS, made for decades for stain and water repellents and firefighting foams. It does not break down in the environment, accumulates in people and wildlife, and is linked to effects on the immune system, liver and development. In 2024 the US EPA set a drinking water limit of 4 parts per trillion.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA PFAS drinking water rule (2024)",
+          "url": "https://www.federalregister.gov/documents/2024/04/26/2024-07773/pfas-national-primary-drinking-water-regulation"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "PFOA (perfluorooctanoic acid)",
+      "inchikeys": [
+        "SNGREZUHAYWORS-UHFFFAOYSA-N",
+        "SNGREZUHAYWORS-UHFFFAOYSA-M"
+      ],
+      "summary": "A fully fluorinated eight-carbon PFAS that was used to make non-stick and stain-resistant fluoropolymers such as PTFE (Teflon). It persists in the environment, is found in the blood of nearly everyone tested, and is linked to kidney and testicular cancer and other effects. In 2024 the US EPA set a drinking water limit of 4 parts per trillion.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA PFAS drinking water rule (2024)",
+          "url": "https://www.federalregister.gov/documents/2024/04/26/2024-07773/pfas-national-primary-drinking-water-regulation"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Nickel",
+      "inchikeys": [
+        "PXHVJJICTQNCMI-UHFFFAOYSA-N"
+      ],
+      "summary": "A metal used in stainless steel, alloys, plating and batteries, including those of electric vehicles. Mining, smelting and burning oil release it. It is a common cause of skin allergy, and some nickel compounds cause cancer when inhaled.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Carbon monoxide",
+      "inchikeys": [
+        "UGFAIRIUMAVXCW-UHFFFAOYSA-N"
+      ],
+      "summary": "A colourless, odourless gas (CO) formed by incomplete burning of fuels, mostly from vehicles, heating, wildfires and industry. It binds to haemoglobin and reduces the oxygen the blood can carry. It is one of the US criteria air pollutants, and it is also studied as a feedstock made from carbon dioxide.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA air quality standards",
+          "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Goethite",
+      "inchikeys": [
+        "AEIXRCIKZIZYPM-UHFFFAOYSA-M"
+      ],
+      "summary": "An iron oxyhydroxide mineral (alpha-FeOOH) common in soils and sediments, where it gives a yellow-brown colour. Its surfaces bind arsenic, phosphate, metals and organic matter, so it controls how these move in the environment and is used in laboratory sorption studies.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft",
+      "structure": "mineral"
+    },
+    {
+      "name": "Chloride",
+      "inchikeys": [
+        "VEXZGXHMUGYJMC-UHFFFAOYSA-M"
+      ],
+      "summary": "The ion of chlorine (Cl-) found in seawater, road salt, fertilisers and wastewater. Road salting has raised chloride in many rivers and lakes, where it harms freshwater life and can make water corrode pipes and release lead.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Chromium",
+      "inchikeys": [
+        "VYZAMTAEIAYCRO-UHFFFAOYSA-N",
+        "BFGKITSFLPAWGI-UHFFFAOYSA-N"
+      ],
+      "summary": "A metal used in stainless steel, chrome plating, leather tanning and pigments. In the environment it occurs mainly as trivalent chromium, an essential nutrient of low toxicity, and as hexavalent chromium, which is toxic and causes cancer. The US limit for total chromium in drinking water is 0.1 mg/L.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Hexavalent chromium (chromium(VI))",
+      "inchikeys": [
+        "JOPOVCBBYLSVDA-UHFFFAOYSA-N"
+      ],
+      "summary": "The oxidised form of chromium, released by chrome plating, stainless steel welding, leather tanning, pigment making and cooling towers. It dissolves readily and moves in groundwater, and it causes lung cancer when inhaled. Studies look at how to reduce it to the less toxic trivalent form.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Sodium chloride",
+      "inchikeys": [
+        "FAPWRFPIFSIZLT-UHFFFAOYSA-M"
+      ],
+      "summary": "Common salt (NaCl). Besides food use, it is spread on roads in winter and is the main salt in seawater and brines from desalination and oil and gas production. Environmental studies follow the salinisation of freshwater and soils.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Carbonate",
+      "inchikeys": [
+        "BVKZGUZCCUSVTD-UHFFFAOYSA-L",
+        "BVKZGUZCCUSVTD-UHFFFAOYSA-M"
+      ],
+      "summary": "Carbonate (CO3 2-) and bicarbonate (HCO3-) ions form when carbon dioxide dissolves in water, and they set the pH and buffering capacity of natural waters. As oceans absorb more carbon dioxide, carbonate falls, which makes it harder for corals and shellfish to build shells.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA greenhouse gas overview",
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Sulfide",
+      "inchikeys": [
+        "UCKMPCXJQFINFW-UHFFFAOYSA-N"
+      ],
+      "summary": "Sulfur in its reduced form, produced by bacteria that use sulfate in places without oxygen such as sediments, sewers and wetlands. Hydrogen sulfide gas is toxic and smells of rotten eggs. Sulfide binds many metals as insoluble sulfides, which controls their movement in sediments.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Uranium",
+      "inchikeys": [
+        "JFALSRSLKYAFGM-UHFFFAOYSA-N"
+      ],
+      "summary": "A radioactive heavy metal mined as fuel for nuclear power and weapons. Mining and milling waste and natural deposits put it into groundwater, where its chemical toxicity to the kidneys is the main concern. The US limit in drinking water is 30 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Ethanol",
+      "inchikeys": [
+        "LFQSCWFLJHTTHZ-UHFFFAOYSA-N"
+      ],
+      "summary": "An alcohol made mostly by fermenting corn and sugarcane and blended into petrol as a fuel. It is also a solvent and the alcohol in drinks. Studies look at biofuel production and its greenhouse gas balance, and at how ethanol in fuel spills affects the breakdown of benzene and other petrol compounds.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Nitrous oxide",
+      "inchikeys": [
+        "GQPLMRYTRLFLPF-UHFFFAOYSA-N"
+      ],
+      "summary": "A gas (N2O) released mainly by microbes in fertilised soils and manure, and by some industrial processes and wastewater treatment. It is a long-lived greenhouse gas, about 270 times stronger than carbon dioxide over 100 years, and it also depletes the ozone layer.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA greenhouse gas overview",
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Benzene",
+      "inchikeys": [
+        "UHOVQNZJYSORNB-UHFFFAOYSA-N"
+      ],
+      "summary": "A ring-shaped hydrocarbon in crude oil and petrol, and a starting material for plastics, resins and nylon. Vehicle exhaust, refineries, petrochemical plants, fuel spills and cigarette smoke release it. It causes leukaemia, and the US drinking water limit is 5 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Bromide",
+      "inchikeys": [
+        "CPELXLSAUQHCOX-UHFFFAOYSA-M"
+      ],
+      "summary": "The ion of bromine (Br-), found in seawater and brines and released by coal-fired power plants, oil and gas wastewater and some flame retardants. When water containing bromide is disinfected, it forms brominated by-products and bromate, which are more toxic than their chlorinated counterparts.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Toluene",
+      "inchikeys": [
+        "YXFVVABEGXRONW-UHFFFAOYSA-N"
+      ],
+      "summary": "A hydrocarbon in petrol and a widely used industrial solvent in paints, glues and inks. It evaporates readily, so most releases go to the air, where it contributes to ozone formation. High exposure affects the nervous system, and the US drinking water limit is 1 mg/L.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Selenium",
+      "inchikeys": [
+        "BUGBHKTXTAQXES-UHFFFAOYSA-N"
+      ],
+      "summary": "An element that is essential in small amounts but toxic at higher levels, with a narrow margin between the two. Coal combustion, mining and irrigation drainage from selenium-rich soils release it, and it builds up in aquatic food chains and harms fish and birds. The US drinking water limit is 50 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Bisphenol A (BPA)",
+      "inchikeys": [
+        "IISBACLAFKSPIT-UHFFFAOYSA-N"
+      ],
+      "summary": "An industrial chemical used to make polycarbonate plastics and epoxy resins, including can linings and thermal receipt paper. It mimics the hormone oestrogen, and it is found in the urine of most people tested. The European Union banned its use in food contact materials from January 2025.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EU ban on BPA in food contact materials",
+          "url": "https://trade.ec.europa.eu/access-to-markets/en/content/eu-prohibition-use-and-trade-bisphenol-20-january-2025"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Phenol",
+      "inchikeys": [
+        "ISWSIDIOOBJBQZ-UHFFFAOYSA-N"
+      ],
+      "summary": "An aromatic alcohol made from benzene and used to produce bisphenol A, phenolic resins and nylon. It is released by refineries, coke ovens and chemical plants and forms when wood and other materials burn. Many studies use it as a model pollutant for treatment methods.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Trichloroethylene (TCE)",
+      "inchikeys": [
+        "XSTXAVWGXDQKEL-UHFFFAOYSA-N"
+      ],
+      "summary": "A chlorinated solvent used to degrease metal parts and to make refrigerants. Spills and disposal have contaminated groundwater at many industrial and military sites, and its vapours can enter buildings. It causes kidney cancer. The US drinking water limit is 5 micrograms per litre, and in December 2024 the EPA banned most of its uses under the Toxic Substances Control Act; in 2025 it postponed some of the deadlines.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        },
+        {
+          "label": "EPA TSCA rule on TCE (2024)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-17/html/2024-29274.htm"
+        },
+        {
+          "label": "EPA notice delaying parts of the TCE rule (2025)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-17/html/2025-17948.htm"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Calcite",
+      "inchikeys": [
+        "VTYYLEPIZMXCLO-UHFFFAOYSA-L"
+      ],
+      "summary": "The most common form of calcium carbonate (CaCO3), the mineral of limestone, chalk and marble and of many shells. It buffers the pH of soils and waters, takes up metals such as cadmium into its structure, and forms scale in pipes.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA greenhouse gas overview",
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
+        }
+      ],
+      "batch": 1,
+      "review": "draft",
+      "structure": "mineral"
+    },
+    {
+      "name": "Phenanthrene",
+      "inchikeys": [
+        "YNPNZTXNASCQKK-UHFFFAOYSA-N"
+      ],
+      "summary": "A polycyclic aromatic hydrocarbon (PAH) with three fused benzene rings. It forms when coal, oil, wood and tobacco burn and is found in crude oil, creosote and coal tar. Because it is common and easy to measure, it is often used as a model PAH in studies of sorption and breakdown.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Hematite",
+      "inchikeys": [
+        "LIKBJVNGSGBSGK-UHFFFAOYSA-N"
+      ],
+      "summary": "An iron oxide mineral (alpha-Fe2O3), the main ore of iron and the red colour of many soils and rocks. Like other iron oxides it binds metals, arsenic and phosphate, and it is studied as a photocatalyst.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft",
+      "structure": "mineral"
+    },
+    {
+      "name": "Formaldehyde",
+      "inchikeys": [
+        "WSFSSNUMVMOOMR-UHFFFAOYSA-N"
+      ],
+      "summary": "A simple, reactive aldehyde gas used to make resins for pressed-wood products, insulation, textiles and many other materials. It is released indoors from these products and outdoors by combustion, and it also forms in the air from other pollutants. It irritates the eyes and airways and causes nasopharyngeal cancer.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "2,3,7,8-TCDD (dioxin)",
+      "inchikeys": [
+        "HGUFODBRKLSHSI-UHFFFAOYSA-N"
+      ],
+      "summary": "The most toxic member of the chlorinated dioxins. It was never made on purpose: it forms as an unwanted by-product of waste burning, chlorine bleaching of pulp and the manufacture of some chlorinated chemicals, and it contaminated the herbicide Agent Orange and the 1976 Seveso release in Italy. It persists and builds up in fatty foods, and dioxins are among the original pollutants of the Stockholm Convention.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "Stockholm Convention, initial POPs",
+          "url": "https://chm.pops.int/TheConvention/ThePOPs/The12InitialPOPs"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "17-beta-Estradiol",
+      "inchikeys": [
+        "VOXZDWNPVJITMN-ZBRFXRBCSA-N"
+      ],
+      "summary": "The main natural oestrogen hormone in humans and animals; a related synthetic form is used in contraceptives. It reaches rivers in treated wastewater and runoff from livestock farms, and very low concentrations can feminise male fish.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Methanol",
+      "inchikeys": [
+        "OKKJLVBELUTLKV-UHFFFAOYSA-N"
+      ],
+      "summary": "The simplest alcohol, made mostly from natural gas and coal. It is used to make formaldehyde, acetic acid and plastics, as a solvent and as a fuel, and it is studied as a product of carbon dioxide conversion. Drinking it causes blindness and death.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Naphthalene",
+      "inchikeys": [
+        "UFWIBTONFRDIAS-UHFFFAOYSA-N"
+      ],
+      "summary": "The simplest polycyclic aromatic hydrocarbon (PAH), with two fused benzene rings. It comes from coal tar and crude oil, is used to make dyes and plastics and was used in mothballs. It is released by burning fuels and tobacco and is one of the most common PAHs in air and groundwater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    },
+    {
+      "name": "Nitrogen dioxide",
+      "inchikeys": [
+        "JCXJVPUVTGWSNB-UHFFFAOYSA-N"
+      ],
+      "summary": "A reddish-brown gas (NO2) formed when fuels burn at high temperature, mostly from vehicles, power plants and industry. It irritates the airways and worsens asthma, and it drives the formation of ground-level ozone and fine particles. It is one of the US criteria air pollutants.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA air quality standards",
+          "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table"
+        }
+      ],
+      "batch": 1,
+      "review": "draft"
+    }
+  ]
+}

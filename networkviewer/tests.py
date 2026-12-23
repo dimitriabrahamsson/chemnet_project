@@ -1,3 +1,4 @@
+import json
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -1210,3 +1211,101 @@ class FunderSearchTests(TestCase):
         self.assertNotIn('Natural Science Foundation of Ningbo', suggestions)
         suggestions = suggest_funders('BASF Corp', self.lookup, self.counts)
         self.assertEqual(suggestions, ['BASF'])
+
+
+class ChemicalProfileTests(TestCase):
+    """Facts panel and own summaries for chemicals (no Wikipedia)."""
+
+    def setUp(self):
+        from networkviewer.utils import chemical_profiles as cp
+        self.cp = cp
+        cp.reset_cache()
+        cp._identifiers = {
+            'IISBACLAFKSPIT-UHFFFAOYSA-N': {
+                'cid': 6623, 'formula': 'C15H16O2', 'molecular_weight': 228.29,
+                'smiles': 'CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O', 'cas': '80-05-7',
+                'dtxsid': 'DTXSID7020182',
+            },
+            'QSHDDOUJBYECFT-UHFFFAOYSA-N': {'cid': 23931, 'formula': 'Hg', 'smiles': '[Hg]', 'cas': '7439-97-6'},
+            'CBENFWSGALASAD-UHFFFAOYSA-N': {'cid': 24823, 'formula': 'O3', 'smiles': '[O-][O+]=O'},
+            'VYPSYNLAJGMNEJ-UHFFFAOYSA-N': {'cid': 24261, 'formula': 'O2Si', 'smiles': 'O=[Si]=O', 'cas': '7631-86-9'},
+            'NAPHTHENICXXXXX-UHFFFAOYSA-N': {'cid': 1, 'formula': 'C10H18O2', 'smiles': 'CCC1CCC(C1)CCC(=O)O'},
+        }
+        cp._runtime_cache = {}
+        cp._summaries = cp.load_summaries()
+
+    def tearDown(self):
+        self.cp.reset_cache()
+
+    def test_molecule_gets_smiles_facts_and_record_links(self):
+        p = self.cp.chemical_profile('Bisphenol a', 'IISBACLAFKSPIT-UHFFFAOYSA-N', allow_network=False)
+        self.assertEqual(p['structure'], 'molecule')
+        self.assertTrue(p['smiles'])
+        self.assertEqual(p['cas'], '80-05-7')
+        urls = [link['url'] for link in p['links']]
+        self.assertIn('https://pubchem.ncbi.nlm.nih.gov/compound/6623', urls)
+        self.assertIn('https://comptox.epa.gov/dashboard/chemical/details/DTXSID7020182', urls)
+        # Written summary, with its 'auto' sources resolved to these records.
+        self.assertTrue(p['summary'])
+        self.assertNotIn('wikipedia', json.dumps(p).lower())
+        source_urls = [s['url'] for s in p['summary_sources']]
+        self.assertIn('https://pubchem.ncbi.nlm.nih.gov/compound/6623', source_urls)
+
+    def test_mixture_shows_no_single_structure_or_identifiers(self):
+        p = self.cp.chemical_profile('Naphthenic acids', 'NAPHTHENICXXXXX-UHFFFAOYSA-N', allow_network=False)
+        self.assertEqual(p['structure'], 'mixture')
+        self.assertIsNone(p['smiles'])
+        self.assertIsNone(p['formula'])
+        self.assertTrue(p['structure_note'])
+
+    def test_group_words_and_polymers(self):
+        self.assertEqual(self.cp.name_structure_kind('Aldehydes'), 'group')
+        self.assertEqual(self.cp.name_structure_kind('Estrogens'), 'group')
+        self.assertEqual(self.cp.name_structure_kind('Polystyrene'), 'polymer')
+        self.assertEqual(self.cp.name_structure_kind('Microplastics'), 'polymer')
+        self.assertIsNone(self.cp.name_structure_kind('Benzene'))
+
+    def test_mineral_keeps_facts_but_is_not_drawn(self):
+        p = self.cp.chemical_profile('Quartz', 'VYPSYNLAJGMNEJ-UHFFFAOYSA-N', allow_network=False)
+        self.assertEqual(p['structure'], 'mineral')
+        self.assertIsNone(p['smiles'])
+        self.assertEqual(p['formula'], 'O2Si')
+
+    def test_elements_are_formula_small_nonmetal_molecules_are_drawn(self):
+        hg = self.cp.chemical_profile('Mercury', 'QSHDDOUJBYECFT-UHFFFAOYSA-N', allow_network=False)
+        self.assertEqual(hg['structure'], 'formula')
+        self.assertIsNone(hg['smiles'])
+        o3 = self.cp.chemical_profile('Ozone', 'CBENFWSGALASAD-UHFFFAOYSA-N', allow_network=False)
+        self.assertEqual(o3['structure'], 'molecule')
+
+    def test_cas_and_dtxsid_picked_from_synonyms(self):
+        syn = ['bisphenol A', '80-05-7', '80-05-8', 'DTXSID7020182']
+        self.assertEqual(self.cp.pick_cas(syn), '80-05-7')
+        self.assertIsNone(self.cp.pick_cas(['80-05-8']))  # wrong check digit
+        self.assertEqual(self.cp.pick_dtxsid(syn), 'DTXSID7020182')
+
+    def test_unknown_key_without_network_gives_search_links(self):
+        p = self.cp.chemical_profile('Something', 'ZZZZZZZZZZZZZZ-UHFFFAOYSA-N', allow_network=False)
+        self.assertIsNone(p['cid'])
+        self.assertTrue(any('pubchem' in link['url'] for link in p['links']))
+        self.assertEqual(p['summary_sources'], [])
+
+
+class ChemicalSummariesFileTests(TestCase):
+    def test_every_summary_is_sourced_and_keys_are_unique(self):
+        from networkviewer.utils.chemical_profiles import SUMMARIES_FILE
+        with open(SUMMARIES_FILE, encoding='utf-8') as f:
+            data = json.load(f)
+        seen = set()
+        for entry in data['summaries']:
+            self.assertTrue(entry['summary'].strip(), entry['name'])
+            self.assertNotIn('wikipedia', entry['summary'].lower())
+            urls = [s.get('url') for s in entry['sources'] if s.get('url')]
+            self.assertTrue(urls, f"{entry['name']} needs at least one source besides PubChem/CompTox")
+            for url in urls:
+                self.assertTrue(url.startswith('https://'), url)
+                self.assertNotIn('wikipedia.org', url)
+            for key in entry['inchikeys']:
+                self.assertRegex(key, r'^[A-Z]{14}-[A-Z]{10}-[A-Z]$')
+                self.assertNotIn(key, seen, f'{key} has two summaries')
+                seen.add(key)
