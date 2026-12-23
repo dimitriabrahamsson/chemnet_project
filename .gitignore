@@ -183,3 +183,6 @@ Desktop.ini
 
 # Local copies of the remote data files
 data/cache/*.csv
+
+# Industry affiliation scan, rebuilt from main.csv when missing
+data/cache/industry_affiliations.json

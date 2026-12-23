@@ -62,6 +62,7 @@ from .utils.funder_aliases import (
 )
 from .utils.funder_rules import classify_by_name, fill_unknown_categories
 from .utils.graph_style import style_network
+from .utils.industry_ties import IndustryTies
 from .utils.derived_tables import build_all as build_derived_tables, merge_university_rows, with_collaborators
 from .utils.chemical_groups import (
     ALL as ALL_CHEMICALS,
@@ -3170,6 +3171,12 @@ for _frame, _column in ((comparing_unis, 'Companies'), (comparing_researchers, '
     _frame[_column] = _frame[_column].apply(
         lambda items: refresh_funder_categories(items, company_classification_dict)
     )
+
+# Industry funders and industry-affiliated authors of every study (utils/industry_ties.py).
+industry_ties = IndustryTies(
+    main, company_classification_dict, os.path.join(_DATA_CACHE_DIR, 'industry_affiliations.json'),
+)
+
 
 def get_pubchem_image_url(chemical_name, inchikey=None):
     return _get_chemical_image(chemical_name, inchikey=inchikey, include_source=False)

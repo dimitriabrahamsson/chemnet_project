@@ -915,3 +915,93 @@ class FundingInsightsTests(TestCase):
         metals = next(row for row in data['chemicalClasses'] if row['name'] == 'Metals and metalloids')
         self.assertEqual((metals['government'], metals['industry']), (1, 1))
         self.assertEqual(metals['industryShare'], 50.0)
+
+
+class IndustryAffiliationTests(TestCase):
+    def setUp(self):
+        from networkviewer.utils import industry_affiliations
+        self.ia = industry_affiliations
+
+    def test_known_companies_and_industry_backed_bodies(self):
+        self.assertEqual(self.ia.classify_unit('The Dow Chemical Company, Midland, Michigan 48674'),
+                         ('Dow', 'Company', 'co-chemicals'))
+        self.assertEqual(self.ia.classify_unit('Health Effects Institute, Boston, Massachusetts')[:2],
+                         ('Health Effects Institute', 'Industry Nonprofit'))
+        self.assertEqual(self.ia.classify_unit('Shell Global Solutions International B.V., Amsterdam')[0], 'Shell')
+
+    def test_legal_form_finds_other_companies(self):
+        self.assertEqual(self.ia.classify_unit('Exponent, Inc., Menlo Park, California')[0], 'Exponent')
+        self.assertEqual(self.ia.classify_unit('Aerosol Dynamics Inc., Berkeley, California 94710'),
+                         ('Aerosol Dynamics Inc', 'Company', None))
+        self.assertEqual(self.ia.classify_unit('Guangzhou Hexin Instrument Co., Ltd., Guangzhou 510530, China')[0],
+                         'Guangzhou Hexin Instrument Co., Ltd')
+
+    def test_public_bodies_universities_and_addresses_are_not_industry(self):
+        for unit in [
+            'BP Institute, University of Cambridge, Cambridge CB3 0EZ',
+            'Forschungszentrum Jülich GmbH, 52425 Jülich, Germany',
+            'National Institute of Water and Atmospheric Research Ltd, Hamilton, New Zealand',
+            'Groningen 9747 AG, The Netherlands',
+            "Institut National de l'Environnement Industriel et des Risques, BP 2, Verneuil",
+            'Department of Chemistry, University of Alberta, Edmonton, AB, Canada',
+            'Cary Institute of Ecosystem Studies, Box AB, Millbrook, New York 12545',
+            'Korea Electric Power Research Institute, Daejon',  # KEPCO, not EPRI
+        ]:
+            hit = self.ia.classify_unit(unit)
+            self.assertTrue(hit is None or hit[0] == 'KEPCO', (unit, hit))
+
+    def test_units_split_at_addresses_and_and(self):
+        entry = ('Department of Chemistry, University of X, Oslo 0316, Norway, '
+                 'Shell Global Solutions, Amsterdam, and Exponent, Inc., Boulder')
+        names = [hit[0] for hit in self.ia.entry_organisations(entry)]
+        self.assertEqual(names, ['Shell', 'Exponent'])
+
+    def test_study_ties_authors_only_when_entries_differ(self):
+        per_author = self.ia.study_industry_affiliations(
+            ['Smith, Ann', 'Lee, Bo'],
+            'Dept. of Chemistry, Stockholm University, Sweden | 3M Company, St. Paul, Minnesota',
+        )
+        self.assertTrue(per_author['per_author'])
+        self.assertEqual(per_author['organisations'][0]['name'], '3M')
+        self.assertEqual(per_author['organisations'][0]['authors'], ['Lee, Bo'])
+        self.assertEqual(per_author['authors_with_industry'], 1)
+
+        combined = 'Dept. of Chemistry, Stockholm University, Sweden, and 3M Company, St. Paul, Minnesota'
+        shared = self.ia.study_industry_affiliations(['Smith, Ann', 'Lee, Bo'], f'{combined} | {combined}')
+        self.assertFalse(shared['per_author'])
+        self.assertEqual(shared['organisations'][0]['authors'], [])
+        self.assertIsNone(shared['authors_with_industry'])
+
+
+class IndustryTiesTests(TestCase):
+    def test_groups_summary_and_funder_organisation(self):
+        from networkviewer.utils.industry_ties import IndustryTies
+
+        main = pd.DataFrame({
+            'Title': ['A', 'B', 'C', 'D'],
+            'DOI': ['1', '2', '3', '4'],
+            'URL': ['', '', '', ''],
+            'Year': [2020, 2021, 2021, 2022],
+            'Authors': ['Smith, Ann, Lee, Bo'] * 4,
+            'Affiliations': [
+                'Stockholm University, Sweden | The Dow Chemical Company, Midland, Michigan',
+                'Stockholm University, Sweden | Stockholm University, Sweden',
+                'Stockholm University, Sweden | Exponent, Inc., Boulder, Colorado',
+                'Stockholm University, Sweden | Stockholm University, Sweden',
+            ],
+            'Funding Sources': ['Dow Chemical Company', 'Dow Chemical Company', 'National Science Foundation', ''],
+        })
+        classifications = {'Dow Chemical Company': 'Company', 'National Science Foundation': 'Government'}
+        ties = IndustryTies(main, classifications)
+        self.assertEqual(ties.groups, ['both', 'funded', 'authored', 'neither'])
+
+        summary = ties.summary(range(4))
+        self.assertEqual(summary['groups'], {'both': 1, 'funded': 1, 'authored': 1, 'neither': 1})
+        self.assertEqual([study['title'] for study in summary['authored_studies']], ['C', 'A'])
+        self.assertEqual(summary['authored_studies'][1]['organisations'][0]['authors'], ['Lee, Bo'])
+        self.assertEqual([row['year'] for row in ties.by_year()], [2020, 2021, 2022])
+
+        self.assertEqual(ties.organisation_for_funder('Dow Chemical Company'), 'Dow')
+        dow = ties.organisation_authors('Dow', funder_positions=[0, 1])
+        self.assertEqual((dow['studies'], dow['also_funded_by_it'], dow['no_industry_funder']), (1, 1, 0))
+        self.assertIsNone(ties.organisation_for_funder('National Science Foundation'))

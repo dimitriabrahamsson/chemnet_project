@@ -1204,3 +1204,64 @@ class FunderFamiliesAPI(APIView):
             # Ranks count every funder, including the few not yet classified.
             'total_funders': total_funders,
         })
+
+
+class IndustryTiesAPI(APIView):
+    """Industry funding and industry-affiliated authors.
+
+    Without parameters: the whole dataset, by year, with the organisations
+    that appear most often among author affiliations.
+    With ?kind=chemical|funder|university|researcher&name=... (and
+    &inchikey=... for chemicals): the studies behind that search result. For
+    a funder that is also an organisation authors list (Dow, ExxonMobil),
+    ``affiliated_authors`` adds the studies with authors from it.
+    """
+
+    _overview = None
+    KINDS = ('chemical', 'funder', 'university', 'researcher')
+
+    def get(self, request):
+        from .network_functions import industry_ties, get_researcher_rows
+        from .utils.chemical_matching import chemical_rows
+
+        kind = (request.GET.get('kind') or '').strip().lower()
+        name = (request.GET.get('name') or '').strip()
+        inchikey = (request.GET.get('inchikey') or '').strip()
+
+        if not kind:
+            if IndustryTiesAPI._overview is None:
+                summary = industry_ties.summary(range(len(main)), study_limit=0, organisation_limit=40)
+                summary.pop('authored_studies')
+                IndustryTiesAPI._overview = {
+                    'success': True,
+                    **summary,
+                    'by_year': industry_ties.by_year(),
+                }
+            return Response(IndustryTiesAPI._overview)
+
+        if kind not in self.KINDS:
+            return Response({'success': False, 'error': f'kind must be one of {", ".join(self.KINDS)}'}, status=400)
+        if not name and not (kind == 'chemical' and inchikey):
+            return Response({'success': False, 'error': 'name is required'}, status=400)
+
+        if kind == 'chemical':
+            key = inchikey if inchikey and inchikey not in ('Error', 'Not Found') else name
+            rows = chemical_rows(main, key)
+        elif kind == 'funder':
+            rows = get_company_funding_rows(name)
+        elif kind == 'university':
+            rows = get_university_rows(name)
+        else:
+            # Names are stored "Last, First"; the researcher search returns them that way.
+            rows = get_researcher_rows(name)
+            if rows.empty and ',' not in name:
+                rows = get_researcher_rows(as_stored_order(name))
+
+        positions = [position for position in main.index.get_indexer(rows.index) if position >= 0]
+        payload = {'success': True, 'kind': kind, 'name': name, **industry_ties.summary(positions)}
+        if kind == 'funder':
+            organisation = industry_ties.organisation_for_funder(name)
+            payload['affiliated_authors'] = (
+                industry_ties.organisation_authors(organisation, positions) if organisation else None
+            )
+        return Response(payload)
