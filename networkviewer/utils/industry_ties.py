@@ -94,7 +94,11 @@ class IndustryTies:
         self.main = main
         column = lambda name: main[name].fillna('') if name in main.columns else [''] * len(main)  # noqa: E731
         self.affiliations = scan_affiliations(column('Authors'), column('Affiliations'), cache_file)
-        self.funders = [industry_funders(text, classifications) for text in column('Funding Sources')]
+        funding = list(column('Funding Sources'))
+        self.funders = [industry_funders(text, classifications) for text in funding]
+        # Studies whose funding data names any funder at all. Without it, "no
+        # industry funder" only means the funding is unknown.
+        self.has_funding = [bool(split_funders(text)) for text in funding]
         self.groups = [
             group_of(bool(funders), bool(found['organisations']))
             for funders, found in zip(self.funders, self.affiliations)
@@ -122,6 +126,7 @@ class IndustryTies:
         return {
             'title': text('Title') or 'Untitled study',
             'year': self.years[position],
+            'has_funding_data': self.has_funding[position],
             'doi': text('DOI') or None,
             'url': text('URL') or None,
             'group': self.groups[position],
@@ -150,6 +155,13 @@ class IndustryTies:
         return {
             'studies': len(positions),
             'groups': {group: counts.get(group, 0) for group in GROUPS},
+            # "Industry author only" studies split by whether any funding is listed.
+            'authored_only_with_funding_data': sum(
+                1 for position in positions if self.groups[position] == 'authored' and self.has_funding[position]
+            ),
+            'authored_only_without_funding_data': sum(
+                1 for position in positions if self.groups[position] == 'authored' and not self.has_funding[position]
+            ),
             'top_organisations': [
                 {
                     'name': name,
@@ -192,12 +204,17 @@ class IndustryTies:
         funded_by_it = set(funder_positions)
         also_funded = sum(1 for position in positions if position in funded_by_it)
         no_industry_funder = sum(1 for position in positions if not self.funders[position])
+        no_funding_data = sum(1 for position in positions if not self.has_funding[position])
         ordered = sorted(positions, key=lambda position: (-(self.years[position] or 0), position))
         return {
             'organisation': organisation,
             'studies': len(positions),
             'also_funded_by_it': also_funded,
             'no_industry_funder': no_industry_funder,
+            # Of no_industry_funder: funders are listed, none of them industry.
+            'other_funders_only': no_industry_funder - no_funding_data,
+            # Of no_industry_funder: no funding information at all.
+            'no_funding_data': no_funding_data,
             'study_list': [self.study(position) for position in ordered[:study_limit]],
         }
 

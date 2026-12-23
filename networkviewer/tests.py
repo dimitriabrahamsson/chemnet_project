@@ -1004,4 +1004,5 @@ class IndustryTiesTests(TestCase):
         self.assertEqual(ties.organisation_for_funder('Dow Chemical Company'), 'Dow')
         dow = ties.organisation_authors('Dow', funder_positions=[0, 1])
         self.assertEqual((dow['studies'], dow['also_funded_by_it'], dow['no_industry_funder']), (1, 1, 0))
+        self.assertEqual((summary['authored_only_with_funding_data'], summary['authored_only_without_funding_data']), (1, 0))
         self.assertIsNone(ties.organisation_for_funder('National Science Foundation'))
