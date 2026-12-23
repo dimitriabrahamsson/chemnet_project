@@ -52,7 +52,6 @@ class CompanySearchClassificationTests(TestCase):
              patch.object(api_views, "company_classification_records", records), \
              patch.object(api_views, "get_company_funding_rows", return_value=pd.DataFrame({"DOI": ["test"]})), \
              patch.object(api_views, "show_company_connections", return_value={"Chemicals": []}), \
-             patch.object(api_views, "get_wikipedia_description_fundingsource", return_value=None), \
              patch.object(api_views, "show_company_network_pyvis", return_value=True), \
              patch.object(api_views, "load_graph_html", return_value="<html></html>"):
             for mode in ("connections", "full", "graph"):
@@ -64,6 +63,8 @@ class CompanySearchClassificationTests(TestCase):
                         self.assertNotIn("classification", response.data)
                         self.assertNotIn("relationship_key", response.data)
                     else:
+                        # No Wikipedia text on funder pages.
+                        self.assertIsNone(response.data["description"])
                         classification = response.data["classification"]
                         self.assertEqual(classification["category"], "Company")
                         self.assertEqual(classification["chemical_relationships"][0]["label"], "Reported downstream processing")
@@ -95,6 +96,26 @@ class CompanySearchClassificationTests(TestCase):
         self.assertIn("EPA CDR", content)
         self.assertIn("Relationship key", content)
         self.assertIn("does not establish a specific role", content)
+
+class CompanyAffiliationConnectionTests(TestCase):
+    def test_authors_without_own_affiliation_do_not_make_a_blank_row(self):
+        from networkviewer import network_functions as nf
+
+        row = pd.DataFrame([{
+            "Company": "Acme", "Affiliations": ["Acme Corp, Houston"], "Chemicals": [],
+            "Researchers": ["A. One", "B. Two"], "Affs": ["", "Acme Corp, Houston"],
+            "ResearcherDetails": [], "Universities": [], "Countries": [],
+        }])
+        rows = pd.DataFrame({
+            "DOI": ["d1", "d2"],
+            "Affiliations": ["Acme Corp, Houston", "Somewhere else"],
+            "Authors": ["A. One; B. Two", "C. Three"],
+        })
+        with patch.object(nf, "_company_assoc_row", return_value=row), \
+             patch.object(nf, "count_author_studies", return_value=1):
+            connections = nf.show_company_connections("Acme", company_funding_rows=rows)
+        self.assertEqual(connections["Affiliations"], ["Acme Corp, Houston (1)"])
+
 
 class ChemicalMatchingTests(TestCase):
     CELLS = [
@@ -894,7 +915,6 @@ class FunderProfileTests(TestCase):
              patch.object(api_views, "company_classification_records", {"DuPont": "Company"}), \
              patch.object(api_views, "get_company_funding_rows", return_value=pd.DataFrame({"DOI": ["test"]})), \
              patch.object(api_views, "show_company_connections", return_value={"Chemicals": []}), \
-             patch.object(api_views, "get_wikipedia_description_fundingsource", return_value=None), \
              patch.object(api_views, "show_company_network_pyvis", return_value=True), \
              patch.object(api_views, "load_graph_html", return_value="<html></html>"):
             for mode in ("connections", "full", "graph"):

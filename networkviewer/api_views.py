@@ -35,7 +35,6 @@ from .network_functions import (
     no_dup_comp,
     comparing_unis,
     get_top_chemicals_for_company,
-    get_wikipedia_description_fundingsource,
     load_funding_source_table_for_category,
     get_funding_source_row,
     parse_chemicals_list,
@@ -552,7 +551,7 @@ class CompanySearchAPI(APIView):
                 })
 
             connections = show_company_connections(company, company_funding_rows=company_funding_rows, chemical_group=chemical_group)
-            description = get_wikipedia_description_fundingsource(company)
+            description = None  # no Wikipedia on funder pages; the profile carries our own summary
             return Response({
                 'success': True,
                 'company': company,
@@ -590,7 +589,7 @@ class CompanySearchAPI(APIView):
             
             connections = show_company_connections(company, company_funding_rows=company_funding_rows, chemical_group=chemical_group)
             
-            description = get_wikipedia_description_fundingsource(company)
+            description = None  # no Wikipedia on funder pages; the profile carries our own summary
 
             payload = {
                 'success': True,
@@ -858,13 +857,8 @@ class FundingTableAPI(APIView):
                     # Parse chemicals with counts from semicolon-separated string
                     top_chemicals = parse_chemicals_list(row_data.get('top_chemicals', ''))[:5]
 
-                    description_text = row_data.get('description')
-                    description = {
-                        'title': row_data.get('company', company_name),
-                        'description': description_text or '',
-                        'url': row_data.get('wiki_url') or '',
-                        'thumbnail': None,
-                    } if description_text else None
+                    # No Wikipedia text on funder pages; the profile carries our own summary.
+                    description = None
 
                     return Response({
                         'success': True,
@@ -875,7 +869,7 @@ class FundingTableAPI(APIView):
                     })
 
                 top_chemicals = get_top_chemicals_for_company(company_name, limit=5)
-                description = get_wikipedia_description_fundingsource(company_name)
+                description = None  # no Wikipedia on funder pages
                 
                 return Response({
                     'success': True,
