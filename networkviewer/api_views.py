@@ -74,6 +74,14 @@ ALL_CHEMICAL_NAME_LOOKUP = build_normalized_lookup(ALL_CHEMICAL_NAMES)
 # The same names as papers spell them, for autocomplete ("CO2", not "co2").
 # Searches still resolve through ALL_CHEMICAL_NAMES, ignoring case.
 ALL_CHEMICAL_DISPLAY_NAMES = sorted({chemical_display_name(name) for name in ALL_CHEMICAL_NAMES}, key=str.lower)
+# Search examples: organic chemicals that industry funders (companies and
+# industry-funded nonprofits) study most often in the data, kept only if the
+# data has them.
+CHEMICAL_EXAMPLE_CANDIDATES = [
+    'Benzene', 'Toluene', 'Trichloroethene', 'PFOA', 'Polychlorinated biphenyls',
+    'Polycyclic aromatic hydrocarbons', 'Naphthenic acids', 'Dichloromethane', 'Methane',
+]
+CHEMICAL_EXAMPLES = [name for name in CHEMICAL_EXAMPLE_CANDIDATES if name.lower() in ALL_CHEMICAL_NAME_LOOKUP]
 ALL_COMPANY_NAMES = sorted(set(no_dup_comp))
 ALL_COMPANY_NAME_LOOKUP = build_normalized_lookup(ALL_COMPANY_NAMES)
 ALL_UNIVERSITY_NAMES = sorted(comparing_unis['University'].dropna().unique())
@@ -81,6 +89,20 @@ ALL_UNIVERSITY_NAME_LOOKUP = build_normalized_lookup(ALL_UNIVERSITY_NAMES)
 ALL_RESEARCHER_NAMES = ALL_RESEARCHER_SPELLINGS
 ALL_RESEARCHER_NAME_LOOKUP = build_normalized_lookup(ALL_RESEARCHER_NAMES)
 from .utils.funding_stats import CATEGORY_ORDER, FUNDING_PLACEHOLDERS, compute_funding_stats
+from .utils.funder_search import count_funder_studies, resolve_funder_name, suggest_funders
+
+FUNDER_STUDY_COUNTS = count_funder_studies(main['Funding Sources'], FUNDING_PLACEHOLDERS)
+# Funder examples, kept only if they are names the data actually has.
+FUNDER_EXAMPLE_CANDIDATES = [
+    'National Natural Science Foundation of China', 'Dow Chemical Company', 'BASF', 'Exxon Mobil Corporation',
+    'Shell', 'Chevron', 'American Chemistry Council', 'U.S. Department of Energy',
+    'U.S. Department of Agriculture', 'U.S. Department of Defense', 'Agilent Foundation',
+    'Gulf of Mexico Research Initiative', 'Health Effects Institute', 'DuPont',
+]
+FUNDER_EXAMPLES = [
+    name for name in (resolve_funder_name(c, ALL_COMPANY_NAME_LOOKUP) for c in FUNDER_EXAMPLE_CANDIDATES)
+    if name in FUNDER_STUDY_COUNTS
+]
 
 _FUNDING_STATS = None
 
@@ -175,17 +197,8 @@ def _chemical_class_payload(cls, mode, connection_threshold):
 class ChemicalSearchAPI(APIView):
     def get(self, request):
         # Return example chemicals and all chemical names for autocomplete
-        example_chemicals = [
-            {"name": "Aspirin", "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"},
-            {"name": "Caffeine", "inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N"},
-            {"name": "Glucose", "inchikey": "WQZGKKKJIJFFOK-GASJEMHNSA-N"},
-            {"name": "Iron", "inchikey": ""},
-            {"name": "Goethite", "inchikey": ""},
-            {"name": "PAHs", "inchikey": ""},
-            {"name": "Au", "inchikey": ""},
-            {"name": "Copper", "inchikey": ""}
-        ]
-        random_examples = random.sample(example_chemicals, 3)
+        example_chemicals = [{'name': name, 'inchikey': ''} for name in CHEMICAL_EXAMPLES]
+        random_examples = random.sample(example_chemicals, min(3, len(example_chemicals)))
         
         return Response({
             'example_chemicals': random_examples,
@@ -521,16 +534,8 @@ class ChemicalSearchAPI(APIView):
 class CompanySearchAPI(APIView):
     def get(self, request):
         all_company_names = ALL_COMPANY_NAMES
-        example_companies = [
-            "Dow Chemical Company",
-            "U.S. Department of Energy", 
-            "U.S. Department of Agriculture",
-            "BASF Corporation",
-            "Agilent Foundation",
-            "Natural Science Foundation of China",
-            "U.S. Department of Defense"
-        ]
-        random_examples = random.sample(example_companies, 3)
+        example_companies = FUNDER_EXAMPLES
+        random_examples = random.sample(example_companies, min(3, len(example_companies)))
         
         return Response({
             'example_companies': random_examples,
@@ -548,12 +553,7 @@ class CompanySearchAPI(APIView):
         connection_threshold = get_connection_threshold(request)
         
         data = serializer.validated_data
-        all_company_names = ALL_COMPANY_NAMES
-        company = resolve_case_insensitive_name(
-            data['company'],
-            all_company_names,
-            normalized_lookup=ALL_COMPANY_NAME_LOOKUP,
-        )
+        company = resolve_funder_name(data['company'], ALL_COMPANY_NAME_LOOKUP)
         category = data['category']
         chemical_group = data['chemical_group']
         sep_country = data['sep_country']
@@ -561,16 +561,11 @@ class CompanySearchAPI(APIView):
 
         if mode == 'connections':
             if company_funding_rows is None or company_funding_rows.empty:
-                suggestions = get_close_matches_custom(
-                    company,
-                    all_company_names,
-                    normalized_lookup=ALL_COMPANY_NAME_LOOKUP,
-                )
                 return Response({
                     'success': False,
                     'company': company,
-                    'suggestions': suggestions,
-                    'message': f"Company '{company}' not found"
+                    'suggestions': suggest_funders(company, ALL_COMPANY_NAME_LOOKUP, FUNDER_STUDY_COUNTS),
+                    'message': f"Funder '{company}' not found"
                 })
 
             connections = show_company_connections(company, company_funding_rows=company_funding_rows, chemical_group=chemical_group)
@@ -633,17 +628,11 @@ class CompanySearchAPI(APIView):
                 payload.pop('relationship_key', None)
             return Response(payload)
         else:
-            suggestions = get_close_matches_custom(
-                company,
-                all_company_names,
-                normalized_lookup=ALL_COMPANY_NAME_LOOKUP,
-            )
-            
             return Response({
                 'success': False,
                 'company': company,
-                'suggestions': suggestions,
-                'message': f"Company '{company}' not found"
+                'suggestions': suggest_funders(company, ALL_COMPANY_NAME_LOOKUP, FUNDER_STUDY_COUNTS),
+                'message': f"Funder '{company}' not found"
             })
 
 class UniversitySearchAPI(APIView):
@@ -877,7 +866,8 @@ class FundingTableAPI(APIView):
 
         if company_name:
             known_names = all_table_df['company'].dropna().astype(str).tolist()
-            company_name = resolve_case_insensitive_name(company_name, known_names)
+            company_name = resolve_case_insensitive_name(
+                resolve_funder_name(company_name, ALL_COMPANY_NAME_LOOKUP), known_names)
         if company_name:
             try:
                 row_data = get_funding_source_row(company_name)
