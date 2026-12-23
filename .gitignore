@@ -186,3 +186,5 @@ data/cache/*.csv
 
 # Industry affiliation scan, rebuilt from main.csv when missing
 data/cache/industry_affiliations.json
+data/cache/*.pkl
+data/cache/*.pkl.gz

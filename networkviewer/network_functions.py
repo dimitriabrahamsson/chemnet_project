@@ -1,4 +1,5 @@
 import hashlib
+import glob
 import html as html_lib
 import pandas as pd
 from pyvis.network import Network
@@ -49,7 +50,7 @@ from chemnet_data_pipeline.classification import (
     regex_lookup,
 )
 from chemnet_data_pipeline.classification_updates import classification_category
-from .utils.data_info import record_data_source
+from .utils.data_info import DATA_SOURCES, record_data_source
 from .utils.author_matching import author_rows, count_author_studies
 from .utils.researcher_names import matching_names, name_readings
 from .utils.researcher_identity import fold as fold_text, institution_keys, split_name as split_person_name
@@ -66,7 +67,7 @@ from .utils.funder_aliases import (
 from .utils.funder_rules import classify_by_name, fill_unknown_categories
 from .utils.graph_style import style_network
 from .utils.industry_ties import IndustryTies
-from .utils.derived_tables import build_all as build_derived_tables, merge_university_rows, with_collaborators
+from .utils.derived_tables import build_all_cached as build_derived_tables_cached, merge_university_rows, with_collaborators
 from .utils.chemical_classes import class_for_term, is_member as is_class_member
 from .utils.chemical_groups import (
     ALL as ALL_CHEMICALS,
@@ -1109,8 +1110,27 @@ def _is_country(text):
 # tables are derived from `main` (see utils/derived_tables.py) instead of
 # being downloaded as separate CSVs, so a new main.csv is all a data update
 # needs.
-_derived_tables = build_derived_tables(
+def _derived_tables_key():
+    """Changes whenever main.csv or the code and data files that shape the tables change."""
+    digest = hashlib.sha256(str(DATA_SOURCES.get('main.csv', {}).get('fingerprint')).encode('utf-8'))
+    digest.update(str(len(main)).encode('utf-8'))
+    package_dir = os.path.dirname(os.path.abspath(__file__))
+    paths = [os.path.abspath(__file__)]
+    paths += sorted(glob.glob(os.path.join(package_dir, 'utils', '*.py')))
+    paths += sorted(glob.glob(os.path.join(str(settings.BASE_DIR), 'data', '*.json')))
+    for path in paths:
+        digest.update(os.path.basename(path).encode('utf-8'))
+        with open(path, 'rb') as handle:
+            digest.update(handle.read())
+    return digest.hexdigest()
+
+
+# Building these tables takes minutes on the full data, so they are saved to
+# data/cache/derived_tables.pkl.gz and reused until main.csv or the code changes.
+_derived_tables = build_derived_tables_cached(
     main,
+    os.path.join(_DATA_CACHE_DIR, 'derived_tables.pkl.gz'),
+    _derived_tables_key(),
     is_country=_is_country,
     universities_of=lambda affiliations: extract_uni_affil(affiliations, university_keys),
     countries_of=extract_country_list,

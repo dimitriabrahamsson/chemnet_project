@@ -538,6 +538,33 @@ class DerivedTablesTests(TestCase):
         self.assertEqual(row['Affiliations'], ['univ a, usa'])
         self.assertEqual(row['Researchers'], ['smith, ann', 'lee, bo'])
 
+    def test_cached_tables_are_reused_until_the_key_changes(self):
+        import os
+        import tempfile
+        from networkviewer.utils import derived_tables
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'derived_tables.pkl.gz')
+            first = derived_tables.build_all_cached(self.main, path, 'key-1')
+            self.assertTrue(os.path.exists(path))
+            with patch.object(derived_tables, 'build_all', side_effect=AssertionError('rebuilt')):
+                again = derived_tables.build_all_cached(self.main, path, 'key-1')
+            self.assertEqual(again['company_assoc']['Company'].tolist(), first['company_assoc']['Company'].tolist())
+            with patch.object(derived_tables, 'build_all', return_value={'rebuilt': True}) as build:
+                changed = derived_tables.build_all_cached(self.main, path, 'key-2')
+            build.assert_called_once()
+            self.assertEqual(changed, {'rebuilt': True})
+
+    def test_unreadable_cache_is_rebuilt(self):
+        import os
+        import tempfile
+        from networkviewer.utils.derived_tables import build_all_cached
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'derived_tables.pkl.gz')
+            with open(path, 'wb') as handle:
+                handle.write(b'not a pickle')
+            tables = build_all_cached(self.main, path, 'key')
+            self.assertEqual(tables['company_assoc']['Company'].tolist(), ['fund x'])
+
 
 class ResearcherIdentityTests(TestCase):
     """Author names grouped into people (utils/researcher_identity.py)."""
