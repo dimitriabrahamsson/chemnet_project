@@ -10,7 +10,10 @@ from .serializers import (
     ResearcherSearchSerializer
 )
 from .network_functions import (
+    chemical_class_members,
     chemical_graph_suffix,
+    show_chem_class_connections,
+    show_chem_class_network,
     get_researcher_matches,
     get_university_profile,
     show_chemical_network,
@@ -57,6 +60,7 @@ from .utils.search_helpers import (
 )
 from .utils.company_classifications import get_company_classification_details, get_relationship_key
 from .utils.funder_profiles import get_funder_profile
+from .utils.chemical_classes import class_for_term
 from .utils.chemical_groups import GROUP_OPTIONS as CHEMICAL_GROUP_OPTIONS
 from .utils.chemical_groups import chemical_groups as chemical_group_names
 from .utils.chemical_matching import chemical_display_name
@@ -140,6 +144,33 @@ def load_graph_html(iframe_url):
     except Exception:
         return None
 
+def _chemical_class_payload(cls, mode, connection_threshold):
+    payload = {
+        'success': True,
+        'chemical': cls.label,
+        'chemical_groups': sorted(chemical_group_names(cls.label)),
+        'inchikey': None,
+        'chemical_class': {
+            'key': cls.key,
+            'label': cls.label,
+            'member_count': len(chemical_class_members(cls)),
+            'examples': list(cls.examples),
+        },
+    }
+    if mode != 'graph':
+        payload.update({
+            'connections': show_chem_class_connections(cls),
+            'description': cls.description,
+            'description_source': 'Chemical Funding Atlas',
+            'image_url': None,
+        })
+    if mode != 'connections':
+        iframe_url = show_chem_class_network(cls, max_connection_count=connection_threshold)
+        payload['iframe_url'] = iframe_url
+        payload['graph_html'] = load_graph_html(iframe_url) if (mode == 'graph' and iframe_url) else None
+    return payload
+
+
 class ChemicalSearchAPI(APIView):
     def get(self, request):
         # Return example chemicals and all chemical names for autocomplete
@@ -179,6 +210,12 @@ class ChemicalSearchAPI(APIView):
                 normalized_lookup=ALL_CHEMICAL_NAME_LOOKUP,
             )
         chemical_inputted = bool(chemical)
+
+        # A class name ("siloxanes", "PFAS") covers every member of the class
+        # instead of the one structure PubChem gives that name.
+        chemical_class = class_for_term(data.get('chemical', '')) if not inchikey else None
+        if chemical_class:
+            return Response(_chemical_class_payload(chemical_class, mode, connection_threshold))
 
         if inchikey and not chemical:
             chemical_inputted = False
