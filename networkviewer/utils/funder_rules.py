@@ -166,11 +166,28 @@ _GOVERNMENT = _any(
 _TALENT = re.compile(r'\b(talents?|scholars?)\b')
 _UNIVERSITY_RUN = re.compile(r'\b(of|at|by) (the )?[a-z .&-]*(universit|polytechnic|institute of technology)|\btsinghua\b')
 
+# A university named for a field the company rule reads as corporate
+# ("China Pharmaceutical University", "Beijing University of Chemical
+# Technology") is a university, unless the name carries a legal form.
+_UNIVERSITY_NAMED = re.compile(r'\buniversit')
+_KNOWN_COMPANY_NAME = _any(_KNOWN_COMPANY, _KNOWN_COMPANY_BARE)
+_LEGAL_FORM = re.compile(
+    r'\b(inc|incorporated|corp|corporation|ltd|limited|llc|gmbh|plc|co\.?,? ?ltd|company)\b')
+
+
+class _UniversityFirst:
+    @staticmethod
+    def search(text):
+        return (_UNIVERSITY_NAMED.search(text) and not _LEGAL_FORM.search(text)
+                and not _KNOWN_COMPANY_NAME.search(text))
+
+
 RULES = (
     ('Foundation', _FOUNDATION_FIRST),
     ('Government', _GOVERNMENT_FIRST),
     ('Industry Nonprofit', _CORPORATE_FOUNDATION),
     ('Industry Nonprofit', _INDUSTRY_NONPROFIT),
+    ('University', _UniversityFirst),
     ('Company', _COMPANY),
     ('Foundation', _FOUNDATION),
     ('University', _UNIVERSITY),

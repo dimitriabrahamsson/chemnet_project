@@ -126,6 +126,7 @@ class IndustryTies:
         return {
             'title': text('Title') or 'Untitled study',
             'year': self.years[position],
+            'journal': text('Journal') or None,
             'has_funding_data': self.has_funding[position],
             'doi': text('DOI') or None,
             'url': text('URL') or None,
