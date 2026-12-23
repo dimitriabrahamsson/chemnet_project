@@ -7062,7 +7062,7 @@
       "inchikeys": [
         "KAKZBPTYRLMSJV-UHFFFAOYSA-N"
       ],
-      "summary": "A gas used to make synthetic rubber and plastics, and released by vehicle exhaust and petrochemical plants. It is a known human carcinogen and one of the hazardous air pollutants that drive cancer risk near refineries.",
+      "summary": "A gas used to make synthetic rubber and plastics, and released by vehicle exhaust and petrochemical plants. It is a known human carcinogen and a hazardous air pollutant.",
       "sources": [
         {
           "label": "PubChem",
@@ -7199,7 +7199,7 @@
       "inchikeys": [
         "ZZMVLMVFYMGSMY-UHFFFAOYSA-N"
       ],
-      "summary": "An antioxidant added to almost all vehicle tyres to stop rubber cracking. When it reacts with ozone it forms 6PPD-quinone, which washes off roads in stormwater . Studies have linked 6PPD-quinone to deaths of coho salmon in urban streams.",
+      "summary": "An antioxidant added to almost all vehicle tyres to stop rubber cracking. When it reacts with ozone it forms 6PPD-quinone, which washes off roads in stormwater. Studies have linked 6PPD-quinone to deaths of coho salmon in urban streams.",
       "sources": [
         {
           "label": "PubChem",
