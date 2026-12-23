@@ -1670,7 +1670,8 @@
     {
       "name": "PFNA (perfluorononanoic acid)",
       "inchikeys": [
-        "UZUFPBIDKMEQEQ-UHFFFAOYSA-N"
+        "UZUFPBIDKMEQEQ-UHFFFAOYSA-N",
+        "UZUFPBIDKMEQEQ-UHFFFAOYSA-M"
       ],
       "summary": "A nine-carbon perfluorinated carboxylic acid used mainly to make the fluoropolymer PVDF, and a breakdown product of some other PFAS. It persists and accumulates in people and wildlife. EPA set a US drinking water limit for it in 2024 and in May 2025 said it would rescind that limit. Long-chain perfluorocarboxylic acids, including PFNA, were listed under the Stockholm Convention in 2025.",
       "sources": [
@@ -3126,7 +3127,8 @@
       "name": "Hexabromocyclododecane (HBCD)",
       "inchikeys": [
         "LEOCKULGXOQRTQ-UHFFFAOYSA-N",
-        "DEIGXXQKDWULML-UHFFFAOYSA-N"
+        "DEIGXXQKDWULML-UHFFFAOYSA-N",
+        "DEIGXXQKDWULML-PQTSNVLCSA-N"
       ],
       "summary": "A brominated flame retardant used mainly in polystyrene foam insulation for buildings. It persists, builds up in food chains and is found in Arctic wildlife and human breast milk. It was listed under the Stockholm Convention in 2013.",
       "sources": [
@@ -3747,7 +3749,8 @@
     {
       "name": "Permanganate",
       "inchikeys": [
-        "NPDODHDPVPPRDJ-UHFFFAOYSA-N"
+        "NPDODHDPVPPRDJ-UHFFFAOYSA-N",
+        "VZJVWSHVAAUDKD-UHFFFAOYSA-N"
       ],
       "summary": "A purple oxidant (MnO4-), sold as potassium permanganate, used to remove iron, manganese, taste and odour in drinking water and to clean up chlorinated solvents in groundwater. It forms few chlorinated by-products.",
       "sources": [
@@ -3961,7 +3964,8 @@
     {
       "name": "Cesium",
       "inchikeys": [
-        "TVFDJXOCXUVLDH-UHFFFAOYSA-N"
+        "TVFDJXOCXUVLDH-UHFFFAOYSA-N",
+        "NCMHKCKGHRPLCM-UHFFFAOYSA-N"
       ],
       "summary": "An alkali metal used in atomic clocks and drilling fluids. Its radioactive isotope cesium-137 was spread widely by nuclear weapons tests and the Chernobyl and Fukushima accidents. It binds tightly to clay minerals, which controls how it moves in soils.",
       "sources": [
@@ -4184,7 +4188,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "2,4-Dichlorophenol",
@@ -4207,7 +4212,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Copper oxide",
@@ -4226,7 +4232,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Cholesterol",
@@ -4245,7 +4252,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "4-Chlorophenol",
@@ -4268,7 +4276,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Anthracene",
@@ -4291,7 +4300,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Naproxen",
@@ -4310,7 +4320,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Decabromodiphenyl ethane (DBDPE)",
@@ -4329,7 +4340,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "PFUnDA (perfluoroundecanoic acid)",
@@ -4352,7 +4364,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Chlordane",
@@ -4383,7 +4396,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Methylglyoxal",
@@ -4402,7 +4416,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Citric acid",
@@ -4421,7 +4436,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Silver chloride",
@@ -4440,7 +4456,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Benzoic acid",
@@ -4459,7 +4476,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Isopropanol",
@@ -4478,7 +4496,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Silver nitrate",
@@ -4497,7 +4516,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Chlorine dioxide",
@@ -4524,7 +4544,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Iodate",
@@ -4543,7 +4564,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Imidacloprid",
@@ -4562,7 +4584,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Lanthanum",
@@ -4581,7 +4604,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "2-Chlorophenol",
@@ -4604,7 +4628,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Bromate",
@@ -4627,7 +4652,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Uraninite",
@@ -4646,7 +4672,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft",
+      "review": "approved",
+      "last_reviewed": "2026-12-23",
       "structure": "mineral"
     },
     {
@@ -4666,7 +4693,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "TDCIPP (tris(1,3-dichloro-2-propyl) phosphate)",
@@ -4685,7 +4713,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Ferric chloride",
@@ -4704,7 +4733,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Siderite",
@@ -4723,7 +4753,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft",
+      "review": "approved",
+      "last_reviewed": "2026-12-23",
       "structure": "mineral"
     },
     {
@@ -4743,7 +4774,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Limonene",
@@ -4762,7 +4794,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "PFHxA (perfluorohexanoic acid)",
@@ -4781,7 +4814,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Caffeine",
@@ -4800,7 +4834,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Pyrite",
@@ -4819,7 +4854,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft",
+      "review": "approved",
+      "last_reviewed": "2026-12-23",
       "structure": "mineral"
     },
     {
@@ -4839,7 +4875,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Peracetic acid",
@@ -4858,7 +4895,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Trimethoprim",
@@ -4877,7 +4915,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "PFBA (perfluorobutanoic acid)",
@@ -4896,7 +4935,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Dibutyl phthalate (DBP)",
@@ -4919,7 +4959,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "PFHpA (perfluoroheptanoic acid)",
@@ -4938,7 +4979,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Mercuric chloride",
@@ -4965,7 +5007,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Hydroxylamine",
@@ -4984,7 +5027,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "1,2-Dichloroethane",
@@ -5011,7 +5055,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Trichloroacetic acid",
@@ -5034,7 +5079,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Dimethylarsinic acid",
@@ -5053,7 +5099,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Rhodamine B",
@@ -5072,7 +5119,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "TNT (2,4,6-trinitrotoluene)",
@@ -5095,7 +5143,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Chlorate",
@@ -5114,7 +5163,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Endosulfan",
@@ -5141,7 +5191,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Hypobromous acid",
@@ -5160,7 +5211,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Dimethyl sulfoxide (DMSO)",
@@ -5179,7 +5231,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Dimethyl sulfide (DMS)",
@@ -5198,7 +5251,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Progesterone",
@@ -5217,7 +5271,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "TCIPP (tris(2-chloroisopropyl) phosphate)",
@@ -5236,7 +5291,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Molybdenum disulfide",
@@ -5255,7 +5311,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Technetium",
@@ -5274,7 +5331,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Acrolein",
@@ -5297,7 +5355,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Triclocarban",
@@ -5320,7 +5379,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "RDX (hexahydro-1,3,5-trinitro-1,3,5-triazine)",
@@ -5343,12 +5403,14 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "PFBS (perfluorobutanesulfonic acid)",
       "inchikeys": [
-        "JGTNAGYHADQMCM-UHFFFAOYSA-N"
+        "JGTNAGYHADQMCM-UHFFFAOYSA-N",
+        "JGTNAGYHADQMCM-UHFFFAOYSA-M"
       ],
       "summary": "A four-carbon perfluorinated sulfonic acid introduced as a replacement for PFOS. It leaves the body faster than PFOS but is persistent and mobile in water. EPA included it in a 2024 drinking water limit for PFAS mixtures, and in May 2025 said it would rescind that limit.",
       "sources": [
@@ -5370,7 +5432,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Glyphosate",
@@ -5393,7 +5456,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Acetonitrile",
@@ -5412,7 +5476,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Benzotriazole",
@@ -5431,7 +5496,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Trifluoroacetic acid (TFA)",
@@ -5450,7 +5516,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Acetaminophen (paracetamol)",
@@ -5469,7 +5536,8 @@
         }
       ],
       "batch": 4,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
     },
     {
       "name": "Chloropicrin",
@@ -5488,7 +5556,1280 @@
         }
       ],
       "batch": 4,
+      "review": "approved",
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "name": "Chrysene",
+      "inchikeys": [
+        "WDECIBYCCFPHNR-UHFFFAOYSA-N"
+      ],
+      "summary": "A four-ring polycyclic aromatic hydrocarbon (PAH) found in coal tar, crude oil and smoke. It is one of the PAHs routinely measured in sediments and food, and it is used with others to tell petroleum sources from combustion sources.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 5,
       "review": "draft"
+    },
+    {
+      "name": "Ammonium nitrate",
+      "inchikeys": [
+        "DVARTQFDIMZBAA-UHFFFAOYSA-O"
+      ],
+      "summary": "A salt used as a nitrogen fertiliser and as a mining explosive. In the atmosphere it forms when ammonia reacts with nitric acid, and it is a large part of winter fine particulate matter (PM2.5) in farming regions.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Sulfur hexafluoride",
+      "inchikeys": [
+        "SFZCNBIFKDRMGX-UHFFFAOYSA-N"
+      ],
+      "summary": "An inert gas used to insulate high-voltage electrical equipment. It is the most potent greenhouse gas known, lasting thousands of years in the atmosphere. Because it does not react, it is also used as a tracer of air and groundwater movement and to date young groundwater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA greenhouse gas overview",
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Iron sulfide",
+      "inchikeys": [
+        "KAEAMHPPLLJBKF-UHFFFAOYSA-N"
+      ],
+      "summary": "Compounds of iron and sulfur, such as mackinawite, greigite and pyrite, that form in oxygen-free sediments when microbes reduce sulfate. They trap metals such as arsenic and mercury and are used to treat contaminated groundwater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft",
+      "structure": "group"
+    },
+    {
+      "name": "Thiosulfate",
+      "inchikeys": [
+        "DHCDFWKWKRSZHF-UHFFFAOYSA-M"
+      ],
+      "summary": "A sulfur ion (S2O3 2-) used to remove chlorine from water and to quench oxidants in water samples before analysis, and as a non-cyanide way to leach gold. Microbes form and use it in the sulfur cycle.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Thallium",
+      "inchikeys": [
+        "BKVIYDNLLOSFOA-UHFFFAOYSA-N"
+      ],
+      "summary": "A very toxic metal released by coal burning, cement plants and the mining and smelting of zinc, lead and sulfide ores. It was once used in rat poison. The US drinking water limit is 2 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Tributyl phosphate",
+      "inchikeys": [
+        "STCOOQWBFONSKY-UHFFFAOYSA-N"
+      ],
+      "summary": "An organophosphate used to extract uranium and plutonium in nuclear fuel reprocessing, and as a plasticiser, flame retardant and antifoam agent. It is found in indoor dust and in rivers.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Anthraquinone-2,6-disulfonate (AQDS)",
+      "inchikeys": [
+        "MSSUFHMGCXOVBZ-UHFFFAOYSA-N"
+      ],
+      "summary": "A soluble quinone used in research as a stand-in for the quinone groups of humic substances. Microbes pass electrons to it, so it is used to study and speed up microbial reduction of iron, metals and pollutants, and in flow batteries.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "TCEP (tris(2-chloroethyl) phosphate)",
+      "inchikeys": [
+        "HQUQLFOMPYWACS-UHFFFAOYSA-N"
+      ],
+      "summary": "A chlorinated organophosphate flame retardant and plasticiser used in foams, plastics and coatings. It is common in indoor dust and is poorly removed in wastewater treatment. It causes cancer in laboratory animals.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "BDE-28",
+      "inchikeys": [
+        "UPNBETHEXPIWQX-UHFFFAOYSA-N"
+      ],
+      "summary": "A tribromodiphenyl ether found in the pentaBDE flame retardant mixture and formed when more brominated PBDEs lose bromine. It is routinely measured with other PBDEs in air, dust and people.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "Stockholm Convention, listed POPs",
+          "url": "https://www.pops.int/TheConvention/ThePOPs/AllPOPs/tabid/2509/Default.aspx"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Calcium sulfate",
+      "inchikeys": [
+        "OSGAYBCDTDRGGQ-UHFFFAOYSA-L"
+      ],
+      "summary": "A salt found as the minerals gypsum and anhydrite, used in plaster, drywall and cement and to improve sodic soils. It forms as a by-product of scrubbing sulfur dioxide from power plant flue gas and of phosphate fertiliser production. It scales membranes in desalination.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Dinitrogen pentoxide",
+      "inchikeys": [
+        "ZWWCURLKEXEFQT-UHFFFAOYSA-N"
+      ],
+      "summary": "A nitrogen oxide (N2O5) that forms at night from nitrogen dioxide and ozone. It reacts on particles to form nitric acid and, with chloride, nitryl chloride, so it controls how much nitrogen oxide pollution is removed overnight.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Hydrazine",
+      "inchikeys": [
+        "OAKJQQAXSVQMHS-UHFFFAOYSA-N"
+      ],
+      "summary": "A reactive nitrogen compound used as rocket fuel, to remove oxygen from boiler water, and to make pesticides and drugs. It is a probable human carcinogen, and anammox bacteria make it as an intermediate when they remove nitrogen from wastewater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Bisphenol F (BPF)",
+      "inchikeys": [
+        "PXKLMJQFEQBVLD-UHFFFAOYSA-N"
+      ],
+      "summary": "A bisphenol used in epoxy resins, coatings and plastics, often as a substitute for bisphenol A. It is found in food, dust, water and people's urine, and studies show hormone-like effects similar to BPA.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Fluoxetine",
+      "inchikeys": [
+        "RTHCYVBBDHJXIQ-UHFFFAOYSA-N"
+      ],
+      "summary": "An antidepressant (Prozac) that blocks serotonin reuptake. It and its metabolite norfluoxetine are found in treated wastewater and build up in fish, and studies show effects on fish behaviour at low levels.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "2,4-D",
+      "inchikeys": [
+        "OVSKIKFHRZPJSS-UHFFFAOYSA-N"
+      ],
+      "summary": "One of the oldest and most used herbicides, introduced in the 1940s to kill broadleaf weeds in cereals, lawns and pastures. It was a component of Agent Orange. It is often found in streams. The US drinking water limit is 70 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Styrene",
+      "inchikeys": [
+        "PPBRXRYQALVLMV-UHFFFAOYSA-N"
+      ],
+      "summary": "A liquid hydrocarbon used to make polystyrene, rubber and resins. It is released from plastics factories, boat building and fibreglass work. The US drinking water limit is 100 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Bromoform",
+      "inchikeys": [
+        "DIKBFYAXUHHXCS-UHFFFAOYSA-N"
+      ],
+      "summary": "The brominated trihalomethane, formed when water containing bromide is chlorinated, and also made in large amounts by seaweeds. It is the main natural source of bromine to the stratosphere. The US limits total trihalomethanes to 80 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "2,4,6-Trichlorophenol",
+      "inchikeys": [
+        "LINPIYWFGCPVIE-UHFFFAOYSA-N"
+      ],
+      "summary": "A chlorinated phenol once used as a fungicide and wood preservative and formed during chlorination of water and pulp bleaching. It causes cancer in laboratory animals, and its breakdown product gives water and wine a musty taste.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "1,4-Dioxane",
+      "inchikeys": [
+        "RYHBNJHYFVUHQT-UHFFFAOYSA-N"
+      ],
+      "summary": "A solvent once used to stabilise chlorinated solvents such as 1,1,1-trichloroethane, and a by-product in detergents and cosmetics. It mixes fully with water, so it forms long groundwater plumes at solvent sites and is hard to remove in treatment. It is a likely human carcinogen.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Sodium dodecyl sulfate (SDS)",
+      "inchikeys": [
+        "DBMJMQXJHONAFJ-UHFFFAOYSA-M"
+      ],
+      "summary": "A surfactant used in shampoos, detergents and toothpaste, and widely in laboratories. It is a common model surfactant in studies of nanoparticle stability and soil washing.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Methylamine",
+      "inchikeys": [
+        "BAVYZALUXZFZLV-UHFFFAOYSA-N"
+      ],
+      "summary": "The simplest amine, used to make pesticides, drugs and solvents. Livestock and the ocean release it, and in the air it helps sulfuric acid form new particles.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Hydroxyapatite",
+      "inchikeys": [
+        "XYJRXVWERLGGKC-UHFFFAOYSA-D"
+      ],
+      "summary": "A calcium phosphate mineral that makes up most of bone and tooth enamel. It binds lead, cadmium, fluoride and uranium, so it is used to immobilise metals in contaminated soils and to treat water.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft",
+      "structure": "mineral"
+    },
+    {
+      "name": "Metolachlor",
+      "inchikeys": [
+        "WVQBLGZPHOPPFO-UHFFFAOYSA-N"
+      ],
+      "summary": "A chloroacetanilide herbicide used on corn, soybeans and cotton. It and its breakdown products are among the pesticides most often found in US surface and groundwater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Mirex",
+      "inchikeys": [
+        "GVYLCNUFSHDAAW-UHFFFAOYSA-N"
+      ],
+      "summary": "A fully chlorinated insecticide used against fire ants and as a flame retardant until the 1970s. It is extremely persistent and builds up in fish. It is one of the original pollutants of the Stockholm Convention.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "Stockholm Convention, initial POPs",
+          "url": "https://chm.pops.int/TheConvention/ThePOPs/The12InitialPOPs"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Diuron",
+      "inchikeys": [
+        "XMTQQYYKAHVGBJ-UHFFFAOYSA-N"
+      ],
+      "summary": "A phenylurea herbicide used on crops, roadsides and in antifouling boat paints. It washes into rivers and coastal waters, where it harms algae and seagrass.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Bifenthrin",
+      "inchikeys": [
+        "OMFRMAHOUUJSGP-IRHGGOMRSA-N"
+      ],
+      "summary": "A pyrethroid insecticide used in farming, around homes and against termites. It binds to sediments and is very toxic to aquatic invertebrates and fish, and urban runoff carries it into streams.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Thyroxine",
+      "inchikeys": [
+        "XUIIKFGFIJCVMT-LBPRGKRZSA-N"
+      ],
+      "summary": "The main hormone made by the thyroid gland (T4), which controls metabolism and brain development. Many pollutants, including PBDEs, PFAS and perchlorate, are studied for how they disturb thyroxine levels.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "TBPH (bis(2-ethylhexyl) tetrabromophthalate)",
+      "inchikeys": [
+        "UUEDINPOVKWVAZ-UHFFFAOYSA-N"
+      ],
+      "summary": "A brominated flame retardant used with TBB in Firemaster 550, a replacement for pentaBDE in furniture foam. It is found in house dust and wildlife.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Cyanide",
+      "inchikeys": [
+        "XFXPMWWXUTWYJX-UHFFFAOYSA-N"
+      ],
+      "summary": "A carbon-nitrogen ion (CN-) used to extract gold and in electroplating and plastics manufacture. Spills from gold mine tailings have killed fish in rivers. The US drinking water limit is 200 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Desferrioxamine B",
+      "inchikeys": [
+        "UBQYURCVBFRUQT-UHFFFAOYSA-N"
+      ],
+      "summary": "A siderophore, a molecule that bacteria make to capture iron, also used as a drug to remove excess iron. In environmental studies it is the standard siderophore for studying how microbes dissolve iron minerals and bind other metals.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "1,1,1-Trichloroethane",
+      "inchikeys": [
+        "UOCLXMDMGBRAIB-UHFFFAOYSA-N"
+      ],
+      "summary": "A chlorinated solvent once widely used for metal degreasing and in consumer products. It depletes the ozone layer and was phased out under the Montreal Protocol. It remains in groundwater at many solvent sites. The US drinking water limit is 200 micrograms per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Magnesite",
+      "inchikeys": [
+        "ZLNQQNXFFQJAID-UHFFFAOYSA-L"
+      ],
+      "summary": "A magnesium carbonate mineral (MgCO3) mined to make refractory bricks and magnesium compounds. It is studied as a stable end product for storing carbon dioxide in rocks.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft",
+      "structure": "mineral"
+    },
+    {
+      "name": "Calcium hydroxide",
+      "inchikeys": [
+        "AXCZMVOFGPJBDE-UHFFFAOYSA-L"
+      ],
+      "summary": "Slaked lime, Ca(OH)2, used to soften and adjust the pH of water, neutralise acid mine drainage, scrub flue gas and stabilise soils. It is also in cement and mortar.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Estriol",
+      "inchikeys": [
+        "PROQIPRRNZUXQM-ZXXIGWHRSA-N"
+      ],
+      "summary": "A natural oestrogen made in large amounts during pregnancy. With estrone and estradiol it reaches water in wastewater and manure, though it is weaker than the other two.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Ascorbic acid",
+      "inchikeys": [
+        "CIWBSHSKHKDKBQ-JLAZNSOCSA-N"
+      ],
+      "summary": "Vitamin C, an antioxidant used in food and supplements. In laboratory studies it is used to reduce metals and quench oxidants, and in air particle research to measure how much oxidative stress particles can cause.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Permethrin",
+      "inchikeys": [
+        "RLLPVAHGXHCWKJ-UHFFFAOYSA-N"
+      ],
+      "summary": "A pyrethroid insecticide used on crops, in homes, on clothing and to treat head lice. It is very toxic to fish and aquatic insects and is found in urban creeks and household dust.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Sulfamethazine",
+      "inchikeys": [
+        "ASWVTGNCAZCNNR-UHFFFAOYSA-N"
+      ],
+      "summary": "A sulfonamide antibiotic used mainly in pigs and cattle. Manure carries it onto fields, where it moves into groundwater and streams, and it is studied for its role in antibiotic resistance.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "beta-Pinene",
+      "inchikeys": [
+        "WTARULDDTDQWMU-UHFFFAOYSA-N"
+      ],
+      "summary": "A terpene released by pines and other trees and used in fragrances. Like alpha-pinene, it reacts in the air to form secondary organic aerosol, especially with nitrate radicals at night.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Diazinon",
+      "inchikeys": [
+        "FHIVAFMUCKRCQO-UHFFFAOYSA-N"
+      ],
+      "summary": "An organophosphate insecticide once common in home and garden products, whose residential uses were phased out in the US. It was a main cause of toxicity to invertebrates in urban creeks.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Oxytetracycline",
+      "inchikeys": [
+        "OWFJMIVZYSDULZ-PXOLEDIWSA-N"
+      ],
+      "summary": "A tetracycline antibiotic widely used in livestock and fish farming. It reaches soils and water through manure and fish farms, binds to sediments, and is studied for its role in antibiotic resistance.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "PFDoDA (perfluorododecanoic acid)",
+      "inchikeys": [
+        "CXGONMQFMIYUJR-UHFFFAOYSA-N"
+      ],
+      "summary": "A twelve-carbon perfluorinated carboxylic acid, a by-product of fluorotelomer chemistry. It builds up strongly in fish and wildlife. Long-chain perfluorocarboxylic acids, including PFDoDA, were listed under the Stockholm Convention in 2025.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "Stockholm Convention COP-12 summary (2025)",
+          "url": "https://enb.iisd.org/basel-rotterdam-stockholm-conventions-brs-cops-2025-summary"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Chloramphenicol",
+      "inchikeys": [
+        "WIIZWVCIJKGZOK-RKDXNWHRSA-N"
+      ],
+      "summary": "An antibiotic now rarely used in people because of rare blood disorders, and banned in food animals in many countries. It is still found in some rivers and aquaculture regions.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Atenolol",
+      "inchikeys": [
+        "METKIMKYRPQLGS-UHFFFAOYSA-N"
+      ],
+      "summary": "A beta-blocker drug used for high blood pressure. It is poorly removed in some wastewater treatment plants and is common in rivers, and it is often used to test removal by biological treatment.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Diisobutyl phthalate (DiBP)",
+      "inchikeys": [
+        "MGWAVDBGNNKXQV-UHFFFAOYSA-N"
+      ],
+      "summary": "A phthalate plasticiser often used as a substitute for dibutyl phthalate in plastics, inks and coatings. It is common in indoor dust and people's urine and affects male reproductive development in animals.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Guaiacol",
+      "inchikeys": [
+        "LHGVFZTZFXWLCP-UHFFFAOYSA-N"
+      ],
+      "summary": "A methoxyphenol released when lignin in wood burns. It is a marker of wood smoke in the air and gives smoke-tainted wine its smoky taste.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Dolomite",
+      "inchikeys": [
+        "HHSPVTKDOHQBKF-UHFFFAOYSA-J"
+      ],
+      "summary": "A calcium magnesium carbonate mineral that forms large rock formations and aquifers. It buffers acidity in soils and water and is used as a building stone, a source of magnesium and an agricultural lime.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft",
+      "structure": "mineral"
+    },
+    {
+      "name": "Propene",
+      "inchikeys": [
+        "QQONPFPTGQHPMA-UHFFFAOYSA-N"
+      ],
+      "summary": "A gas, also called propylene, made from oil and gas and used to make polypropylene. It is released by refineries, petrochemical plants and vehicles and reacts quickly in the air to form ozone.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "BTBPE",
+      "inchikeys": [
+        "YATIGPZCMOYEGE-UHFFFAOYSA-N"
+      ],
+      "summary": "1,2-Bis(2,4,6-tribromophenoxy)ethane, a brominated flame retardant used as a replacement for octaBDE in plastics. It is found in sediments, birds and household dust.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Benzaldehyde",
+      "inchikeys": [
+        "HUMNYLRZRPPJDN-UHFFFAOYSA-N"
+      ],
+      "summary": "The simplest aromatic aldehyde, which smells of almonds, used in flavours and fragrances. It forms in the air when toluene and other aromatics are oxidised and is released by vehicles and wood burning.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Nicotine",
+      "inchikeys": [
+        "SNICXCGAKADSCV-JTQLQIEISA-N"
+      ],
+      "summary": "The addictive alkaloid in tobacco, once used as an insecticide. It is found in indoor dust where people smoke or vape, and cigarette butts release it into water, where it is toxic to aquatic life.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Tetrafluoromethane (CF4)",
+      "inchikeys": [
+        "TXEYQDLBPFQVAA-UHFFFAOYSA-N"
+      ],
+      "summary": "The simplest perfluorocarbon, released mainly by aluminium smelting and semiconductor manufacture. It is a very potent greenhouse gas that lasts tens of thousands of years in the atmosphere.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA greenhouse gas overview",
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Chlorite",
+      "inchikeys": [
+        "QBWCMBCROVPCKQ-UHFFFAOYSA-M"
+      ],
+      "summary": "An ion (ClO2-) that forms when chlorine dioxide is used to disinfect water. It can damage red blood cells at high doses. The US drinking water limit is 1 milligram per litre.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "OCDD (octachlorodibenzo-p-dioxin)",
+      "inchikeys": [
+        "FOIBFBMSLDGNHL-UHFFFAOYSA-N"
+      ],
+      "summary": "The fully chlorinated dioxin, formed in burning, chlorine bleaching and as an impurity in pentachlorophenol. It is the most abundant dioxin in many soils and sediments, though less toxic than 2,3,7,8-TCDD. Dioxins are among the original pollutants of the Stockholm Convention.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "Stockholm Convention, initial POPs",
+          "url": "https://chm.pops.int/TheConvention/ThePOPs/The12InitialPOPs"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Phosphoric acid",
+      "inchikeys": [
+        "NBIIXXVUZAFLBC-UHFFFAOYSA-N"
+      ],
+      "summary": "An acid made mostly from phosphate rock to produce fertilisers, and used in soft drinks and metal treatment. Making it creates large piles of phosphogypsum waste, which contains radium and other trace elements.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Salicylic acid",
+      "inchikeys": [
+        "YGSDEFSMJLZEOE-UHFFFAOYSA-N"
+      ],
+      "summary": "A plant hormone and the breakdown product of aspirin, also used in acne and skin products. It is common in wastewater and binds metals, and it is used to study how organic acids bind to mineral surfaces.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Diethyl phthalate (DEP)",
+      "inchikeys": [
+        "FLKPEMZONWLCSK-UHFFFAOYSA-N"
+      ],
+      "summary": "A phthalate used mainly in fragrances, cosmetics and personal care products rather than as a plasticiser. Its metabolite is one of the phthalate metabolites found at the highest levels in people's urine.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Fipronil",
+      "inchikeys": [
+        "ZOCSXAVNDGMNBV-UHFFFAOYSA-N"
+      ],
+      "summary": "A phenylpyrazole insecticide used in flea treatments for pets, against termites and on crops. It and its breakdown products wash into urban streams, where they are toxic to aquatic insects.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Benzophenone-3 (oxybenzone)",
+      "inchikeys": [
+        "DXGLGDHPHMLXJC-UHFFFAOYSA-N"
+      ],
+      "summary": "A UV filter used in sunscreens and cosmetics. It is found in most people's urine and in coastal waters near beaches, and it is studied for harm to corals.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "TBOEP (tris(2-butoxyethyl) phosphate)",
+      "inchikeys": [
+        "WTLBZVNBAKMVDP-UHFFFAOYSA-N"
+      ],
+      "summary": "An organophosphate used as a plasticiser and levelling agent in floor polishes and as a flame retardant. It is one of the organophosphate esters found at the highest levels in indoor dust and wastewater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft"
+    },
+    {
+      "name": "Struvite",
+      "inchikeys": [
+        "CKMXBZGNNVIXHC-UHFFFAOYSA-L"
+      ],
+      "summary": "A magnesium ammonium phosphate mineral that forms scale in wastewater treatment pipes. Plants now precipitate it on purpose to recover phosphorus and nitrogen as a slow-release fertiliser.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 5,
+      "review": "draft",
+      "structure": "mineral"
     }
   ]
 }
