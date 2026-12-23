@@ -583,6 +583,21 @@ class ResearcherIdentityTests(TestCase):
         self.assertTrue(given_compatible(split_name('Cousins, I.')[1], split_name('Cousins, Ian T.')[1]))
         self.assertFalse(given_compatible(split_name('Cousins, Ian')[1], split_name('Cousins, Ivan')[1]))
 
+    def test_author_with_two_places_does_not_shift_the_others(self):
+        # Author 1 lists two places joined by ";". Splitting that entry used
+        # to give every later author the address of the author before them.
+        from networkviewer.utils.derived_tables import build_comparing_researchers
+        main = pd.DataFrame([{
+            'DOI': '10.1/1', 'Funding Sources': '', 'Chemicals with InChIKey': '', 'Year': 2015,
+            'Authors': 'Xiao, Ruiyang, Hu, Wei-Ping, MacLeod, Matthew',
+            'Affiliations': ('Central South University, Changsha, China; National Engineering Center, Changsha, China'
+                             ' | National Chung Cheng University, Chia-Yi, Taiwan | Stockholm University, Sweden'),
+        }])
+        table = build_comparing_researchers(main, is_country=lambda text: text.strip() in {'China', 'Taiwan', 'Sweden'},
+                                            orcids={}).set_index('Researcher')
+        self.assertEqual(table.loc['MacLeod, Matthew', 'Affiliation'], 'Stockholm University, Sweden')
+        self.assertEqual(table.loc['Hu, Wei-Ping', 'Affiliation'], 'National Chung Cheng University, Chia-Yi, Taiwan')
+
     def test_punctuation_only_affiliation_is_missing(self):
         from networkviewer.utils.derived_tables import tidy_affiliation
         self.assertEqual(tidy_affiliation('.'), '')
