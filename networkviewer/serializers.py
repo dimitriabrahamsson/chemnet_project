@@ -32,6 +32,8 @@ class UniversitySearchSerializer(serializers.Serializer):
 class ResearcherSearchSerializer(serializers.Serializer):
     researcher = serializers.CharField(max_length=200)
     selected_index = serializers.IntegerField(required=False, allow_null=True)
+    # Row of comparing_researchers picked in the search box suggestions (/api/suggest/).
+    person = serializers.IntegerField(required=False, allow_null=True)
     combine = serializers.BooleanField(default=False)
     category = serializers.ChoiceField(
         choices=['Funding Sources', 'Collaborators'],

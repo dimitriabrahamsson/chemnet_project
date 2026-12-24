@@ -1457,3 +1457,106 @@ class ForeignFunderNameRuleTests(TestCase):
         }
         for name, category in cases.items():
             self.assertEqual(classify_by_name(name), category, name)
+
+
+class ExploreIndexTests(TestCase):
+    """utils/explore.py: institutions from affiliations, ranked suggestions, one view of studies."""
+
+    def test_institution_names(self):
+        from networkviewer.utils.explore import institutions_in_entry
+
+        self.assertEqual(
+            institutions_in_entry('Department of Chemistry, Stanford University, Stanford, California 94305, United States'),
+            ('Stanford University',),
+        )
+        self.assertEqual(
+            institutions_in_entry('College of Environmental Science and Engineering, Peking University, Beijing 100871, China'),
+            ('Peking University',),
+        )
+        self.assertEqual(
+            institutions_in_entry('Research Center for Eco-Environmental Sciences, Chinese Academy of Sciences, Beijing 100085, China'),
+            ('Chinese Academy of Sciences',),
+        )
+        self.assertEqual(institutions_in_entry('Department of Chemistry, 12 Main Street'), ())
+
+    def test_rank_names_puts_word_starts_and_big_names_first(self):
+        from networkviewer.utils.explore import rank_names
+
+        names = ['Ouyang Foundation', 'Yang Trust', 'Yangtze Fund', 'Big Yang Co']
+        counts = {'Yangtze Fund': 50, 'Yang Trust': 3, 'Big Yang Co': 9}
+        self.assertEqual(rank_names('yang', names, counts), ['Yangtze Fund', 'Yang Trust', 'Big Yang Co', 'Ouyang Foundation'])
+        self.assertEqual(rank_names('y', [], {}), [])
+
+    def _index(self):
+        from types import SimpleNamespace
+        from networkviewer.utils.explore import StudyIndex
+
+        main = pd.DataFrame({
+            'Funding Sources': ['Acme Corp; NSF', 'NSF', 'NSF', ''],
+            'Authors': ['One, A., Two, B.', 'Two, B., Three, C.', 'Three, C., Four, D.', 'One, A.'],
+            'Chemicals with InChIKey': ['benzene (UHOVQNZJYSORNB-UHFFFAOYSA-N)', 'benzene (UHOVQNZJYSORNB-UHFFFAOYSA-N); toluene (YXFVVABEGXRONW-UHFFFAOYSA-N)', 'epa', ''],
+            'Affiliations': ['Acme Corp, Houston, Texas 77002, United States | Stanford University, Stanford, CA 94305, United States',
+                             'Stanford University, Stanford, CA 94305, United States | Yale University, New Haven, CT 06520, United States',
+                             'Yale University, New Haven, CT 06520, United States', ''],
+        })
+        ties = SimpleNamespace(years=[2010, 2015, 2020, None], groups=['both', 'neither', 'authored', 'neither'])
+        categories = {'Acme Corp': 'Company', 'NSF': 'Government'}
+        return StudyIndex(main, ties, lambda name: categories.get(name, 'Unknown'), {}, lambda entries: ['United States' for _ in entries])
+
+    def test_view_counts_studies_and_industry_ties(self):
+        index = self._index()
+        items, total = index.view([0, 1, 2, 3], 'institutions')
+        by_name = {item['name']: item for item in items}
+        self.assertEqual(by_name['Stanford University']['studies'], 2)
+        self.assertEqual(by_name['Stanford University']['industry_any'], 1)
+        self.assertEqual(by_name['Stanford University']['industry_funded'], 1)
+        self.assertEqual(by_name['Yale University']['industry_authored'], 1)
+        chemicals, _ = index.view([0, 1, 2], 'chemicals')
+        self.assertEqual([(c['name'], c['studies']) for c in chemicals], [('Benzene', 2), ('Toluene', 1)])  # "epa" is not a chemical
+        funders, _ = index.view([0, 1, 2], 'funders', funder_type='company')
+        self.assertEqual([(f['name'], f['category']) for f in funders], [('Acme Corp', 'Company')])
+        coauthors, _ = index.view([1, 2], 'coauthors', exclude=('Three, C.',))
+        self.assertEqual(sorted(c['name'] for c in coauthors), ['Four, D.', 'Two, B.'])
+
+    def test_filters(self):
+        index = self._index()
+        self.assertEqual(index.filter_positions([0, 1, 2, 3], industry='only'), [0, 2])
+        self.assertEqual(index.filter_positions([0, 1, 2, 3], year_from=2012, year_to=2018), [1])
+        self.assertEqual(index.tie_summary([0, 1, 2]), {'both': 1, 'funded': 0, 'authored': 1, 'neither': 1})
+        self.assertEqual(index.year_range([0, 1, 2, 3]), [2010, 2020])
+
+
+class ExploreAPITests(TestCase):
+    def test_bad_kind_and_view_are_rejected(self):
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+
+        factory = APIRequestFactory()
+        response = api_views.ExploreAPI.as_view()(factory.get('/api/explore/', {'kind': 'x', 'name': 'y'}))
+        self.assertEqual(response.status_code, 400)
+        response = api_views.ExploreAPI.as_view()(factory.get('/api/explore/', {'kind': 'funder', 'name': 'y', 'view': 'funders'}))
+        self.assertEqual(response.status_code, 400)
+        response = api_views.SuggestAPI.as_view()(factory.get('/api/suggest/', {'kind': 'funder', 'q': 'a'}))
+        self.assertEqual(response.data['suggestions'], [])
+
+
+class ResearcherPersonTests(TestCase):
+    def test_matches_carry_the_person_that_explore_takes(self):
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+        from networkviewer.network_functions import comparing_researchers
+
+        if comparing_researchers.empty:
+            self.skipTest('no researcher data loaded')
+        position = int(comparing_researchers['StudyCount'].astype(int).values.argmax())
+        name = comparing_researchers.iloc[position]['Researcher']
+        factory = APIRequestFactory()
+        response = api_views.ResearcherSearchAPI.as_view()(
+            factory.post('/api/researchers/', {'researcher': name, 'person': position}, format='json'))
+        self.assertTrue(response.data['success'])
+        self.assertEqual(response.data['profile']['person'], position)
+        ties = api_views.IndustryTiesAPI.as_view()(
+            factory.get('/api/industry-ties/', {'kind': 'researcher', 'name': name, 'person': position}))
+        explore = api_views.ExploreAPI.as_view()(
+            factory.get('/api/explore/', {'kind': 'researcher', 'name': name, 'person': position, 'view': 'funders'}))
+        self.assertEqual(ties.data['studies'], explore.data['studies'])

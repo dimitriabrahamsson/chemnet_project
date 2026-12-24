@@ -1831,6 +1831,17 @@ def researcher_graph_key(row):
     return hashlib.sha1(positions.encode('utf-8')).hexdigest()[:12]
 
 
+def get_researcher_by_person(person):
+    """The one person at row ``person`` of comparing_researchers, with collaborators (empty if out of range)."""
+    try:
+        person = int(person)
+    except (TypeError, ValueError):
+        return comparing_researchers.iloc[0:0]
+    if not 0 <= person < len(comparing_researchers):
+        return comparing_researchers.iloc[0:0]
+    return with_collaborators(main, comparing_researchers.iloc[[person]], is_country=_is_country)
+
+
 def get_researcher_rows(researcher):
     return author_rows(main, researcher)
 
@@ -3408,6 +3419,25 @@ for _frame, _column in ((comparing_unis, 'Companies'), (comparing_researchers, '
 industry_ties = IndustryTies(
     main, company_classification_dict, os.path.join(_DATA_CACHE_DIR, 'industry_affiliations.json'),
 )
+
+_study_index = None
+
+
+def funder_category(name):
+    """A funder's type from the saved classifications only (no web lookups); 'Unknown' if unlisted."""
+    return company_classification_dict.get(str(name or '').strip(), 'Unknown') or 'Unknown'
+
+
+
+def get_study_index():
+    """The per-study lists behind the search pages' charts (utils/explore.py), built on first use."""
+    global _study_index
+    if _study_index is None:
+        from .utils.explore import StudyIndex
+        _study_index = StudyIndex(
+            main, industry_ties, funder_category, canonical_names_by_inchikey(main), extract_country_list,
+        )
+    return _study_index
 
 
 def get_pubchem_image_url(chemical_name, inchikey=None):
