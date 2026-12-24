@@ -68,7 +68,7 @@ from .utils.funder_aliases import (
 from .utils.funder_rules import classify_by_name, fill_unknown_categories
 from .utils.graph_style import style_network
 from .utils.industry_ties import IndustryTies
-from .utils.derived_tables import build_all_cached as build_derived_tables_cached, merge_university_rows, with_collaborators
+from .utils.derived_tables import build_all_cached as build_derived_tables_cached, cached_build, merge_university_rows, with_collaborators
 from .utils.chemical_classes import class_for_term, is_member as is_class_member
 from .utils.chemical_groups import (
     ALL as ALL_CHEMICALS,
@@ -894,6 +894,27 @@ def normalize_funding_source_text(text):
     text = str(text).lower()
     text = re.sub(r"\s+", " ", text).strip()
     return text
+def funding_source_study_counts(rows):
+    """Studies (distinct DOIs) of ``rows`` that name each funder, keyed by
+    normalize_funding_source_text(name).
+
+    One pass over the rows; the same counts as filtering ``rows`` with
+    funding_source_match_mask for every funder in turn, which took seconds
+    for chemicals with hundreds of funders.
+    """
+    parts_by_study = {}
+    missing_doi = object()
+    for doi, cell in zip(rows['DOI'], rows['Funding Sources']):
+        if pd.isna(cell):
+            continue
+        key = missing_doi if pd.isna(doi) else doi
+        parts = parts_by_study.setdefault(key, set())
+        parts.update(
+            normalize_funding_source_text(part) for part in str(cell).split(';') if part.strip()
+        )
+    return Counter(part for parts in parts_by_study.values() for part in parts)
+
+
 def funding_source_match_mask(funding_sources_series, target_name):
     normalized_target = normalize_funding_source_text(target_name)
     def matches(cell_value):
@@ -1130,10 +1151,11 @@ def _derived_tables_key():
 
 # Building these tables takes minutes on the full data, so they are saved to
 # data/cache/derived_tables.pkl.gz and reused until main.csv or the code changes.
+_DERIVED_TABLES_KEY = _derived_tables_key()
 _derived_tables = build_derived_tables_cached(
     main,
     os.path.join(_DATA_CACHE_DIR, 'derived_tables.pkl.gz'),
-    _derived_tables_key(),
+    _DERIVED_TABLES_KEY,
     is_country=_is_country,
     universities_of=lambda affiliations: extract_uni_affil(affiliations, university_keys),
     countries_of=extract_country_list,
@@ -1203,12 +1225,17 @@ company_assoc = company_assoc[company_assoc['Company'] != ''].reset_index(drop=T
 _company_assoc_lower = company_assoc['Company'].str.lower()
 
 
-def _company_assoc_row(company_name):
-    """Rows of company_assoc for a funder, exact name first, then ignoring case."""
+def _company_assoc_row(company_name, with_details=True):
+    """Rows of company_assoc for a funder, exact name first, then ignoring case.
+
+    with_details=False leaves ResearcherDetails as stored (usually empty):
+    classifying every author's affiliation takes tens of seconds for the
+    largest funders.
+    """
     row = company_assoc[company_assoc['Company'] == company_name]
     if row.empty:
         row = company_assoc[_company_assoc_lower == str(company_name).strip().lower()]
-    if not row.empty:
+    if not row.empty and with_details:
         row = row.copy()
         row['ResearcherDetails'] = row.apply(_populate_company_researcher_details, axis=1)
     return row
@@ -2988,8 +3015,33 @@ def sort_chemicals_specific_first(labeled_chemicals):
         name = re.sub(r'\s*\(\d+\)$', '', label.strip())
         return (is_generic_chemical(name), -count_key(label))
     return sorted(labeled_chemicals, key=_key)
+# The most items show_company_connections lists per kind. The largest funders
+# (NSFC: 20,000+ studies) have tens of thousands of affiliations and
+# researchers; counting the studies of each took over a minute and sent
+# megabytes nobody scrolls through. Only the most frequent are counted.
+MAX_LISTED_CONNECTIONS = 500
+
+
+def _most_frequent_distinct(values, limit=MAX_LISTED_CONNECTIONS, key=lambda value: value):
+    """Distinct ``values`` (first spelling of each ``key``), at most ``limit``, most frequent first.
+
+    Lists within the limit come back whole, in first-seen order.
+    """
+    first = {}
+    counts = Counter()
+    for value in values:
+        k = key(value)
+        if not k:
+            continue
+        counts[k] += 1
+        first.setdefault(k, value)
+    if len(counts) <= limit:
+        return list(first.values())
+    return [first[k] for k, _ in counts.most_common(limit)]
+
+
 def show_company_connections(company_name, company_funding_rows=None, chemical_group=ALL_CHEMICALS):
-    row = _company_assoc_row(company_name)
+    row = _company_assoc_row(company_name, with_details=False)
     if row.empty:
         print(f"Company '{company_name}' not found.")
         return False
@@ -3005,7 +3057,7 @@ def show_company_connections(company_name, company_funding_rows=None, chemical_g
     # Chemicals
     labeled_chemicals = []
     processed_inchikeys = set()
-    unique_no_inch_chemicals = []
+    unique_no_inch_chemicals = set()
     canonical_names = canonical_names_by_inchikey(company_funding_rows)
     for name, inchikey in parsed_chems:
         if inchikey and inchikey != 'Not Found':
@@ -3020,7 +3072,7 @@ def show_company_connections(company_name, company_funding_rows=None, chemical_g
         else:
             # Chemicals without InChIKey
             if name not in unique_no_inch_chemicals:
-                unique_no_inch_chemicals.append(name)
+                unique_no_inch_chemicals.add(name)
                 label = chemical_display_name(name)
                 if not chemical_in_group(label, chemical_group):
                     continue
@@ -3029,40 +3081,31 @@ def show_company_connections(company_name, company_funding_rows=None, chemical_g
     labeled_chemicals = sort_chemicals_specific_first(labeled_chemicals)
 
     # Countries
-    unique_countries = []
-    labeled_countries = []
-    country_affil_counts = {}
-    
-    for country in countries:
-        country_affil_counts[country] = country_affil_counts.get(country, 0) + 1
-
-    for country in country_affil_counts:
-        if country not in unique_countries:    
-            affiliation_count = country_affil_counts[country]
-            labeled_countries.append(f"{country} ({affiliation_count})")
-            unique_countries.append(country)
+    country_affil_counts = Counter(countries)
+    labeled_countries = [f"{country} ({count})" for country, count in country_affil_counts.items()]
     labeled_countries = sorted(labeled_countries, key=count_key, reverse=True)
 
-    # Affiliations 
-    unique_affiliations = []
+    # Affiliations (skipping authors with no affiliation of their own)
     labeled_affiliations = []
-    
-    for affil in affiliations:
-        if not str(affil or '').strip():
-            continue  # author with no affiliation of their own
-        if affil not in unique_affiliations:
-            study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil, normalize=casefold_text)
-            labeled_affiliations.append(f"{affil} ({study_count})")
-            unique_affiliations.append(affil)
+    for affil in _most_frequent_distinct(affiliations, key=lambda value: value if str(value or '').strip() else None):
+        study_count = count_studies_containing(company_funding_rows, 'Affiliations', affil, normalize=casefold_text)
+        labeled_affiliations.append(f"{affil} ({study_count})")
     labeled_affiliations = sorted(labeled_affiliations, key=count_key, reverse=True)
+
     # Researchers
-    unique_researchers = set()
-    researcher_categories = {}
-    labeled_researchers = []
-
+    listed_researchers = _most_frequent_distinct(res_list, key=normalize_name)
+    listed_keys = {normalize_name(res) for res in listed_researchers}
     if not isinstance(researcher_details, list) or not researcher_details:
-        researcher_details = build_company_researcher_details(res_list, affiliations)
+        # Classify the affiliations of the listed researchers only.
+        pairs = list(zip(res_list, affiliations if isinstance(affiliations, list) else []))
+        if isinstance(res_list, list) and len(res_list) > len(pairs):
+            pairs += [(res, '') for res in res_list[len(pairs):]]
+        pairs = [(res, affil) for res, affil in pairs if normalize_name(res) in listed_keys]
+        researcher_details = build_company_researcher_details(
+            [res for res, _ in pairs], [affil for _, affil in pairs]
+        )
 
+    researcher_categories = {}
     for entry in researcher_details:
         res, _, researcher_category = parse_collaborator_details(entry)
         if not res:
@@ -3071,25 +3114,19 @@ def show_company_connections(company_name, company_funding_rows=None, chemical_g
         if researcher_key not in researcher_categories or researcher_categories[researcher_key] == 'Unknown':
             researcher_categories[researcher_key] = researcher_category or 'Unknown'
 
-    for res in res_list:
-        researcher_key = normalize_name(res)
-        if researcher_key not in unique_researchers:
-            study_count = count_author_studies(company_funding_rows, res)
-
-            category_label = researcher_categories.get(researcher_key, 'Unknown')
-            labeled_researchers.append(f"{res} [{category_label}] ({study_count})")
-            unique_researchers.add(researcher_key)
+    labeled_researchers = []
+    for res in listed_researchers:
+        study_count = count_author_studies(company_funding_rows, res)
+        category_label = researcher_categories.get(normalize_name(res), 'Unknown')
+        labeled_researchers.append(f"{res} [{category_label}] ({study_count})")
     labeled_researchers = sorted(labeled_researchers, key=count_key, reverse=True)
+
     # Universities
-    unique_universities = []
     labeled_universities = []
-    
-    for uni in universities:
-        if uni not in unique_universities:
-            # Count studies mentioning this university
-            study_count = count_studies_containing(company_funding_rows, 'Affiliations', uni, normalize=casefold_text)
-            labeled_universities.append(f"{uni} ({study_count})")
-            unique_universities.append(uni)
+    for uni in _most_frequent_distinct(universities):
+        # Count studies mentioning this university
+        study_count = count_studies_containing(company_funding_rows, 'Affiliations', uni, normalize=casefold_text)
+        labeled_universities.append(f"{uni} ({study_count})")
     labeled_universities = sorted(labeled_universities, key=count_key, reverse=True)
     return {
         "Affiliations": labeled_affiliations,
@@ -3141,15 +3178,13 @@ def show_uni_connections(university, uni_rows=None, chemical_group=ALL_CHEMICALS
     # Companies
     seen_company_keys = set()
     labeled_companies = []
-    
+    funder_counts = funding_source_study_counts(uni_main)
+
     for comp in companies:
         original_name, _ = extract_name_and_class(comp)
         company_key = original_name.strip().lower()
         if company_key not in seen_company_keys:
-            studies = uni_main[
-                funding_source_match_mask(uni_main["Funding Sources"], original_name)
-            ]
-            study_count = len(studies.drop_duplicates(subset=['DOI']))
+            study_count = funder_counts.get(normalize_funding_source_text(original_name), 0)
             labeled_companies.append(f"{comp} ({study_count})")
             seen_company_keys.add(company_key)
     labeled_companies = sorted(labeled_companies, key=count_key, reverse=True)
@@ -3183,6 +3218,7 @@ def show_res_connections(researcher, matches=None, researcher_rows=None, categor
     funding_categories = {}
     labeled_companies = []
     labeled_collaborators = []
+    funder_counts = None
     for comp in collaborator_data:
         original_name, _, collaborator_category = parse_collaborator_details(comp)
         if not original_name:
@@ -3210,10 +3246,9 @@ def show_res_connections(researcher, matches=None, researcher_rows=None, categor
                 company_classification_dict[normalized_name] = funding_category
         funding_categories[company_key] = funding_category
         if company_key not in seen_company_keys:
-            studies = researcher_rows[
-                funding_source_match_mask(researcher_rows["Funding Sources"], original_name)
-            ]
-            study_count = len(studies.drop_duplicates(subset=['DOI']))
+            if funder_counts is None:
+                funder_counts = funding_source_study_counts(researcher_rows)
+            study_count = funder_counts.get(normalize_funding_source_text(original_name), 0)
             category_label = funding_categories.get(company_key, 'Unknown')
             labeled_companies.append(f"{original_name} [{category_label}] ({study_count})")
             seen_company_keys.add(company_key)
@@ -3247,14 +3282,12 @@ def show_chem_connections(chemical=None, inchikey=None, row=None):
     # for every company.
     chem_key = inchikey_val if (inchikey_val and inchikey_val != 'Not Found') else chemical
     chem_main = chemical_rows(main, chem_key)
+    funder_counts = funding_source_study_counts(chem_main)
     for comp in data:
         original_name, _ = extract_name_and_class(comp)
         company_key = original_name.strip().lower()
         if company_key not in seen_company_keys:
-            studies = chem_main[
-                funding_source_match_mask(chem_main["Funding Sources"], original_name)
-            ]
-            study_count = len(studies.drop_duplicates(subset=['DOI']))
+            study_count = funder_counts.get(normalize_funding_source_text(original_name), 0)
             labeled_companies.append(f"{comp} ({study_count})")
             seen_company_keys.add(company_key)
     labeled_companies = sorted(labeled_companies, key=count_key, reverse=True)
@@ -3344,10 +3377,10 @@ def show_chem_class_connections(cls):
         return cached
     rows = chemical_class_rows(cls)
     labeled_companies = []
+    funder_counts = funding_source_study_counts(rows)
     for comp in chemical_class_funder_labels(cls):
         original_name, _ = extract_name_and_class(comp)
-        studies = rows[funding_source_match_mask(rows["Funding Sources"], original_name)]
-        study_count = len(studies.drop_duplicates(subset=['DOI']))
+        study_count = funder_counts.get(normalize_funding_source_text(original_name), 0)
         if study_count:
             labeled_companies.append(f"{comp} ({study_count})")
     connections = {
@@ -3420,23 +3453,39 @@ industry_ties = IndustryTies(
     main, company_classification_dict, os.path.join(_DATA_CACHE_DIR, 'industry_affiliations.json'),
 )
 
-_study_index = None
-
-
 def funder_category(name):
     """A funder's type from the saved classifications only (no web lookups); 'Unknown' if unlisted."""
     return company_classification_dict.get(str(name or '').strip(), 'Unknown') or 'Unknown'
 
 
+def _build_study_index():
+    from .utils.explore import StudyIndex
+    return StudyIndex(
+        main, industry_ties, funder_category, canonical_names_by_inchikey(main), extract_country_list,
+    )
+
+
+def _load_study_index():
+    """The search pages' StudyIndex, from data/cache/study_index.pkl.gz when it matches the data.
+
+    Parsing every study takes about a minute on 80,000 studies (several on
+    PythonAnywhere), which is longer than a visitor waits, so it is built
+    when the server starts (or by manage.py warm_data), never in a request.
+    """
+    from .utils.explore import StudyIndex
+    state = cached_build(
+        os.path.join(_DATA_CACHE_DIR, 'study_index.pkl.gz'),
+        _DERIVED_TABLES_KEY,
+        lambda: _build_study_index().state(),
+    )
+    return StudyIndex.from_state(state, industry_ties, funder_category)
+
+
+_study_index = _load_study_index()
+
 
 def get_study_index():
-    """The per-study lists behind the search pages' charts (utils/explore.py), built on first use."""
-    global _study_index
-    if _study_index is None:
-        from .utils.explore import StudyIndex
-        _study_index = StudyIndex(
-            main, industry_ties, funder_category, canonical_names_by_inchikey(main), extract_country_list,
-        )
+    """The per-study lists behind the search pages' charts (utils/explore.py)."""
     return _study_index
 
 
@@ -4504,3 +4553,19 @@ def get_funding_source_row(company_name):
         "description": description,
         "wiki_url": wiki_url,
     }
+
+
+# Build the indexes that searches of all studies use (university, researcher
+# and affiliation lookups) now, while the server starts, instead of in the
+# first search of each kind.
+def _pin_search_indexes():
+    from .utils.author_matching import normalize_author_text
+    from .utils.substring_index import pin_index
+    pin_index(main, 'Affiliations', casefold_text)
+    pin_index(main, 'Authors', casefold_text)
+    pin_index(main, 'Authors', normalize_author_text)
+    pin_index(comparing_unis, 'University', casefold_text)
+
+
+_pin_search_indexes()
+

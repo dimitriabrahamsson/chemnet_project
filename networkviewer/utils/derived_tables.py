@@ -346,6 +346,11 @@ def build_all_cached(main, cache_path, key, **kwargs):
     80,000 studies). The key should change whenever the data or the code that
     shapes it changes; a stale or unreadable cache is simply rebuilt.
     """
+    return cached_build(cache_path, key, lambda: build_all(main, **kwargs))
+
+
+def cached_build(cache_path, key, build):
+    """``build()``, saved to cache_path (gzipped pickle) and reused while `key` stays the same."""
     try:
         with gzip.open(cache_path, 'rb') as handle:
             cached = pickle.load(handle)
@@ -353,7 +358,7 @@ def build_all_cached(main, cache_path, key, **kwargs):
             return cached['tables']
     except (OSError, EOFError, gzip.BadGzipFile, pickle.UnpicklingError, AttributeError, ImportError, TypeError, ValueError):
         pass
-    tables = build_all(main, **kwargs)
+    tables = build()
     try:
         os.makedirs(os.path.dirname(cache_path) or '.', exist_ok=True)
         temporary = f'{cache_path}.{os.getpid()}.tmp'

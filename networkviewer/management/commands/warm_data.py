@@ -3,7 +3,8 @@
     python manage.py warm_data
 
 Run it in a PythonAnywhere console after a new main.csv or a code update,
-then Reload: the web app finds data/cache/derived_tables.pkl.gz and starts in
+then Reload: the web app finds data/cache/derived_tables.pkl.gz and
+data/cache/study_index.pkl.gz (the search charts' index) and starts in
 well under a minute instead of rebuilding the tables.
 """
 

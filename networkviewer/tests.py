@@ -1560,3 +1560,52 @@ class ResearcherPersonTests(TestCase):
         explore = api_views.ExploreAPI.as_view()(
             factory.get('/api/explore/', {'kind': 'researcher', 'name': name, 'person': position, 'view': 'funders'}))
         self.assertEqual(ties.data['studies'], explore.data['studies'])
+
+
+class SearchSpeedTests(TestCase):
+    """Faster paths give the same answers as the slow ones they replace."""
+
+    def test_funder_counts_match_per_funder_masks(self):
+        from networkviewer.network_functions import (
+            funding_source_match_mask, funding_source_study_counts, normalize_funding_source_text,
+        )
+
+        rows = pd.DataFrame({
+            'DOI': ['a', 'a', 'b', 'c', None, None, 'd'],
+            'Funding Sources': ['NSF; EPA', 'nsf', 'EPA;  Dow  Chemical', None, 'NSF', 'NIH', ''],
+        })
+        counts = funding_source_study_counts(rows)
+        for name in ['NSF', 'EPA', 'Dow Chemical', 'NIH', 'Nobody']:
+            expected = len(rows[funding_source_match_mask(rows['Funding Sources'], name)].drop_duplicates(subset=['DOI']))
+            self.assertEqual(counts.get(normalize_funding_source_text(name), 0), expected, name)
+
+    def test_most_frequent_distinct(self):
+        from networkviewer.network_functions import _most_frequent_distinct
+
+        values = ['b', 'a', 'b', '', 'c', 'b', 'a']
+        self.assertEqual(_most_frequent_distinct(values, limit=5), ['b', 'a', 'c'])
+        self.assertEqual(_most_frequent_distinct(values, limit=2), ['b', 'a'])
+        self.assertEqual(_most_frequent_distinct(['Smith, J', 'smith, j', 'Doe'], key=str.lower), ['Smith, J', 'Doe'])
+
+    def test_study_index_state_round_trip(self):
+        from networkviewer.network_functions import get_study_index
+        from networkviewer.utils.explore import StudyIndex
+
+        index = get_study_index()
+        copy = StudyIndex.from_state(index.state(), index.ties, index.categorize)
+        positions = list(range(min(len(index.funders), 50)))
+        for view in ('funders', 'chemicals', 'institutions', 'countries'):
+            self.assertEqual(copy.view(positions, view), index.view(positions, view))
+
+    def test_examples_without_name_lists(self):
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+
+        factory = APIRequestFactory()
+        for view, key in [(api_views.ChemicalSearchAPI, 'all_chemical_names'),
+                          (api_views.CompanySearchAPI, 'all_company_names'),
+                          (api_views.ResearcherSearchAPI, 'all_researcher_names')]:
+            short = view.as_view()(factory.get('/x/', {'names': '0'}))
+            self.assertNotIn(key, short.data)
+            full = view.as_view()(factory.get('/x/'))
+            self.assertIn(key, full.data)

@@ -118,10 +118,25 @@ def casefold_text(value):
 
 
 _CACHE = {}
+# Indexes of the server's own tables (all studies), built when it starts and
+# never evicted: _CACHE is cleared when it fills up with per-search subsets,
+# and rebuilding an index of every study takes seconds.
+_PINNED = {}
+
+
+def pin_index(df, column, normalize=None):
+    """Build the index for ``df[column]`` now and keep it for the life of the process."""
+    cache_key = (id(df), column, normalize)
+    index = SubstringIndex(df[column].tolist(), normalize=normalize)
+    index._word_indexes()  # otherwise built by the first multi-word search
+    _PINNED[cache_key] = (weakref.ref(df), index)
 
 
 def _index_for(df, column, normalize):
     cache_key = (id(df), column, normalize)
+    pinned = _PINNED.get(cache_key)
+    if pinned is not None and pinned[0]() is df:
+        return pinned[1]
     cached = _CACHE.get(cache_key)
     if cached is not None and cached[0]() is df:
         return cached[1]
