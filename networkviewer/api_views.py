@@ -49,6 +49,10 @@ from .network_functions import (
     main,
     get_category_color,
     get_category_display_name,
+    funder_category,
+    get_researcher_by_person,
+    get_researcher_rows,
+    get_study_index,
 )
 from .utils.researcher_names import as_stored_order
 from .utils.search_helpers import (
@@ -58,12 +62,13 @@ from .utils.search_helpers import (
 )
 from .utils.company_classifications import get_company_classification_details, get_relationship_key
 from .utils.funder_profiles import get_funder_profile
-from .utils.chemical_classes import class_for_label_or_term, class_for_term
+from .utils.chemical_classes import CHEMICAL_CLASSES, class_for_label_or_term, class_for_term
 from .utils.chemical_profiles import chemical_profile
 from .utils.chemical_groups import GROUP_OPTIONS as CHEMICAL_GROUP_OPTIONS
 from .utils.chemical_groups import chemical_groups as chemical_group_names
 from .utils.chemical_matching import chemical_display_name
 import random
+import re
 import pandas as pd
 
 
@@ -765,7 +770,11 @@ class ResearcherSearchAPI(APIView):
         
         # Find all matches: one row per person who goes by this name.
         typed = researcher
-        all_matches = get_researcher_matches(researcher).reset_index(drop=True)
+        person = data.get('person')
+        if person is not None:
+            all_matches = get_researcher_by_person(person).reset_index(drop=True)
+        else:
+            all_matches = get_researcher_matches(researcher).reset_index(drop=True)
         matches = researcher_match_summaries(all_matches)
 
         if not matches:
@@ -1256,3 +1265,186 @@ class IndustryTiesAPI(APIView):
                 industry_ties.organisation_authors(organisation, positions) if organisation else None
             )
         return Response(payload)
+
+
+# -- Search pages: typed suggestions and the charted view (utils/explore.py) ----
+
+EXPLORE_VIEWS = {
+    'funder': ('chemicals', 'institutions', 'researchers', 'countries'),
+    'chemical': ('funders', 'institutions', 'researchers'),
+    'university': ('funders', 'chemicals', 'researchers'),
+    'researcher': ('funders', 'coauthors', 'chemicals'),
+}
+
+
+def _int_param(request, name):
+    try:
+        return int(request.GET.get(name))
+    except (TypeError, ValueError):
+        return None
+
+
+def _entity_rows(kind, name, inchikey='', person=None):
+    """(rows of main, shown name, names to leave out of the view) for one search, or (None, name, ())."""
+    from .utils.chemical_matching import chemical_rows
+    from .utils.funder_search import resolve_funder_name
+
+    if kind == 'chemical':
+        chemical_class = None if inchikey else class_for_label_or_term(name)
+        if chemical_class:
+            return chemical_class_rows(chemical_class), chemical_class.label, ()
+        key = inchikey if inchikey and inchikey not in ('Error', 'Not Found') else name
+        return chemical_rows(main, key), name, ()
+    if kind == 'funder':
+        funder = resolve_funder_name(name, ALL_COMPANY_NAME_LOOKUP)
+        return get_company_funding_rows(funder), funder, (funder,)
+    if kind == 'university':
+        return get_university_rows(name), name, ()
+    if person is not None:
+        matches = get_researcher_by_person(person)
+        if matches.empty:
+            return None, name, ()
+        row = matches.iloc[0]
+        positions = sorted(set(row['Papers'] or []))
+        return main.iloc[positions], row['Researcher'], tuple(row['Names']) + (row['Researcher'],)
+    rows = get_researcher_rows(name)
+    if rows.empty and ',' not in name:
+        rows = get_researcher_rows(as_stored_order(name))
+    return rows, name, (name, as_stored_order(name))
+
+
+class ExploreAPI(APIView):
+    """One search's studies, broken down by a view, with industry ties per item.
+
+    GET ?kind=funder|chemical|university|researcher&name=...&view=...
+    Optional: inchikey, person (researcher row from /api/suggest/),
+    industry=all|highlight|only, year_from, year_to, group (chemical
+    group, chemicals view), funder_type (funders view).
+    """
+
+    def get(self, request):
+        from .utils.explore import INDUSTRY_FILTERS
+
+        kind = (request.GET.get('kind') or '').strip().lower()
+        name = (request.GET.get('name') or '').strip()
+        if kind not in EXPLORE_VIEWS:
+            return Response({'success': False, 'error': f'kind must be one of {", ".join(EXPLORE_VIEWS)}'}, status=400)
+        views = EXPLORE_VIEWS[kind]
+        view = (request.GET.get('view') or views[0]).strip().lower()
+        if view not in views:
+            return Response({'success': False, 'error': f'view must be one of {", ".join(views)}'}, status=400)
+        industry = (request.GET.get('industry') or 'all').strip().lower()
+        if industry not in INDUSTRY_FILTERS:
+            industry = 'all'
+        group = request.GET.get('group') or 'All'
+        if group not in CHEMICAL_GROUP_OPTIONS:
+            group = 'All'
+        inchikey = (request.GET.get('inchikey') or '').strip().upper()
+        person = _int_param(request, 'person')
+        if not name and not inchikey and person is None:
+            return Response({'success': False, 'error': 'name is required'}, status=400)
+
+        rows, shown, exclude = _entity_rows(kind, name, inchikey, person)
+        if rows is None or rows.empty:
+            return Response({'success': False, 'kind': kind, 'name': shown, 'message': f"No studies found for '{shown}'"})
+
+        index = get_study_index()
+        all_positions = [p for p in main.index.get_indexer(rows.index) if p >= 0]
+        positions = index.filter_positions(
+            all_positions, industry=industry,
+            year_from=_int_param(request, 'year_from'), year_to=_int_param(request, 'year_to'),
+        )
+        items, total_items = index.view(
+            positions, view,
+            exclude=exclude if view in ('coauthors', 'funders') else (),
+            chemical_group=group,
+            funder_type=request.GET.get('funder_type') or 'all',
+        )
+        for item in items:
+            if 'category' in item:
+                item['category_label'] = get_category_display_name(item['category'])
+        return Response({
+            'success': True,
+            'kind': kind,
+            'name': shown,
+            'view': view,
+            'views': list(views),
+            'studies': len(positions),
+            'all_studies': len(set(all_positions)),
+            'years': index.year_range(all_positions),
+            'ties': index.tie_summary(positions),
+            'items': items,
+            'total_items': total_items,
+        })
+
+
+class SuggestAPI(APIView):
+    """Typed suggestions for the search boxes: name, type and number of studies.
+
+    GET ?kind=funder|chemical|university|researcher&q=...
+    """
+
+    _universities = None
+
+    def get(self, request):
+        from .utils.explore import is_university_name, rank_names, institutions_in_entry
+
+        kind = (request.GET.get('kind') or '').strip().lower()
+        q = (request.GET.get('q') or '').strip()
+        if kind not in EXPLORE_VIEWS:
+            return Response({'success': False, 'error': f'kind must be one of {", ".join(EXPLORE_VIEWS)}'}, status=400)
+        if len(q) < 2:
+            return Response({'success': True, 'suggestions': []})
+        suggestions = []
+        if kind == 'funder':
+            for funder in rank_names(q, ALL_COMPANY_NAMES, FUNDER_STUDY_COUNTS):
+                category = funder_category(funder)
+                suggestions.append({
+                    'name': funder, 'type': get_category_display_name(category), 'category': category,
+                    'studies': int(FUNDER_STUDY_COUNTS.get(funder, 0)),
+                })
+        elif kind == 'chemical':
+            folded = q.casefold()
+            for cls in CHEMICAL_CLASSES:
+                if folded in cls.label.casefold() or any(term.startswith(folded) for term in cls.terms):
+                    suggestions.append({'name': cls.label, 'type': 'Class of chemicals', 'is_class': True})
+            index = get_study_index()
+            for chemical in rank_names(q, list(index.chemical_studies), index.chemical_studies, limit=8 - len(suggestions[:3])):
+                suggestions.append({'name': chemical, 'type': 'Chemical', 'studies': index.chemical_studies[chemical]})
+            suggestions = suggestions[:8]
+        elif kind == 'university':
+            index = get_study_index()
+            if SuggestAPI._universities is None:
+                SuggestAPI._universities = {
+                    label: index.institution_studies[key]
+                    for key, label in index.institution_label.items() if is_university_name(label)
+                }
+            for university in rank_names(q, list(SuggestAPI._universities), SuggestAPI._universities):
+                suggestions.append({'name': university, 'type': 'University', 'studies': SuggestAPI._universities[university]})
+        else:
+            words = [w for w in re.split(r'[\s,]+', q.casefold()) if w]
+            starts = [re.compile(r'(?:^|[\s,.\-])' + re.escape(word)) for word in words]
+            found = []
+            for position, (shown, count) in enumerate(zip(RESEARCHER_FOLDED, comparing_researchers['StudyCount'])):
+                if all(word in shown for word in words):
+                    # Names whose words start with what was typed come first ("Yang, Xin" before "Ouyang, Xin").
+                    found.append((not all(p.search(shown) for p in starts), -int(count), position))
+            for _, _, position in sorted(found)[:8]:
+                row = comparing_researchers.iloc[position]
+                place = institutions_in_entry(row['Affiliation'] or '')
+                fallback = ', '.join(part.strip() for part in str(row['Affiliation'] or '').split(',')[:2]).strip(', ')
+                suggestions.append({
+                    'name': row['Researcher'], 'person': int(position),
+                    'type': place[0] if place else (fallback or 'Affiliation unknown'),
+                    'studies': int(row['StudyCount']),
+                    'years': [None if pd.isna(row['FirstYear']) else int(row['FirstYear']),
+                              None if pd.isna(row['LastYear']) else int(row['LastYear'])],
+                })
+        return Response({'success': True, 'suggestions': suggestions})
+
+
+# Researcher names with every spelling, case folded, for SuggestAPI.
+RESEARCHER_FOLDED = [
+    ' '.join({str(row_name)} | {str(n) for n in names}).casefold()
+    for row_name, names in zip(comparing_researchers['Researcher'], comparing_researchers['Names'])
+]
