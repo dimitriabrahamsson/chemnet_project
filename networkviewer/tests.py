@@ -268,6 +268,19 @@ class BuildMainCsvTests(TestCase):
         self.assertEqual(set(papers["Journal"]), {"Environmental Science & Technology", "ACS Omega"})
         self.assertEqual(len(papers), (2017 - 2002 + 1) + (2017 - 2016 + 1))
 
+    def test_drops_company_listed_beside_its_own_foundation(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+        from build_main_csv import drop_company_beside_own_foundation as drop
+
+        self.assertEqual(drop("Novo Nordisk; NIH; Novo Nordisk Fonden"), "NIH; Novo Nordisk Fonden")
+        self.assertEqual(drop("H. Lundbeck A/S; Lundbeck Foundation"), "Lundbeck Foundation")
+        self.assertEqual(drop("Novo Nordisk Pharma; Sanofi"), "Novo Nordisk Pharma; Sanofi")
+        self.assertEqual(drop("Pfizer"), "Pfizer")
+        cdc = "Centers for Disease Control and Prevention; Centers for Disease Control and Prevention Foundation"
+        self.assertEqual(drop(cdc), cdc)
+
 
 class FundingStatsTests(TestCase):
     def test_counts_each_funder_once_per_study_and_skips_placeholders(self):

@@ -54,6 +54,7 @@ JOURNALS = {
     'jafc': ('Journal of Agricultural and Food Chemistry', 'jafc_papers_', 2014),
     'omega': ('ACS Omega', 'omega_papers_', 2016),
     'estl': ('Environmental Science & Technology Letters', 'estl_papers_', 2014),
+    'ehp': ('Environmental Health Perspectives', 'ehp_papers_', 2014),
 }
 
 OUTPUT_COLUMNS = [
@@ -100,6 +101,39 @@ def fix_chemical_items(cell):
     return '; '.join(items)
 
 
+_FOUNDATION = re.compile(r'^(?P<base>.+?)\s+(?:Fonden|Foundation|Fond|Stiftung|Fondation)$', re.I)
+_LEGAL = re.compile(r'\b(?:A/S|AS|AB|AG|GmbH|Inc|Ltd|plc|Co|Company|Corporation|S\.?A)\.?$', re.I)
+
+
+# Only companies whose same-named foundation is a separate funder; a general
+# rule would also drop e.g. "Centers for Disease Control and Prevention" beside
+# the "CDC Foundation".
+_COMPANIES_WITH_OWN_FOUNDATION = {'novo nordisk', 'lundbeck', 'carlsberg', 'velux', 'villum'}
+
+
+def _company_key(name):
+    name = _LEGAL.sub('', name).strip(' ,.')
+    name = re.sub(r'^(?:[A-Z]\.\s*)+', '', name)  # "H. Lundbeck" -> "Lundbeck"
+    return name.casefold()
+
+
+def drop_company_beside_own_foundation(cell):
+    """OpenAlex often lists a company next to its foundation when only the
+    foundation funded the work ("Novo Nordisk; Novo Nordisk Fonden",
+    "H. Lundbeck A/S; Lundbeck Foundation"). Drop the company in that case."""
+    if not isinstance(cell, str) or ';' not in cell:
+        return cell
+    names = [n.strip() for n in cell.split(';') if n.strip()]
+    bases = {m.group('base').casefold() for m in map(_FOUNDATION.match, names) if m}
+    if not bases:
+        return cell
+    bases &= _COMPANIES_WITH_OWN_FOUNDATION
+    if not bases:
+        return cell
+    kept = [n for n in names if _FOUNDATION.match(n) or _company_key(n) not in bases]
+    return '; '.join(kept)
+
+
 def load_years(folder, journals=('est',)):
     frames = []
     for key in journals:
@@ -131,6 +165,10 @@ def build(folder, journals=('est',)):
         reference_texts=pd.concat([papers['Affiliations'], papers['Authors'], papers['Title']]),
     )
     papers['Funding Sources'] = papers['Funding Sources'].map(repair.repair_cell)
+    if 'Funding Source Origin' in papers.columns:
+        from_openalex = papers['Funding Source Origin'].eq('openalex')
+        papers.loc[from_openalex, 'Funding Sources'] = (
+            papers.loc[from_openalex, 'Funding Sources'].map(drop_company_beside_own_foundation))
 
     papers['Chemicals with InChIKey'] = papers['Chemicals with InChIKey'].map(fix_chemical_items)
     papers['Chemicals Mentioned'] = papers['Chemicals Mentioned'].where(
