@@ -139,6 +139,12 @@ def _pubchem_alias_fallback(query, valid_names):
     return resolve_pubchem_alias_to_known_chemical(query, valid_names)
 
 
+def wants_name_lists(request):
+    """False for ?names=0: the search pages only need the examples, and the
+    full name lists are megabytes (19 MB for universities)."""
+    return str(request.query_params.get('names', '1')).strip().lower() not in {'0', 'false', 'no'}
+
+
 def get_request_mode(request):
     mode = request.query_params.get('mode', 'full')
     return mode if mode in {'full', 'connections', 'graph'} else 'full'
@@ -213,7 +219,7 @@ class ChemicalSearchAPI(APIView):
         
         return Response({
             'example_chemicals': random_examples,
-            'all_chemical_names': ALL_CHEMICAL_DISPLAY_NAMES,
+            **({'all_chemical_names': ALL_CHEMICAL_DISPLAY_NAMES} if wants_name_lists(request) else {}),
         })
     
     def post(self, request):
@@ -526,7 +532,7 @@ class CompanySearchAPI(APIView):
         
         return Response({
             'example_companies': random_examples,
-            'all_company_names': all_company_names,
+            **({'all_company_names': all_company_names} if wants_name_lists(request) else {}),
             'category_options': ['Affiliations', 'Chemicals', 'Researchers', 'Universities'],
             'chemical_group_options': CHEMICAL_GROUP_OPTIONS
         })
@@ -645,7 +651,7 @@ class UniversitySearchAPI(APIView):
         
         return Response({
             'example_universities': random_examples,
-            'all_university_names': all_university_names,
+            **({'all_university_names': all_university_names} if wants_name_lists(request) else {}),
             'category_options': ['Chemicals', 'Funding Sources'],
             'chemical_group_options': CHEMICAL_GROUP_OPTIONS
         })
@@ -754,7 +760,7 @@ class ResearcherSearchAPI(APIView):
         
         return Response({
             'example_researchers': random_examples,
-            'all_researcher_names': all_researcher_names
+            **({'all_researcher_names': all_researcher_names} if wants_name_lists(request) else {}),
         })
     
     def post(self, request):

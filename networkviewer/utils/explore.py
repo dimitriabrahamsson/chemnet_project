@@ -8,8 +8,9 @@ industry (an industry funder, an author with an industry affiliation, or
 both; see ``industry_ties.py``). Filters narrow the studies first: years,
 "only studies tied to industry", a chemical group, a funder type.
 
-``StudyIndex`` parses every study once (lazily, on the first request) so a
-view of a large funder is a loop over prepared lists, not over text.
+``StudyIndex`` parses every study once, when the server starts (and is saved
+with the other derived tables, see ``network_functions``), so a view of a
+large funder is a loop over prepared lists, not over text.
 """
 import re
 from collections import Counter, defaultdict
@@ -78,6 +79,10 @@ def is_university_name(name):
 class StudyIndex:
     """Per-study lists for every view, built once from the study table."""
 
+    # The parsed lists, which state() saves and from_state() restores.
+    STATE = ('funders', 'authors', 'chemicals', 'institutions', 'countries',
+             'institution_label', 'institution_studies', 'chemical_studies')
+
     def __init__(self, main, ties, categorize, canonical_chemical_names, countries_of):
         self.ties = ties
         self.categorize = categorize
@@ -121,6 +126,22 @@ class StudyIndex:
         self.institution_label = {key: counts.most_common(1)[0][0] for key, counts in spellings.items()}
         self.institution_studies = Counter(_key(name) for names in self.institutions for name in names)
         self.chemical_studies = Counter(name for names in self.chemicals for name in names)
+
+    def state(self):
+        """The parsed lists (no functions), to save between server starts."""
+        return {name: getattr(self, name) for name in self.STATE}
+
+    @classmethod
+    def from_state(cls, state, ties, categorize):
+        """A StudyIndex from state(), without parsing the studies again."""
+        index = cls.__new__(cls)
+        index.ties = ties
+        index.categorize = categorize
+        index.years = ties.years
+        index.groups = ties.groups
+        for name in cls.STATE:
+            setattr(index, name, state[name])
+        return index
 
     # -- filters ---------------------------------------------------------------
     def filter_positions(self, positions, industry='all', year_from=None, year_to=None):
