@@ -772,10 +772,15 @@ class ResearcherSearchAPI(APIView):
         typed = researcher
         person = data.get('person')
         if person is not None:
-            all_matches = get_researcher_by_person(person).reset_index(drop=True)
+            all_matches = get_researcher_by_person(person)
         else:
-            all_matches = get_researcher_matches(researcher).reset_index(drop=True)
+            all_matches = get_researcher_matches(researcher)
+        # Row of comparing_researchers for each match: the "person" that /api/explore/ takes.
+        persons = [int(p) for p in comparing_researchers.index.get_indexer(all_matches.index)]
+        all_matches = all_matches.reset_index(drop=True)
         matches = researcher_match_summaries(all_matches)
+        for match, position in zip(matches, persons):
+            match['person'] = position
 
         if not matches:
             # Names are stored "Last, First"; also try the typed name that way round.
@@ -1251,6 +1256,11 @@ class IndustryTiesAPI(APIView):
             rows = get_company_funding_rows(name)
         elif kind == 'university':
             rows = get_university_rows(name)
+        elif _int_param(request, 'person') is not None:
+            # One person picked among same-named researchers.
+            rows, _, _ = _entity_rows('researcher', name, person=_int_param(request, 'person'))
+            if rows is None:
+                rows = main.iloc[0:0]
         else:
             # Names are stored "Last, First"; the researcher search returns them that way.
             rows = get_researcher_rows(name)

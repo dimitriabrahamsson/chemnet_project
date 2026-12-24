@@ -1538,3 +1538,25 @@ class ExploreAPITests(TestCase):
         self.assertEqual(response.status_code, 400)
         response = api_views.SuggestAPI.as_view()(factory.get('/api/suggest/', {'kind': 'funder', 'q': 'a'}))
         self.assertEqual(response.data['suggestions'], [])
+
+
+class ResearcherPersonTests(TestCase):
+    def test_matches_carry_the_person_that_explore_takes(self):
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+        from networkviewer.network_functions import comparing_researchers
+
+        if comparing_researchers.empty:
+            self.skipTest('no researcher data loaded')
+        position = int(comparing_researchers['StudyCount'].astype(int).values.argmax())
+        name = comparing_researchers.iloc[position]['Researcher']
+        factory = APIRequestFactory()
+        response = api_views.ResearcherSearchAPI.as_view()(
+            factory.post('/api/researchers/', {'researcher': name, 'person': position}, format='json'))
+        self.assertTrue(response.data['success'])
+        self.assertEqual(response.data['profile']['person'], position)
+        ties = api_views.IndustryTiesAPI.as_view()(
+            factory.get('/api/industry-ties/', {'kind': 'researcher', 'name': name, 'person': position}))
+        explore = api_views.ExploreAPI.as_view()(
+            factory.get('/api/explore/', {'kind': 'researcher', 'name': name, 'person': position, 'view': 'funders'}))
+        self.assertEqual(ties.data['studies'], explore.data['studies'])
