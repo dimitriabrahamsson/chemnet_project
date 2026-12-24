@@ -278,6 +278,8 @@ class BuildMainCsvTests(TestCase):
         self.assertEqual(drop("H. Lundbeck A/S; Lundbeck Foundation"), "Lundbeck Foundation")
         self.assertEqual(drop("Novo Nordisk Pharma; Sanofi"), "Novo Nordisk Pharma; Sanofi")
         self.assertEqual(drop("Pfizer"), "Pfizer")
+        cdc = "Centers for Disease Control and Prevention; Centers for Disease Control and Prevention Foundation"
+        self.assertEqual(drop(cdc), cdc)
 
 
 class FundingStatsTests(TestCase):

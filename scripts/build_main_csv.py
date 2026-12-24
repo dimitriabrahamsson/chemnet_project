@@ -105,6 +105,12 @@ _FOUNDATION = re.compile(r'^(?P<base>.+?)\s+(?:Fonden|Foundation|Fond|Stiftung|F
 _LEGAL = re.compile(r'\b(?:A/S|AS|AB|AG|GmbH|Inc|Ltd|plc|Co|Company|Corporation|S\.?A)\.?$', re.I)
 
 
+# Only companies whose same-named foundation is a separate funder; a general
+# rule would also drop e.g. "Centers for Disease Control and Prevention" beside
+# the "CDC Foundation".
+_COMPANIES_WITH_OWN_FOUNDATION = {'novo nordisk', 'lundbeck', 'carlsberg', 'velux', 'villum'}
+
+
 def _company_key(name):
     name = _LEGAL.sub('', name).strip(' ,.')
     name = re.sub(r'^(?:[A-Z]\.\s*)+', '', name)  # "H. Lundbeck" -> "Lundbeck"
@@ -119,6 +125,9 @@ def drop_company_beside_own_foundation(cell):
         return cell
     names = [n.strip() for n in cell.split(';') if n.strip()]
     bases = {m.group('base').casefold() for m in map(_FOUNDATION.match, names) if m}
+    if not bases:
+        return cell
+    bases &= _COMPANIES_WITH_OWN_FOUNDATION
     if not bases:
         return cell
     kept = [n for n in names if _FOUNDATION.match(n) or _company_key(n) not in bases]
