@@ -1217,6 +1217,58 @@ class IndustryTiesTests(TestCase):
         self.assertIsNone(ties.organisation_for_funder('National Science Foundation'))
 
 
+class StudyListTests(TestCase):
+    """utils/study_list.py: the studies behind a search, filtered by industry tie, as rows and CSV."""
+
+    def test_filters_rows_and_csv(self):
+        import csv
+        import io
+        from networkviewer.utils import study_list
+        from networkviewer.utils.industry_ties import IndustryTies
+
+        main = pd.DataFrame({
+            'Title': ['A', 'B', 'C', 'D'],
+            'DOI': ['10.1/a', 'https://doi.org/10.1/b', '', '10.1/d'],
+            'URL': ['', '', 'https://example.org/c', ''],
+            'Year': [2020, 2021, 2021, 2022],
+            'Journal': ['ES&T'] * 4,
+            'Abstract': ['First abstract.', '', '', ''],
+            'Authors': ['Smith, Ann, Lee, Bo'] * 4,
+            'Affiliations': [
+                'Stockholm University, Sweden | The Dow Chemical Company, Midland, Michigan',
+                'Stockholm University, Sweden | Stockholm University, Sweden',
+                'Stockholm University, Sweden | Exponent, Inc., Boulder, Colorado',
+                'Stockholm University, Sweden | Stockholm University, Sweden',
+            ],
+            'Funding Sources': ['Dow Chemical Company', 'Dow Chemical Company', 'National Science Foundation', ''],
+        })
+        ties = IndustryTies(main, {'Dow Chemical Company': 'Company', 'National Science Foundation': 'Government'})
+        positions = [0, 1, 2, 3, 1]
+        self.assertEqual(study_list.select(positions, ties.groups, ties.years, 'any'), [1, 2, 0])
+        self.assertEqual(study_list.select(positions, ties.groups, ties.years, 'authored', 'oldest'), [0, 2])
+        self.assertEqual(study_list.select(positions, ties.groups, ties.years, 'none'), [3])
+        counts = study_list.tie_counts(positions, ties.groups)
+        self.assertEqual((counts['all'], counts['any'], counts['funded'], counts['both']), (4, 3, 2, 1))
+
+        rows = [study_list.study_row(main, ties, p, with_abstract=True) for p in (0, 1, 2)]
+        self.assertEqual([r['link'] for r in rows], ['https://doi.org/10.1/a', 'https://doi.org/10.1/b', 'https://example.org/c'])
+        self.assertEqual(rows[0]['tie'], 'both')
+        self.assertEqual(rows[0]['authors_with_industry'], ['Lee, Bo'])
+        self.assertEqual(rows[0]['organisations'][0]['name'], 'Dow')
+        table = list(csv.DictReader(io.StringIO(study_list.to_csv(rows).lstrip('\ufeff'))))
+        self.assertEqual(table[0]['Industry funders'], 'Dow Chemical Company')
+        self.assertEqual(table[0]['Abstract'], 'First abstract.')
+        self.assertEqual(table[2]['Industry tie'], 'Industry-affiliated author')
+        self.assertEqual(study_list.file_name('chemical', 'Glyphosate', 'any'), 'glyphosate-studies-industry-tied.csv')
+
+    def test_api_rejects_bad_kind(self):
+        from rest_framework.test import APIRequestFactory
+        from networkviewer import api_views
+
+        response = api_views.StudiesAPI.as_view()(APIRequestFactory().get('/api/studies/', {'kind': 'x', 'name': 'y'}))
+        self.assertEqual(response.status_code, 400)
+
+
 class ChemicalClassTests(TestCase):
     def setUp(self):
         from networkviewer.utils import chemical_classes

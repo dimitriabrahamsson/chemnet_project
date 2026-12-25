@@ -1464,3 +1464,72 @@ RESEARCHER_FOLDED = [
     ' '.join({str(row_name)} | {str(n) for n in names}).casefold()
     for row_name, names in zip(comparing_researchers['Researcher'], comparing_researchers['Names'])
 ]
+
+
+class StudiesAPI(APIView):
+    """The studies behind one search, with DOI links and industry ties, to read or download.
+
+    GET ?kind=funder|chemical|university|researcher&name=... (inchikey,
+    person as for /api/explore/). Filters: ties=all|any|funded|authored|both|none,
+    industry=only (same as ties=any, from the search filters), year_from,
+    year_to. sort=newest|oldest|title. Paged with offset and limit (at most
+    500). download=csv returns every matching study as a CSV file, abstracts
+    included.
+    """
+
+    def get(self, request):
+        from django.http import HttpResponse
+        from .utils import study_list
+
+        kind = (request.GET.get('kind') or '').strip().lower()
+        name = (request.GET.get('name') or '').strip()
+        if kind not in EXPLORE_VIEWS:
+            return Response({'success': False, 'error': f'kind must be one of {", ".join(EXPLORE_VIEWS)}'}, status=400)
+        inchikey = (request.GET.get('inchikey') or '').strip().upper()
+        person = _int_param(request, 'person')
+        if not name and not inchikey and person is None:
+            return Response({'success': False, 'error': 'name is required'}, status=400)
+        ties_filter = (request.GET.get('ties') or 'all').strip().lower()
+        if ties_filter not in study_list.TIE_FILTERS:
+            ties_filter = 'all'
+        if ties_filter == 'all' and (request.GET.get('industry') or '').strip().lower() == 'only':
+            ties_filter = 'any'
+        sort = (request.GET.get('sort') or 'newest').strip().lower()
+        if sort not in study_list.SORTS:
+            sort = 'newest'
+
+        rows, shown, _ = _entity_rows(kind, name, inchikey, person)
+        if rows is None or rows.empty:
+            return Response({'success': False, 'kind': kind, 'name': shown, 'message': f"No studies found for '{shown}'"})
+
+        index = get_study_index()
+        ties = index.ties
+        all_positions = [p for p in main.index.get_indexer(rows.index) if p >= 0]
+        in_years = index.filter_positions(
+            all_positions, year_from=_int_param(request, 'year_from'), year_to=_int_param(request, 'year_to'),
+        )
+        titles = main['Title'].tolist() if 'Title' in main.columns else None
+        selected = study_list.select(in_years, ties.groups, ties.years, ties_filter, sort, titles)
+
+        if (request.GET.get('download') or '').strip().lower() == 'csv':
+            studies = [study_list.study_row(main, ties, p, with_abstract=True) for p in selected]
+            response = HttpResponse(study_list.to_csv(studies), content_type='text/csv; charset=utf-8')
+            response['Content-Disposition'] = f'attachment; filename="{study_list.file_name(kind, shown, ties_filter)}"'
+            return response
+
+        offset = max(0, _int_param(request, 'offset') or 0)
+        limit = _int_param(request, 'limit') or 50
+        limit = max(1, min(limit, 500))
+        page = selected[offset:offset + limit]
+        return Response({
+            'success': True,
+            'kind': kind,
+            'name': shown,
+            'ties': ties_filter,
+            'sort': sort,
+            'total': len(selected),
+            'counts': study_list.tie_counts(in_years, ties.groups),
+            'offset': offset,
+            'limit': limit,
+            'studies': [study_list.study_row(main, ties, p) for p in page],
+        })

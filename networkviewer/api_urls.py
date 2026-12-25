@@ -14,6 +14,7 @@ from .api_views import (
     IndustryTiesAPI,
     ExploreAPI,
     SuggestAPI,
+    StudiesAPI,
 )
 
 urlpatterns = [
@@ -26,6 +27,7 @@ urlpatterns = [
     path('funding-hierarchy/', FundingSourceHierarchyAPI.as_view(), name='funding-hierarchy-api'),
     path('funding-insights/', FundingInsightsAPI.as_view(), name='funding-insights-api'),
     path('explore/', ExploreAPI.as_view(), name='explore-api'),
+    path('studies/', StudiesAPI.as_view(), name='studies-api'),
     path('suggest/', SuggestAPI.as_view(), name='suggest-api'),
     path('industry-ties/', IndustryTiesAPI.as_view(), name='industry-ties-api'),
     path('funder-families/', FunderFamiliesAPI.as_view(), name='funder-families-api'),
