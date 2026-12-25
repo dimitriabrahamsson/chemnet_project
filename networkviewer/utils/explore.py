@@ -237,6 +237,9 @@ def rank_names(query, names, counts, limit=8):
             continue
         exact = folded == q
         word_start = at == 0 or not folded[at - 1].isalnum()
-        scored.append((not exact, not word_start, at != 0, -counts.get(name, 0), len(name), name))
+        # An acronym in brackets counts as the start: "pfo" finds
+        # "Perfluorooctanoic acid (PFOA)" as readily as "PFO4DA".
+        at_start = at == 0 or folded[at - 1] == '('
+        scored.append((not exact, not word_start, not at_start, -counts.get(name, 0), len(name), name))
     scored.sort()
     return [entry[-1] for entry in scored[:limit]]

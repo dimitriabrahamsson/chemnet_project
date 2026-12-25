@@ -18,7 +18,14 @@ from functools import lru_cache
 import pandas as pd
 
 from .chemical_groups import is_non_chemical
-from .chemical_synonyms import canonical_entry, canonical_key, canonical_name, learn_chemical_synonyms
+from .chemical_synonyms import (
+    ACRONYM_SPELLINGS,
+    acronym_display,
+    canonical_entry,
+    canonical_key,
+    canonical_name,
+    learn_chemical_synonyms,
+)
 
 CHEMICALS_COLUMN = 'Chemicals with InChIKey'
 TOKENS_COLUMN = '_chemical_tokens'
@@ -115,6 +122,7 @@ def learn_chemical_synonyms_from(cells):
         if found.most_common(1)[0][0]
     })
     _ROW_INDEX_CACHE.clear()
+    chemical_display_name.cache_clear()
 
 
 # Merged name -> the key it is most often matched to (see above).
@@ -191,18 +199,35 @@ def register_chemical_spellings(cells):
     chemical_display_name.cache_clear()
 
 
+def _acronym_spelling(short):
+    """How papers write an acronym: "pfoa" -> "PFOA", "pahs" -> "PAHs"."""
+    spelling = ACRONYM_SPELLINGS.get(short) or _SPELLINGS.get(short, short)
+    if spelling == spelling.lower():
+        spelling = spelling[:-1].upper() + 's' if len(spelling) > 3 and spelling.endswith('s') else spelling.upper()
+    return spelling
+
+
 @lru_cache(maxsize=None)
 def chemical_display_name(name):
     """How a chemical name is shown: its published spelling, in sentence case.
 
     "co2" -> "CO2", "naphthenic acids" -> "Naphthenic acids",
-    "p-xylene" stays "p-xylene" and "pH" stays "pH".
+    "p-xylene" stays "p-xylene" and "pH" stays "pH". A chemical with an
+    acronym is shown as "Full name (ACRONYM)" whichever name it was given
+    as: "pfoa" -> "Perfluorooctanoic acid (PFOA)".
     """
     text = re.sub(r'\s+', ' ', str(name or '')).strip()
     if not text:
         return text
-    text = _SPELLINGS.get(text.lower(), text)
-    if text[0].islower() and not _KEEP_LOWER_START.match(text):
+    pair = acronym_display(text.lower())
+    if pair:
+        full, short = pair
+        return f'{_sentence_case(_SPELLINGS.get(full, full))} ({_acronym_spelling(short)})'
+    return _sentence_case(_SPELLINGS.get(text.lower(), text))
+
+
+def _sentence_case(text):
+    if text and text[0].islower() and not _KEEP_LOWER_START.match(text):
         text = text[0].upper() + text[1:]
     return text
 
