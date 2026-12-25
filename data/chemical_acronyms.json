@@ -1,0 +1,2846 @@
+{
+"1,1,1-tca": {
+"full": "1,1,1-trichloroethane",
+"acronym": "1,1,1-TCA"
+},
+"1,1,2,2-teca": {
+"full": "1,1,2,2-tetrachloroethane",
+"acronym": "1,1,2,2-TeCA"
+},
+"1,1-dca": {
+"full": "1,1-dichloroethane",
+"acronym": "1,1-DCA"
+},
+"1,1-dce": {
+"full": "1,1-dichloroethene",
+"acronym": "1,1-DCE"
+},
+"1,2,4-tcb": {
+"full": "1,2,4-trichlorobenzene",
+"acronym": "1,2,4-TCB"
+},
+"1,2-dca": {
+"full": "1,2-dichloroethane",
+"acronym": "1,2-DCA"
+},
+"1,2-dce": {
+"full": "1,2-dichloroethane",
+"acronym": "1,2-DCE"
+},
+"1,2-nq": {
+"full": "1,2-naphthoquinone",
+"acronym": "1,2-NQ"
+},
+"1-ap": {
+"full": "1-aminopyrene",
+"acronym": "1-AP"
+},
+"1-mbdd": {
+"full": "1-monobromodibenzo-p-dioxin",
+"acronym": "1-MBDD"
+},
+"1-mcdd": {
+"full": "1-monochlorodibenzo-p-dioxin",
+"acronym": "1-MCDD"
+},
+"1-mcp": {
+"full": "1-methylcyclopropene",
+"acronym": "1-MCP"
+},
+"1-np": {
+"full": "1-nitropyrene",
+"acronym": "1-NP"
+},
+"2'-fl": {
+"full": "2'-fucosyllactose",
+"acronym": "2'-FL"
+},
+"2,4,6-tbp": {
+"full": "2,4,6-tribromophenol",
+"acronym": "2,4,6-TBP"
+},
+"2,4,6-tcp": {
+"full": "2,4,6-trichlorophenol",
+"acronym": "2,4,6-TCP"
+},
+"2,4-dcp": {
+"full": "2,4-dichlorophenol",
+"acronym": "2,4-DCP"
+},
+"2,4-dnt": {
+"full": "2,4-dinitrotoluene",
+"acronym": "2,4-DNT"
+},
+"2,4-dtbp": {
+"full": "2,4-di-tert-butylphenol",
+"acronym": "2,4-DTBP"
+},
+"2,6-dcba": {
+"full": "2,6-dichlorobenzoic acid",
+"acronym": "2,6-DCBA"
+},
+"2,6-dcbq": {
+"full": "2,6-dichloro-1,4-benzoquinone",
+"acronym": "2,6-DCBQ"
+},
+"2-ap": {
+"full": "2-acetyl-1-pyrroline",
+"acronym": "2-AP"
+},
+"2-cp": {
+"full": "2-chlorophenol",
+"acronym": "2-CP"
+},
+"2-mcp": {
+"full": "2-monochlorophenol",
+"acronym": "2-MCP"
+},
+"2-pe": {
+"full": "2-phenylethanol",
+"acronym": "2-PE"
+},
+"2ap": {
+"full": "2-acetyl-1-pyrroline",
+"acronym": "2AP"
+},
+"2ih": {
+"full": "5-carboxamido-5-formamido-2-iminohydantoin",
+"acronym": "2Ih"
+},
+"3'-sl": {
+"full": "3'-sialyllactose",
+"acronym": "3'-SL"
+},
+"3-dg": {
+"full": "3-deoxyglucosone",
+"acronym": "3-DG"
+},
+"3-dgal": {
+"full": "3-deoxygalactosone",
+"acronym": "3-DGal"
+},
+"3-fl": {
+"full": "3-fucosyllactose",
+"acronym": "3-FL"
+},
+"3-nba": {
+"full": "3-nitrobenzanthrone",
+"acronym": "3-NBA"
+},
+"3-nt": {
+"full": "3-nitrotyrosine",
+"acronym": "3-NT"
+},
+"3-pba": {
+"full": "3-phenoxybenzoic acid",
+"acronym": "3-PBA"
+},
+"3-sh": {
+"full": "3-sulfanylhexan-1-ol",
+"acronym": "3-SH"
+},
+"3hb": {
+"full": "3-hydroxybutyrate",
+"acronym": "3HB"
+},
+"3mh": {
+"full": "3-mercaptohexan-1-ol",
+"acronym": "3MH"
+},
+"3pba": {
+"full": "3-phenoxybenzoic acid",
+"acronym": "3PBA"
+},
+"4,6-dbdf": {
+"full": "4,6-dibromodibenzofuran",
+"acronym": "4,6-DBDF"
+},
+"4,6-dcdf": {
+"full": "4,6-dichlorodibenzofuran",
+"acronym": "4,6-DCDF"
+},
+"4-abp": {
+"full": "4-aminobiphenyl",
+"acronym": "4-ABP"
+},
+"4-cp": {
+"full": "4-chlorophenol",
+"acronym": "4-CP"
+},
+"4-cpa": {
+"full": "4-chlorophenoxyacetic acid",
+"acronym": "4-CPA"
+},
+"4-hb": {
+"full": "4-hydroxybenzoic acid",
+"acronym": "4-HB"
+},
+"4-hne": {
+"full": "4-hydroxy-2-nonenal",
+"acronym": "4-HNE"
+},
+"4-mbdf": {
+"full": "4-monobromodibenzofuran",
+"acronym": "4-MBDF"
+},
+"4-mcdf": {
+"full": "4-monochlorodibenzofuran",
+"acronym": "4-MCDF"
+},
+"4-mchm": {
+"full": "4-methylcyclohexanemethanol",
+"acronym": "4-MCHM"
+},
+"4-na": {
+"full": "4-nitroaniline",
+"acronym": "4-NA"
+},
+"4-np": {
+"full": "4-nitrophenol",
+"acronym": "4-NP"
+},
+"4-one": {
+"full": "4-oxo-2-nonenal",
+"acronym": "4-ONE"
+},
+"4-opa": {
+"full": "4-oxopentanal",
+"acronym": "4-OPA"
+},
+"4np": {
+"full": "4-nitrophenol",
+"acronym": "4NP"
+},
+"5-ala": {
+"full": "5-aminolevulinic acid",
+"acronym": "5-ALA"
+},
+"5-cqa": {
+"full": "5-o-caffeoylquinic acid",
+"acronym": "5-CQA"
+},
+"5-fu": {
+"full": "5-fluorouracil",
+"acronym": "5-FU"
+},
+"5-hiaa": {
+"full": "5-hydroxyindoleacetic acid",
+"acronym": "5-HIAA"
+},
+"5-hmc": {
+"full": "5-hydroxymethylcytosine",
+"acronym": "5-hmC"
+},
+"5-hmf": {
+"full": "5-hydroxymethylfurfural",
+"acronym": "5-HMF"
+},
+"5-ht": {
+"full": "5-hydroxytryptamine",
+"acronym": "5-HT"
+},
+"5hmc": {
+"full": "5-hydroxymethylcytosine",
+"acronym": "5hmC"
+},
+"5mc": {
+"full": "5-methylcytosine",
+"acronym": "5mC"
+},
+"6-mho": {
+"full": "6-methyl-5-hepten-2-one",
+"acronym": "6-MHO"
+},
+"6-ppdq": {
+"full": "6-ppd quinone",
+"acronym": "6-PPDQ"
+},
+"6pp": {
+"full": "6-pentyl-α-pyrone",
+"acronym": "6PP"
+},
+"6ppd-q": {
+"full": "6ppd-quinone",
+"acronym": "6PPD-Q"
+},
+"6ppdq": {
+"full": "6ppd-quinone",
+"acronym": "6PPDQ"
+},
+"7-dhc": {
+"full": "7-dehydrocholesterol",
+"acronym": "7-DHC"
+},
+"8-oxo-dg": {
+"full": "8-oxo-7,8-dihydro-2'-deoxyguanosine",
+"acronym": "8-oxo-dG"
+},
+"8-oxodguo": {
+"full": "8-oxo-7,8-dihydro-2'-deoxyguanosine",
+"acronym": "8-oxodGuo"
+},
+"8-oxog": {
+"full": "8-oxo-7,8-dihydroguanine",
+"acronym": "8-oxoG"
+},
+"9,10-pq": {
+"full": "9,10-phenanthrenequinone",
+"acronym": "9,10-PQ"
+},
+"9-aa": {
+"full": "9-aminoacridine",
+"acronym": "9-AA"
+},
+"aa-i": {
+"full": "aristolochic acid i",
+"acronym": "AA-I"
+},
+"aai": {
+"full": "aristolochic acid i",
+"acronym": "AAI"
+},
+"aba": {
+"full": "abscisic acid",
+"acronym": "ABA"
+},
+"ache": {
+"full": "acetyl-cholinesterase",
+"acronym": "AChE"
+},
+"acns": {
+"full": "anthocyanins",
+"acronym": "ACNs"
+},
+"acv": {
+"full": "acyclovir",
+"acronym": "ACV"
+},
+"afb1": {
+"full": "aflatoxin b1",
+"acronym": "AFB1"
+},
+"afm1": {
+"full": "aflatoxin m1",
+"acronym": "AFM1"
+},
+"ai-2": {
+"full": "autoinducer-2",
+"acronym": "AI-2"
+},
+"aitc": {
+"full": "allyl isothiocyanate",
+"acronym": "AITC"
+},
+"akd": {
+"full": "alkyl ketene dimer",
+"acronym": "AKD"
+},
+"alg": {
+"full": "alginates",
+"acronym": "ALG"
+},
+"aln": {
+"full": "aluminum nitride",
+"acronym": "AlN"
+},
+"alpha-hch": {
+"full": "alpha-hexachlorocyclohexane",
+"acronym": "alpha-HCH"
+},
+"ampa": {
+"full": "aminomethylphosphonic acid",
+"acronym": "AMPA"
+},
+"amx": {
+"full": "amoxicillin",
+"acronym": "AMX"
+},
+"ao7": {
+"full": "acid orange 7",
+"acronym": "AO7"
+},
+"apn": {
+"full": "aminopeptidase-n",
+"acronym": "APN"
+},
+"aptes": {
+"full": "3-aminopropyltriethoxysilane",
+"acronym": "APTES"
+},
+"aptms": {
+"full": "(3-aminopropyl)trimethoxysilane",
+"acronym": "APTMS"
+},
+"aqds": {
+"full": "anthraquinone-2,6-disulfonate",
+"acronym": "AQDS"
+},
+"ara": {
+"full": "arachidonic acid",
+"acronym": "ARA"
+},
+"asbt": {
+"full": "apical sodium-dependent bile acid transporter",
+"acronym": "ASBT"
+},
+"atbc": {
+"full": "acetyl tributyl citrate",
+"acronym": "ATBC"
+},
+"atp": {
+"full": "adenosine triphosphate",
+"acronym": "ATP"
+},
+"atz": {
+"full": "atrazine",
+"acronym": "ATZ"
+},
+"avas": {
+"full": "avenanthramides",
+"acronym": "AVAs"
+},
+"avm": {
+"full": "avermectin",
+"acronym": "AVM"
+},
+"avs": {
+"full": "acid-volatile sulfide",
+"acronym": "AVS"
+},
+"ax": {
+"full": "arabinoxylan",
+"acronym": "AX"
+},
+"azas": {
+"full": "azaspiracids",
+"acronym": "AZAs"
+},
+"azm": {
+"full": "azithromycin",
+"acronym": "AZM"
+},
+"bacs": {
+"full": "benzalkonium chlorides",
+"acronym": "BACs"
+},
+"badge": {
+"full": "bisphenol a diglycidyl ether",
+"acronym": "BADGE"
+},
+"bah": {
+"full": "bis-aryl hydrazone",
+"acronym": "BAH"
+},
+"ban": {
+"full": "bromoacetonitrile",
+"acronym": "BAN"
+},
+"bap": {
+"full": "benzo[a]pyrene",
+"acronym": "BaP"
+},
+"bbr": {
+"full": "berberine",
+"acronym": "BBR"
+},
+"bbzp": {
+"full": "butyl benzyl phthalate",
+"acronym": "BBzP"
+},
+"bcaa": {
+"full": "branched-chain amino acid",
+"acronym": "BCAA"
+},
+"bcaas": {
+"full": "branched-chain amino acid",
+"acronym": "BCAAs"
+},
+"bdcm": {
+"full": "bromodichloromethane",
+"acronym": "BDCM"
+},
+"bdmc": {
+"full": "bisdemethoxycurcumin",
+"acronym": "BDMC"
+},
+"bdo": {
+"full": "1,4-butanediol",
+"acronym": "BDO"
+},
+"bep": {
+"full": "benzo[e]pyrene",
+"acronym": "BeP"
+},
+"beta-hch": {
+"full": "beta-hexachlorocyclohexane",
+"acronym": "beta-HCH"
+},
+"bfo": {
+"full": "bifeo3",
+"acronym": "BFO"
+},
+"bhmf": {
+"full": "2,5-bis(hydroxymethyl)furan",
+"acronym": "BHMF"
+},
+"biocl": {
+"full": "bismuth oxychloride",
+"acronym": "BiOCl"
+},
+"bitc": {
+"full": "benzyl isothiocyanate",
+"acronym": "BITC"
+},
+"bmimcl": {
+"full": "1-butyl-3-methylimidazolium chloride",
+"acronym": "BmimCl"
+},
+"bodipy": {
+"full": "boron-dipyrromethene",
+"acronym": "BODIPY"
+},
+"bp-1": {
+"full": "benzophenone-1",
+"acronym": "BP-1"
+},
+"bp-3": {
+"full": "benzophenone-3",
+"acronym": "BP-3"
+},
+"bp-4": {
+"full": "benzophenone-4",
+"acronym": "BP-4"
+},
+"bpa": {
+"full": "bisphenol a",
+"acronym": "BPA"
+},
+"bpaf": {
+"full": "bisphenol af",
+"acronym": "BPAF"
+},
+"bpca": {
+"full": "benzene polycarboxylic acids",
+"acronym": "BPCA"
+},
+"bpde-alb": {
+"full": "benzo[a]pyrene-r-7,t-8,t-9,c-10-tetrahydotetrol-albumin",
+"acronym": "BPDE-Alb"
+},
+"bpf": {
+"full": "bisphenol f",
+"acronym": "BPF"
+},
+"bq": {
+"full": "benzoquinone",
+"acronym": "BQ"
+},
+"brc": {
+"full": "brown carbon",
+"acronym": "BrC"
+},
+"brps": {
+"full": "bromophenols",
+"acronym": "BRPs"
+},
+"btbpe": {
+"full": "1,2-bis(2,4,6-tribromophenoxy)ethane",
+"acronym": "BTBPE"
+},
+"bup": {
+"full": "butylparaben",
+"acronym": "BuP"
+},
+"bxs": {
+"full": "benzoxazinoids",
+"acronym": "BXs"
+},
+"bzps": {
+"full": "benzophenones",
+"acronym": "BZPs"
+},
+"c-c": {
+"full": "carbon-carbon",
+"acronym": "C-C"
+},
+"c-dce": {
+"full": "cis-dichloroethene",
+"acronym": "c-DCE"
+},
+"c3r": {
+"full": "cyanidin-3-rutinoside",
+"acronym": "C3R"
+},
+"cahs": {
+"full": "chlorinated aliphatic hydrocarbons",
+"acronym": "CAHs"
+},
+"camp": {
+"full": "cyclic adenosine monophosphate",
+"acronym": "cAMP"
+},
+"cao": {
+"full": "calcium oxide",
+"acronym": "CaO"
+},
+"caox": {
+"full": "calcium oxalate",
+"acronym": "CaOx"
+},
+"cape": {
+"full": "caffeic acid phenethyl ester",
+"acronym": "CAPE"
+},
+"cb7": {
+"full": "cucurbit[7]uril",
+"acronym": "CB7"
+},
+"cbm": {
+"full": "coalbed methane",
+"acronym": "CBM"
+},
+"cbz": {
+"full": "carbamazepine",
+"acronym": "CBZ"
+},
+"cbzs": {
+"full": "chlorobenzenes",
+"acronym": "CBzs"
+},
+"cccp": {
+"full": "carbonyl cyanide m-chlorophenylhydrazone",
+"acronym": "CCCP"
+},
+"cdca": {
+"full": "chenodeoxycholic acid",
+"acronym": "CDCA"
+},
+"cdce": {
+"full": "cis-1,2-dichloroethene",
+"acronym": "cDCE"
+},
+"cdnb": {
+"full": "1-chloro-2,4-dinitrobenzene",
+"acronym": "CDNB"
+},
+"cdte": {
+"full": "cadmium telluride",
+"acronym": "CdTe"
+},
+"cfcs": {
+"full": "chlorofluorocarbons",
+"acronym": "CFCs"
+},
+"cfz": {
+"full": "cefazolin",
+"acronym": "CFZ"
+},
+"cga": {
+"full": "chlorogenic acid",
+"acronym": "CGA"
+},
+"cgas": {
+"full": "chlorogenic acids",
+"acronym": "CGAs"
+},
+"ch3nh3": {
+"full": "(ch3nh3)2pdcl4",
+"acronym": "CH3NH3"
+},
+"chat": {
+"full": "choline-acetyltransferase",
+"acronym": "ChAT"
+},
+"chca": {
+"full": "α-cyano-4-hydroxycinnamic acid",
+"acronym": "CHCA"
+},
+"chcl": {
+"full": "choline chloride",
+"acronym": "ChCl"
+},
+"chol": {
+"full": "cholesterol",
+"acronym": "CHOL"
+},
+"cin": {
+"full": "cinnamaldehyde",
+"acronym": "CIN"
+},
+"cip": {
+"full": "ciprofloxacin",
+"acronym": "CIP"
+},
+"cipahs": {
+"full": "chlorinated polycyclic aromatic hydrocarbons",
+"acronym": "CIPAHs"
+},
+"cis-dce": {
+"full": "cis-1,2-dichloroethene",
+"acronym": "cis-DCE"
+},
+"cl-pfpecas": {
+"full": "chloroperfluoropolyethercarboxylates",
+"acronym": "Cl-PFPECAs"
+},
+"cn-": {
+"full": "cyanide",
+"acronym": "CN-"
+},
+"cncbl": {
+"full": "cyanocobalamin",
+"acronym": "CNCBL"
+},
+"cncl": {
+"full": "cyanogen chloride",
+"acronym": "CNCl"
+},
+"coq": {
+"full": "coenzyme q",
+"acronym": "CoQ"
+},
+"coq10": {
+"full": "coenzyme q10",
+"acronym": "CoQ10"
+},
+"cpf": {
+"full": "chlorpyrifos",
+"acronym": "CPF"
+},
+"cpfa": {
+"full": "cyclopropane fatty acids",
+"acronym": "CPFA"
+},
+"ctab": {
+"full": "cetyltrimethylammonium bromide",
+"acronym": "CTAB"
+},
+"ctac": {
+"full": "cetyltrimethylammonium chloride",
+"acronym": "CTAC"
+},
+"ctxs": {
+"full": "ciguatoxins",
+"acronym": "CTXs"
+},
+"cur": {
+"full": "curcumin",
+"acronym": "CUR"
+},
+"cyn": {
+"full": "cylindrospermopsin",
+"acronym": "CYN"
+},
+"cys": {
+"full": "cysteine",
+"acronym": "CYS"
+},
+"d-gal": {
+"full": "d-galactose",
+"acronym": "d-Gal"
+},
+"d-galn": {
+"full": "d-galactosamine",
+"acronym": "d-GalN"
+},
+"dabco": {
+"full": "1,4-diazabicyclo[2.2.2]octane",
+"acronym": "DABCO"
+},
+"dag": {
+"full": "diacylglycerol",
+"acronym": "DAG"
+},
+"dapi": {
+"full": "4',6-diamidino-2-phenylindole",
+"acronym": "DAPI"
+},
+"dats": {
+"full": "diallyl trisulfide",
+"acronym": "DATS"
+},
+"dbaa": {
+"full": "dibromoacetic acid",
+"acronym": "DBAA"
+},
+"dbbq": {
+"full": "2,6-dibromo-1,4-benzoquinone",
+"acronym": "DBBQ"
+},
+"dbcm": {
+"full": "dibromochloromethane",
+"acronym": "DBCM"
+},
+"dbdpe": {
+"full": "decabromodiphenyl ethane",
+"acronym": "DBDPE"
+},
+"dbu": {
+"full": "1,8-diazabicyclo[5.4.0]undec-7-ene",
+"acronym": "DBU"
+},
+"dcaa": {
+"full": "dichloroacetic acid",
+"acronym": "DCAA"
+},
+"dcacam": {
+"full": "dichloroacetamide",
+"acronym": "DCAcAm"
+},
+"dcan": {
+"full": "dichloroacetonitrile",
+"acronym": "DCAN"
+},
+"dcas": {
+"full": "dicarboxylic acids",
+"acronym": "DCAs"
+},
+"dcbpa": {
+"full": "dichloro-bpa",
+"acronym": "DCBPA"
+},
+"dces": {
+"full": "dichloroethenes",
+"acronym": "DCEs"
+},
+"dchp": {
+"full": "dicyclohexyl phthalate",
+"acronym": "DCHP"
+},
+"dcm": {
+"full": "dichloromethane",
+"acronym": "DCM"
+},
+"dcmbq": {
+"full": "2,6-dichloro-3-methyl-1,4-benzoquinone",
+"acronym": "DCMBQ"
+},
+"dcoit": {
+"full": "4,5-dichloro-2-n-octyl-4-isothiazolin-3-one",
+"acronym": "DCOIT"
+},
+"ddq": {
+"full": "2,3-dichloro-5,6-dicyano-1,4-benzoquinone",
+"acronym": "DDQ"
+},
+"ddt": {
+"full": "dichlorodiphenyltrichloroethane",
+"acronym": "DDT"
+},
+"deca-bde": {
+"full": "decabromodiphenyl ether",
+"acronym": "deca-BDE"
+},
+"decabde": {
+"full": "decabromodiphenyl ether",
+"acronym": "DecaBDE"
+},
+"deea": {
+"full": "2-(diethylamino)ethanol",
+"acronym": "DEEA"
+},
+"deet": {
+"full": "n,n-diethyl-meta-toluamide",
+"acronym": "DEET"
+},
+"dehp": {
+"full": "di-2-ethylhexyl phthalate",
+"acronym": "DEHP"
+},
+"deta": {
+"full": "diethylenetriamine",
+"acronym": "DETA"
+},
+"dfo": {
+"full": "desferrioxamine",
+"acronym": "DFO"
+},
+"dfo-b": {
+"full": "desferrioxamine-b",
+"acronym": "DFO-B"
+},
+"dfob": {
+"full": "desferrioxamine b",
+"acronym": "DFOB"
+},
+"dha": {
+"full": "docosahexaenoic acid",
+"acronym": "DHA"
+},
+"dhap": {
+"full": "dihydroxyacetone phosphate",
+"acronym": "DHAP"
+},
+"dhe": {
+"full": "dihydroethidium",
+"acronym": "DHE"
+},
+"dht": {
+"full": "dihydrotestosterone",
+"acronym": "DHT"
+},
+"dibp": {
+"full": "diisobutyl phthalate",
+"acronym": "DiBP"
+},
+"dicqas": {
+"full": "dicaffeoylquinic acids",
+"acronym": "diCQAs"
+},
+"didp": {
+"full": "diisodecyl phthalate",
+"acronym": "DiDP"
+},
+"dinp": {
+"full": "diisononyl phthalate",
+"acronym": "DiNP"
+},
+"dkp": {
+"full": "diketopiperazine",
+"acronym": "DKP"
+},
+"dl-pcbs": {
+"full": "dioxin-like polychlorinated biphenyls",
+"acronym": "dl-PCBs"
+},
+"dmaca": {
+"full": "4-dimethylaminocinnamaldehyde",
+"acronym": "DMACA"
+},
+"dmap": {
+"full": "4-dimethylaminopyridine",
+"acronym": "DMAP"
+},
+"dmapp": {
+"full": "dimethylallyl diphosphate",
+"acronym": "DMAPP"
+},
+"dmdo": {
+"full": "dimethyldioxirane",
+"acronym": "DMDO"
+},
+"dmds": {
+"full": "dimethyl disulfide",
+"acronym": "DMDS"
+},
+"dmdse": {
+"full": "dimethyl diselenide",
+"acronym": "DMDSe"
+},
+"dmmp": {
+"full": "dimethyl methylphosphonate",
+"acronym": "DMMP"
+},
+"dmns": {
+"full": "dimethylnaphthalenes",
+"acronym": "DMNs"
+},
+"dmpc": {
+"full": "dimyristoylphosphatidylcholine",
+"acronym": "DMPC"
+},
+"dmpp": {
+"full": "3,4-dimethylpyrazole phosphate",
+"acronym": "DMPP"
+},
+"dms": {
+"full": "dimethyl sulfide",
+"acronym": "DMS"
+},
+"dmse": {
+"full": "dimethyl selenide",
+"acronym": "DMSe"
+},
+"dmso": {
+"full": "dimethyl sulfoxide",
+"acronym": "DMSO"
+},
+"dmsp": {
+"full": "dimethylsulfoniopropionate",
+"acronym": "DMSP"
+},
+"dmts": {
+"full": "dimethyl trisulfide",
+"acronym": "DMTS"
+},
+"dmy": {
+"full": "dihydromyricetin",
+"acronym": "DMY"
+},
+"dna": {
+"full": "deoxyribonucleic acids",
+"acronym": "DNA"
+},
+"dnan": {
+"full": "2,4-dinitroanisole",
+"acronym": "DNAN"
+},
+"dnbp": {
+"full": "di-n-butyl phthalate",
+"acronym": "DnBP"
+},
+"dnj": {
+"full": "1-deoxynojirimycin",
+"acronym": "DNJ"
+},
+"dnph": {
+"full": "2,4-dinitrophenylhydrazine",
+"acronym": "DNPH"
+},
+"do": {
+"full": "dissolved-oxygen",
+"acronym": "DO"
+},
+"dopal": {
+"full": "3,4-dihydroxyphenylacetaldehyde",
+"acronym": "DOPAL"
+},
+"dopc": {
+"full": "1,2-dioleoyl-sn-glycero-3-phosphocholine",
+"acronym": "DOPC"
+},
+"doss": {
+"full": "dioctyl sodium sulfosuccinate",
+"acronym": "DOSS"
+},
+"dox": {
+"full": "doxorubicin",
+"acronym": "DOX"
+},
+"dpes": {
+"full": "dialkyl phthalate esters",
+"acronym": "DPEs"
+},
+"dpg": {
+"full": "1,3-diphenylguanidine",
+"acronym": "DPG"
+},
+"dphp": {
+"full": "diphenyl phosphate",
+"acronym": "DPHP"
+},
+"dpi": {
+"full": "diphenyleneiodonium chloride",
+"acronym": "DPI"
+},
+"dppc": {
+"full": "1,2-dipalmitoyl-sn-glycero-3-phosphocholine",
+"acronym": "DPPC"
+},
+"dspc": {
+"full": "1,2-distearoyl-sn-glycero-3-phosphocholine",
+"acronym": "DSPC"
+},
+"dtab": {
+"full": "dodecyltrimethylammonium bromide",
+"acronym": "DTAB"
+},
+"dtt": {
+"full": "dithiothreitol",
+"acronym": "DTT"
+},
+"dtx": {
+"full": "docetaxel",
+"acronym": "DTX"
+},
+"dtxs": {
+"full": "dinophysistoxins",
+"acronym": "DTXs"
+},
+"dvb": {
+"full": "divinylbenzene",
+"acronym": "DVB"
+},
+"edds": {
+"full": "ethylenediamine-n,n'-disuccinic acid",
+"acronym": "EDDS"
+},
+"edot": {
+"full": "3,4-ethylenedioxythiophene",
+"acronym": "EDOT"
+},
+"edta": {
+"full": "ethylenediaminetetraacetic acid",
+"acronym": "EDTA"
+},
+"edu": {
+"full": "5-ethynyl-2'-deoxyuridine",
+"acronym": "EdU"
+},
+"eets": {
+"full": "epoxyeicosatrienoic acids",
+"acronym": "EETs"
+},
+"egc": {
+"full": "epigallocatechin",
+"acronym": "EGC"
+},
+"egcg": {
+"full": "epigallocatechin gallate",
+"acronym": "EGCG"
+},
+"egde": {
+"full": "ethylene glycol diglycidyl ether",
+"acronym": "EGDE"
+},
+"eh-tbb": {
+"full": "2-ethylhexyl-2,3,4,5-tetrabromobenzoate",
+"acronym": "EH-TBB"
+},
+"ehdphp": {
+"full": "2-ethylhexyl diphenyl phosphate",
+"acronym": "EHDPHP"
+},
+"ehdpp": {
+"full": "2-ethylhexyl diphenyl phosphate",
+"acronym": "EHDPP"
+},
+"emb": {
+"full": "emamectin benzoate",
+"acronym": "EMB"
+},
+"enns": {
+"full": "enniatins",
+"acronym": "ENNs"
+},
+"epsfs": {
+"full": "n-ethyl-2-pyrrolidinone-substituted flavan-3-ols",
+"acronym": "EPSFs"
+},
+"erg": {
+"full": "ergothioneine",
+"acronym": "ERG"
+},
+"ery": {
+"full": "erythromycin",
+"acronym": "ERY"
+},
+"etbe": {
+"full": "ethyl tert-butyl ether",
+"acronym": "ETBE"
+},
+"etbr": {
+"full": "ethidium bromide",
+"acronym": "EtBr"
+},
+"etfose": {
+"full": "n-ethyl perfluorooctane sulfonamido ethanol",
+"acronym": "EtFOSE"
+},
+"eth": {
+"full": "ethylene",
+"acronym": "ETH"
+},
+"eto": {
+"full": "ethylene oxide",
+"acronym": "EtO"
+},
+"etu": {
+"full": "ethylene thiourea",
+"acronym": "ETU"
+},
+"eug": {
+"full": "eugenol",
+"acronym": "EUG"
+},
+"fame": {
+"full": "fatty acid methyl esters",
+"acronym": "FAME"
+},
+"fames": {
+"full": "fatty acid methyl esters",
+"acronym": "FAMEs"
+},
+"fb1": {
+"full": "fumonisin b1",
+"acronym": "FB1"
+},
+"fdca": {
+"full": "2,5-furandicarboxylic acid",
+"acronym": "FDCA"
+},
+"ficz": {
+"full": "6-formylindolo[3,2-b]carbazole",
+"acronym": "FICZ"
+},
+"flo": {
+"full": "florfenicol",
+"acronym": "FLO"
+},
+"flx": {
+"full": "fluoxetine",
+"acronym": "FLX"
+},
+"fmn": {
+"full": "flavin mononucleotide",
+"acronym": "FMN"
+},
+"fpp": {
+"full": "farnesyl diphosphate",
+"acronym": "FPP"
+},
+"ftbs": {
+"full": "fluorotelomer betaines",
+"acronym": "FTBs"
+},
+"ftoh": {
+"full": "fluorotelomer alcohols",
+"acronym": "FTOH"
+},
+"ftohs": {
+"full": "fluorotelomer alcohols",
+"acronym": "FTOHs"
+},
+"fwo": {
+"full": "flynn-wall-ozawa",
+"acronym": "FWO"
+},
+"fx": {
+"full": "fucoxanthin",
+"acronym": "FX"
+},
+"g6p": {
+"full": "glucose-6-phosphate",
+"acronym": "G6P"
+},
+"gaba": {
+"full": "gamma-aminobutyric acid",
+"acronym": "GABA"
+},
+"gamma-hch": {
+"full": "gamma-hexachlorocyclohexane",
+"acronym": "gamma-HCH"
+},
+"gdy": {
+"full": "graphdiyne",
+"acronym": "GDY"
+},
+"ggpp": {
+"full": "geranylgeranyl diphosphate",
+"acronym": "GGPP"
+},
+"glca": {
+"full": "glucuronic acid",
+"acronym": "GlcA"
+},
+"glcn": {
+"full": "glucosamine",
+"acronym": "GlcN"
+},
+"gma": {
+"full": "glycidyl methacrylate",
+"acronym": "GMA"
+},
+"go": {
+"full": "graphene oxide",
+"acronym": "GO"
+},
+"goqds": {
+"full": "graphene oxide quantum dot",
+"acronym": "GOQDs"
+},
+"gpl": {
+"full": "glycerophospholipid",
+"acronym": "GPL"
+},
+"gsdmd": {
+"full": "gasdermin d",
+"acronym": "GSDMD"
+},
+"gsls": {
+"full": "glucosinolates",
+"acronym": "GSLs"
+},
+"gsss": {
+"full": "glucosinolate sulfatases",
+"acronym": "GSSs"
+},
+"guhcl": {
+"full": "guanidine hydrochloride",
+"acronym": "GuHCl"
+},
+"h-bn": {
+"full": "hexagonal-boron nitride",
+"acronym": "h-BN"
+},
+"hacams": {
+"full": "haloacetamides",
+"acronym": "HAcAms"
+},
+"hals": {
+"full": "haloacetaldehydes",
+"acronym": "HALs"
+},
+"hams": {
+"full": "haloacetamides",
+"acronym": "HAMs"
+},
+"hans": {
+"full": "haloacetonitriles",
+"acronym": "HANs"
+},
+"hbb": {
+"full": "hexabromobenzene",
+"acronym": "HBB"
+},
+"hbcd": {
+"full": "hexabromocyclododecane",
+"acronym": "HBCD"
+},
+"hbcdd": {
+"full": "hexabromocyclododecane",
+"acronym": "HBCDD"
+},
+"hbcdds": {
+"full": "hexabromocyclododecanes",
+"acronym": "HBCDDs"
+},
+"hbcds": {
+"full": "hexabromocyclododecanes",
+"acronym": "HBCDs"
+},
+"hbqs": {
+"full": "halobenzoquinones",
+"acronym": "HBQs"
+},
+"hcb": {
+"full": "hexachlorobenzene",
+"acronym": "HCB"
+},
+"hcbd": {
+"full": "hexachlorobutadiene",
+"acronym": "HCBD"
+},
+"hcfcs": {
+"full": "hydrochlorofluorocarbons",
+"acronym": "HCFCs"
+},
+"hch": {
+"full": "hexachlorocyclohexanes",
+"acronym": "HCH"
+},
+"hcl": {
+"full": "hydrochloric acid",
+"acronym": "HCl"
+},
+"hclo": {
+"full": "hypochlorous acid",
+"acronym": "HClO"
+},
+"hcn": {
+"full": "hydrogen cyanide",
+"acronym": "HCN"
+},
+"hdmf": {
+"full": "4-hydroxy-2,5-dimethyl-3(2h)-furanone",
+"acronym": "HDMF"
+},
+"hdpe": {
+"full": "high density polyethylene",
+"acronym": "HDPE"
+},
+"hdtma": {
+"full": "hexadecyltrimethylammonium",
+"acronym": "HDTMA"
+},
+"hema": {
+"full": "2-hydroxyethyl methacrylate",
+"acronym": "HEMA"
+},
+"hes": {
+"full": "hesperidin",
+"acronym": "HES"
+},
+"hes-7-g": {
+"full": "hesperetin-7-o-glucoside",
+"acronym": "Hes-7-G"
+},
+"hfcs": {
+"full": "hydrofluorocarbons",
+"acronym": "HFCs"
+},
+"hfip": {
+"full": "hexafluoroisopropanol",
+"acronym": "HFIP"
+},
+"hfpo": {
+"full": "hexafluoropropylene oxide",
+"acronym": "HFPO"
+},
+"hfpo-ta": {
+"full": "hexafluoropropylene oxide trimer acid",
+"acronym": "HFPO-TA"
+},
+"hmds": {
+"full": "hexamethyldisilazane",
+"acronym": "HMDS"
+},
+"hmf": {
+"full": "5-hydroxymethylfurfural",
+"acronym": "HMF"
+},
+"hnms": {
+"full": "halonitromethanes",
+"acronym": "HNMs"
+},
+"ho-1": {
+"full": "heme-oxygenase-1",
+"acronym": "HO-1"
+},
+"hobr": {
+"full": "hypobromous acid",
+"acronym": "HOBr"
+},
+"hocl": {
+"full": "hypochlorous acid",
+"acronym": "HOCl"
+},
+"hoi": {
+"full": "hypoiodous acid",
+"acronym": "HOI"
+},
+"hpctp": {
+"full": "hexaphenoxycyclotriphosphazene",
+"acronym": "HPCTP"
+},
+"hpts": {
+"full": "8-hydroxypyrene-1,3,6-trisulfonic acid",
+"acronym": "HPTS"
+},
+"hsya": {
+"full": "hydroxysafflor yellow a",
+"acronym": "HSYA"
+},
+"hu": {
+"full": "hydroxyurea",
+"acronym": "HU"
+},
+"hxcbz": {
+"full": "hexachlorobenzene",
+"acronym": "HxCBz"
+},
+"ian": {
+"full": "iodoacetonitrile",
+"acronym": "IAN"
+},
+"ibmp": {
+"full": "3-isobutyl-2-methoxypyrazine",
+"acronym": "IBMP"
+},
+"ibu": {
+"full": "ibuprofen",
+"acronym": "IBU"
+},
+"icg": {
+"full": "indocyanine green",
+"acronym": "ICG"
+},
+"iddpp": {
+"full": "isodecyl diphenyl phosphate",
+"acronym": "IDDPP"
+},
+"ige": {
+"full": "immunoglobulin e",
+"acronym": "IgE"
+},
+"ihp": {
+"full": "myo-inositol hexakisphosphate",
+"acronym": "IHP"
+},
+"ila": {
+"full": "indole-3-lactic acid",
+"acronym": "ILA"
+},
+"imi": {
+"full": "imidacloprid",
+"acronym": "IMI"
+},
+"imos": {
+"full": "isomalto-oligosaccharides",
+"acronym": "IMOs"
+},
+"imq": {
+"full": "imiquimod",
+"acronym": "IMQ"
+},
+"ipdi": {
+"full": "isophorone diisocyanate",
+"acronym": "IPDI"
+},
+"ipmp": {
+"full": "2-isopropyl-3-methoxypyrazine",
+"acronym": "IPMP"
+},
+"iptg": {
+"full": "isopropyl-β-d-thiogalactoside",
+"acronym": "IPTG"
+},
+"ipu": {
+"full": "isoproturon",
+"acronym": "IPU"
+},
+"itcs": {
+"full": "isothiocyanates",
+"acronym": "ITCs"
+},
+"ito": {
+"full": "indium tin oxide",
+"acronym": "ITO"
+},
+"ja": {
+"full": "jasmonic acid",
+"acronym": "JA"
+},
+"jh": {
+"full": "juvenile hormone",
+"acronym": "JH"
+},
+"jme": {
+"full": "jatropha methyl ester",
+"acronym": "JME"
+},
+"kas": {
+"full": "kissinger-akahira-sunose",
+"acronym": "KAS"
+},
+"kgm": {
+"full": "konjac glucomannan",
+"acronym": "KGM"
+},
+"ktz": {
+"full": "ketoconazole",
+"acronym": "KTZ"
+},
+"kyn": {
+"full": "kynurenine",
+"acronym": "KYN"
+},
+"l-arg": {
+"full": "l-arginine",
+"acronym": "l-Arg"
+},
+"l-dopa": {
+"full": "l-3,4-dihydroxyphenylalanine",
+"acronym": "l-DOPA"
+},
+"l-glu": {
+"full": "l-glutamic acid",
+"acronym": "l-Glu"
+},
+"l-trp": {
+"full": "l-tryptophan",
+"acronym": "l-Trp"
+},
+"lba": {
+"full": "lactobionic acid",
+"acronym": "LBA"
+},
+"lc-pufa": {
+"full": "long-chain polyunsaturated fatty acids",
+"acronym": "LC-PUFA"
+},
+"lc-pufas": {
+"full": "long-chain polyunsaturated fatty acids",
+"acronym": "LC-PUFAs"
+},
+"lcfa": {
+"full": "long-chain fatty acids",
+"acronym": "LCFA"
+},
+"lcfas": {
+"full": "long-chain fatty acids",
+"acronym": "LCFAs"
+},
+"ldpe": {
+"full": "low density polyethylene",
+"acronym": "LDPE"
+},
+"lfg": {
+"full": "landfill gas",
+"acronym": "LFG"
+},
+"lha": {
+"full": "leonardite humic acid",
+"acronym": "LHA"
+},
+"lica": {
+"full": "licochalcone a",
+"acronym": "LicA"
+},
+"lmg": {
+"full": "leucomalachite green",
+"acronym": "LMG"
+},
+"lnnt": {
+"full": "lacto-n-neotetraose",
+"acronym": "LNnT"
+},
+"lpcs": {
+"full": "lysophosphatidylcholines",
+"acronym": "LPCs"
+},
+"lpg": {
+"full": "liquefied petroleum gas",
+"acronym": "LPG"
+},
+"lpls": {
+"full": "lysophospholipids",
+"acronym": "LPLs"
+},
+"lps": {
+"full": "lipopolysaccharides",
+"acronym": "LPS"
+},
+"lpss": {
+"full": "lipopolysaccharides",
+"acronym": "LPSs"
+},
+"lut": {
+"full": "luteolin",
+"acronym": "LUT"
+},
+"lyc": {
+"full": "lycopene",
+"acronym": "LYC"
+},
+"lys": {
+"full": "lysozyme",
+"acronym": "LYS"
+},
+"lyz": {
+"full": "lysozyme",
+"acronym": "LYZ"
+},
+"m-pb": {
+"full": "methyl paraben",
+"acronym": "M-PB"
+},
+"maa": {
+"full": "methacrylic acid",
+"acronym": "MAA"
+},
+"macr": {
+"full": "methacrolein",
+"acronym": "MACR"
+},
+"mao-b": {
+"full": "monoamine oxidase-b",
+"acronym": "MAO-B"
+},
+"mb": {
+"full": "methylene blue",
+"acronym": "MB"
+},
+"mbzp": {
+"full": "monobenzyl phthalate",
+"acronym": "MBzP"
+},
+"mc-lr": {
+"full": "microcystin-lr",
+"acronym": "MC-LR"
+},
+"mcb": {
+"full": "monochlorobenzene",
+"acronym": "MCB"
+},
+"mcbpa": {
+"full": "monochloro-bpa",
+"acronym": "MCBPA"
+},
+"mcfas": {
+"full": "medium-chain fatty acids",
+"acronym": "MCFAs"
+},
+"mcpa": {
+"full": "2-methyl-4-chlorophenoxyacetic acid",
+"acronym": "MCPA"
+},
+"mcpba": {
+"full": "meta-chloroperoxybenzoic acid",
+"acronym": "mCPBA"
+},
+"mcpd": {
+"full": "monochloropropanediol",
+"acronym": "MCPD"
+},
+"mda": {
+"full": "malondialdehyde",
+"acronym": "MDA"
+},
+"mdea": {
+"full": "methyldiethanolamine",
+"acronym": "MDEA"
+},
+"mdg": {
+"full": "n7-methyl-2'-deoxyguanosine",
+"acronym": "MdG"
+},
+"mebr": {
+"full": "methyl bromide",
+"acronym": "MeBr"
+},
+"meja": {
+"full": "methyl jasmonate",
+"acronym": "MeJA"
+},
+"mek": {
+"full": "methyl ethyl ketone",
+"acronym": "MEK"
+},
+"meo-": {
+"full": "methoxylated",
+"acronym": "MeO-"
+},
+"meo-pbdes": {
+"full": "methoxylated pbdes",
+"acronym": "MeO-PBDEs"
+},
+"meq": {
+"full": "mequindox",
+"acronym": "MEQ"
+},
+"metmb": {
+"full": "metmyoglobin",
+"acronym": "MetMb"
+},
+"mgam": {
+"full": "maltase-glucoamylase",
+"acronym": "MGAM"
+},
+"miaa": {
+"full": "monoiodoacetic acid",
+"acronym": "MIAA"
+},
+"mib": {
+"full": "2-methylisoborneol",
+"acronym": "MIB"
+},
+"mibk": {
+"full": "methyl isobutyl ketone",
+"acronym": "MIBK"
+},
+"mitc": {
+"full": "methyl isothiocyanate",
+"acronym": "MITC"
+},
+"mlt": {
+"full": "melatonin",
+"acronym": "MLT"
+},
+"mnbp": {
+"full": "mono-n-butyl phthalate",
+"acronym": "MnBP"
+},
+"mnu": {
+"full": "n-methyl-n-nitrosourea",
+"acronym": "MNU"
+},
+"mon": {
+"full": "monensin",
+"acronym": "MON"
+},
+"monohaas": {
+"full": "monohaloacetic acids",
+"acronym": "monoHAAs"
+},
+"msia": {
+"full": "methanesulfinic acid",
+"acronym": "MSIA"
+},
+"mstn": {
+"full": "myostatin",
+"acronym": "MSTN"
+},
+"msu": {
+"full": "monosodium urate",
+"acronym": "MSU"
+},
+"mtbe": {
+"full": "methyl tert-butyl ether",
+"acronym": "MTBE"
+},
+"mtx": {
+"full": "methotrexate",
+"acronym": "MTX"
+},
+"mufas": {
+"full": "monounsaturated fatty acids",
+"acronym": "MUFAs"
+},
+"mβcd": {
+"full": "methyl-β-cyclodextrin",
+"acronym": "MβCD"
+},
+"nac": {
+"full": "n-acetylcysteine",
+"acronym": "NAC"
+},
+"nadph": {
+"full": "nicotinamide adenine dinucleotide phosphate",
+"acronym": "NADPH"
+},
+"naoss": {
+"full": "neoagarooligosaccharides",
+"acronym": "NAOSs"
+},
+"naph": {
+"full": "naphthalene",
+"acronym": "NAPH"
+},
+"napqi": {
+"full": "n-acetyl-p-benzoquinone imine",
+"acronym": "NAPQI"
+},
+"ndba": {
+"full": "n-nitrosodi-n-butylamine",
+"acronym": "NDBA"
+},
+"ndea": {
+"full": "n-nitrosodiethylamine",
+"acronym": "NDEA"
+},
+"ndma": {
+"full": "n-nitrosodimethylamine",
+"acronym": "NDMA"
+},
+"ndpa": {
+"full": "n-nitrosodi-n-propylamine",
+"acronym": "NDPA"
+},
+"ndpha": {
+"full": "n-nitrosodiphenylamine",
+"acronym": "NDPhA"
+},
+"neuac": {
+"full": "n-acetylneuraminic acid",
+"acronym": "NeuAc"
+},
+"ngh": {
+"full": "natural gas hydrate",
+"acronym": "NGH"
+},
+"nhdc": {
+"full": "neohesperidin dihydrochalcone",
+"acronym": "NHDC"
+},
+"nhpi": {
+"full": "n-hydroxyphthalimide",
+"acronym": "NHPI"
+},
+"nio": {
+"full": "nickel oxide",
+"acronym": "NiO"
+},
+"nipam": {
+"full": "n-isopropylacrylamide",
+"acronym": "NIPAM"
+},
+"nmda": {
+"full": "n-methyl-d-aspartate",
+"acronym": "NMDA"
+},
+"nmdg": {
+"full": "n-methyl-d-glucamine",
+"acronym": "NMDG"
+},
+"nmea": {
+"full": "n-nitrosomethylethylamine",
+"acronym": "NMEA"
+},
+"nmhc": {
+"full": "nonmethane hydrocarbons",
+"acronym": "NMHC"
+},
+"nmhcs": {
+"full": "nonmethane hydrocarbons",
+"acronym": "NMHCs"
+},
+"nmn": {
+"full": "nicotinamide mononucleotide",
+"acronym": "NMN"
+},
+"nmor": {
+"full": "n-nitrosomorpholine",
+"acronym": "NMOR"
+},
+"nmp": {
+"full": "n-methyl-2-pyrrolidone",
+"acronym": "NMP"
+},
+"nnm": {
+"full": "ningnanmycin",
+"acronym": "NNM"
+},
+"nnn": {
+"full": "n'-nitrosonornicotine",
+"acronym": "NNN"
+},
+"no": {
+"full": "nitric oxide",
+"acronym": "NO"
+},
+"nox": {
+"full": "nitrogen oxides",
+"acronym": "NOx"
+},
+"npes": {
+"full": "nonylphenol ethoxylates",
+"acronym": "NPEs"
+},
+"npip": {
+"full": "n-nitrosopiperidine",
+"acronym": "NPIP"
+},
+"npx": {
+"full": "naproxen",
+"acronym": "NPX"
+},
+"npyr": {
+"full": "n-nitrosopyrrolidine",
+"acronym": "NPYR"
+},
+"o-tol": {
+"full": "o-toluidine",
+"acronym": "o-Tol"
+},
+"o6-mg": {
+"full": "o6-methylguanine",
+"acronym": "O6-mG"
+},
+"oda": {
+"full": "octadecylamine",
+"acronym": "ODA"
+},
+"ofx": {
+"full": "ofloxacin",
+"acronym": "OFX"
+},
+"opd": {
+"full": "o-phenylenediamine",
+"acronym": "OPD"
+},
+"ope": {
+"full": "organophosphate esters",
+"acronym": "OPE"
+},
+"opes": {
+"full": "organophosphate esters",
+"acronym": "OPEs"
+},
+"osa": {
+"full": "octenyl succinic anhydride",
+"acronym": "OSA"
+},
+"oss": {
+"full": "organosulfates",
+"acronym": "OSs"
+},
+"ota": {
+"full": "ochratoxin a",
+"acronym": "OTA"
+},
+"otc": {
+"full": "oxytetracycline",
+"acronym": "OTC"
+},
+"oxy-pahs": {
+"full": "oxygenated pahs",
+"acronym": "oxy-PAHs"
+},
+"p,p'-dde": {
+"full": "p,p'-dichlorodiphenyldichloroethylene",
+"acronym": "p,p'-DDE"
+},
+"p-asa": {
+"full": "p-arsanilic acid",
+"acronym": "p-ASA"
+},
+"p-ca": {
+"full": "p-coumaric acid",
+"acronym": "p-CA"
+},
+"p-hba": {
+"full": "p-hydroxybenzoic acid",
+"acronym": "p-HBA"
+},
+"p-pb": {
+"full": "propyl paraben",
+"acronym": "P-PB"
+},
+"pa6": {
+"full": "polyamide 6",
+"acronym": "PA6"
+},
+"paam": {
+"full": "polyacrylamide",
+"acronym": "PAAm"
+},
+"paba": {
+"full": "p-aminobenzoic acid",
+"acronym": "pABA"
+},
+"pacl": {
+"full": "polyaluminum chloride",
+"acronym": "PACl"
+},
+"pah": {
+"full": "polycyclic aromatic hydrocarbons",
+"acronym": "PAH"
+},
+"pahs": {
+"full": "polycyclic aromatic hydrocarbons",
+"acronym": "PAHs"
+},
+"pamam": {
+"full": "polyamidoamine",
+"acronym": "PAMAM"
+},
+"pani": {
+"full": "polyaniline",
+"acronym": "PANI"
+},
+"pasp": {
+"full": "polyaspartic acid",
+"acronym": "PASP"
+},
+"pat": {
+"full": "patulin",
+"acronym": "PAT"
+},
+"pbbs": {
+"full": "polybrominated biphenyls",
+"acronym": "PBBs"
+},
+"pbbz": {
+"full": "pentabromobenzene",
+"acronym": "PBBz"
+},
+"pbdds": {
+"full": "polybrominated dibenzo-p-dioxins",
+"acronym": "PBDDs"
+},
+"pbde": {
+"full": "polybrominated diphenyl ethers",
+"acronym": "PBDE"
+},
+"pbdes": {
+"full": "polybrominated diphenyl ethers",
+"acronym": "PBDEs"
+},
+"pbeb": {
+"full": "pentabromoethylbenzene",
+"acronym": "PBEB"
+},
+"pbz": {
+"full": "paclobutrazol",
+"acronym": "PBZ"
+},
+"pcb": {
+"full": "polychlorinated biphenyls",
+"acronym": "PCB"
+},
+"pcba": {
+"full": "p-chlorobenzoic acid",
+"acronym": "pCBA"
+},
+"pcbs": {
+"full": "polychlorinated biphenyls",
+"acronym": "PCBs"
+},
+"pcdd": {
+"full": "polychlorinated dibenzo-p-dioxins",
+"acronym": "PCDD"
+},
+"pcdds": {
+"full": "polychlorinated dibenzo-p-dioxins",
+"acronym": "PCDDs"
+},
+"pcdes": {
+"full": "polychlorinated diphenyl ethers",
+"acronym": "PCDEs"
+},
+"pcdpss": {
+"full": "polychlorinated diphenyl sulfides",
+"acronym": "PCDPSs"
+},
+"pcns": {
+"full": "polychlorinated naphthalenes",
+"acronym": "PCNs"
+},
+"pcp": {
+"full": "pentachlorophenol",
+"acronym": "PCP"
+},
+"pda": {
+"full": "polydopamine",
+"acronym": "PDA"
+},
+"pdms": {
+"full": "polydimethylsiloxane",
+"acronym": "PDMS"
+},
+"pecb": {
+"full": "pentachlorobenzene",
+"acronym": "PeCB"
+},
+"peek": {
+"full": "polyether ether ketone",
+"acronym": "PEEK"
+},
+"peg": {
+"full": "polyethylene glycol",
+"acronym": "PEG"
+},
+"pegs": {
+"full": "polyethylene glycols",
+"acronym": "PEGs"
+},
+"peitc": {
+"full": "phenethyl isothiocyanate",
+"acronym": "PEITC"
+},
+"petn": {
+"full": "pentaerythritol tetranitrate",
+"acronym": "PETN"
+},
+"pfaa": {
+"full": "perfluoroalkyl acids",
+"acronym": "PFAA"
+},
+"pfaas": {
+"full": "perfluoroalkyl acids",
+"acronym": "PFAAs"
+},
+"pfba": {
+"full": "perfluorobutanoic acid",
+"acronym": "PFBA"
+},
+"pfbs": {
+"full": "perfluorobutanesulfonate",
+"acronym": "PFBS"
+},
+"pfda": {
+"full": "perfluorodecanoic acid",
+"acronym": "PFDA"
+},
+"pfdea": {
+"full": "perfluorodecanoic acid",
+"acronym": "PFDeA"
+},
+"pfdoa": {
+"full": "perfluorododecanoic acid",
+"acronym": "PFDoA"
+},
+"pfdoda": {
+"full": "perfluorododecanoic acid",
+"acronym": "PFDoDA"
+},
+"pfds": {
+"full": "perfluorodecanesulfonate",
+"acronym": "PFDS"
+},
+"pfeas": {
+"full": "polyfluoroalkyl ether acids",
+"acronym": "PFEAs"
+},
+"pfhpa": {
+"full": "perfluoroheptanoic acid",
+"acronym": "PFHpA"
+},
+"pfhps": {
+"full": "perfluoroheptane sulfonate",
+"acronym": "PFHpS"
+},
+"pfhs": {
+"full": "perfluorohexane sulfonate",
+"acronym": "PFHS"
+},
+"pfhxa": {
+"full": "perfluorohexanoic acid",
+"acronym": "PFHxA"
+},
+"pfhxs": {
+"full": "perfluorohexane sulfonate",
+"acronym": "PFHxS"
+},
+"pfmoaa": {
+"full": "perfluoro-2-methoxyacetic acid",
+"acronym": "PFMOAA"
+},
+"pfna": {
+"full": "perfluorononanoic acid",
+"acronym": "PFNA"
+},
+"pfoa": {
+"full": "perfluorooctanoic acid",
+"acronym": "PFOA"
+},
+"pfos": {
+"full": "perfluorooctane sulfonate",
+"acronym": "PFOS"
+},
+"pfosa": {
+"full": "perfluorooctane sulfonamide",
+"acronym": "PFOSA"
+},
+"pfpra": {
+"full": "perfluoropropanoic acid",
+"acronym": "PFPrA"
+},
+"pfprs": {
+"full": "perfluoropropanesulfonate",
+"acronym": "PFPrS"
+},
+"pftrda": {
+"full": "perfluorotridecanoate",
+"acronym": "PFTrDA"
+},
+"pftrida": {
+"full": "perfluorotridecanoate",
+"acronym": "PFTriDA"
+},
+"pfua": {
+"full": "perfluoroundecanoic acid",
+"acronym": "PFUA"
+},
+"pfuda": {
+"full": "perfluoroundecanoic acid",
+"acronym": "PFUdA"
+},
+"pfuna": {
+"full": "perfluoroundecanoic acid",
+"acronym": "PFUnA"
+},
+"pfunda": {
+"full": "perfluoroundecanoic acid",
+"acronym": "PFUnDA"
+},
+"pgd2": {
+"full": "prostaglandin d2",
+"acronym": "PGD2"
+},
+"pge2": {
+"full": "prostaglandin e2",
+"acronym": "PGE2"
+},
+"phas": {
+"full": "polyhydroxyalkanoates",
+"acronym": "PHAs"
+},
+"phba": {
+"full": "p-hydroxybenzoic acid",
+"acronym": "pHBA"
+},
+"phczs": {
+"full": "polyhalogenated carbazoles",
+"acronym": "PHCZs"
+},
+"phe": {
+"full": "phenanthrene",
+"acronym": "PHE"
+},
+"phen": {
+"full": "phenanthrene",
+"acronym": "PHEN"
+},
+"phip": {
+"full": "2-amino-1-methyl-6-phenylimidazo[4,5-b]pyridine",
+"acronym": "PhIP"
+},
+"phytops": {
+"full": "phytoprostanes",
+"acronym": "PhytoPs"
+},
+"phz": {
+"full": "phlorizin",
+"acronym": "PHZ"
+},
+"pica": {
+"full": "picolinic acid",
+"acronym": "PICA"
+},
+"plfas": {
+"full": "phospholipid fatty acids",
+"acronym": "PLFAs"
+},
+"plga": {
+"full": "poly-lactic-co-glycolic acid",
+"acronym": "PLGA"
+},
+"pll": {
+"full": "poly-l-lysine",
+"acronym": "PLL"
+},
+"plla": {
+"full": "poly-l-lactic acid",
+"acronym": "PLLA"
+},
+"plp": {
+"full": "pyridoxal phosphate",
+"acronym": "PLP"
+},
+"pltx": {
+"full": "palytoxin",
+"acronym": "PLTX"
+},
+"pmda": {
+"full": "pyromellitic dianhydride",
+"acronym": "PMDA"
+},
+"pmhs": {
+"full": "polymethylhydrosiloxane",
+"acronym": "PMHS"
+},
+"pmma": {
+"full": "polymethylmethacrylate",
+"acronym": "PMMA"
+},
+"pms": {
+"full": "peroxymonosulfate",
+"acronym": "PMS"
+},
+"pnp": {
+"full": "p-nitrophenol",
+"acronym": "PNP"
+},
+"poly-p": {
+"full": "polyphosphate",
+"acronym": "poly-P"
+},
+"polyp": {
+"full": "polyphosphate",
+"acronym": "polyP"
+},
+"poms": {
+"full": "polyoxometalates",
+"acronym": "POMs"
+},
+"posf": {
+"full": "perfluorooctane sulfonyl fluoride",
+"acronym": "POSF"
+},
+"poss": {
+"full": "polyhedral oligomeric silsesquioxane",
+"acronym": "POSS"
+},
+"ppds": {
+"full": "p-phenylenediamines",
+"acronym": "PPDs"
+},
+"ppii": {
+"full": "polyproline ii",
+"acronym": "PPII"
+},
+"ppix": {
+"full": "protoporphyrin ix",
+"acronym": "PPIX"
+},
+"ppy": {
+"full": "polypyrrole",
+"acronym": "PPy"
+},
+"pqq": {
+"full": "pyrroloquinoline quinone",
+"acronym": "PQQ"
+},
+"psf": {
+"full": "polysulfone",
+"acronym": "PSF"
+},
+"ptfe": {
+"full": "polytetrafluoroethylene",
+"acronym": "PTFE"
+},
+"ptx": {
+"full": "paclitaxel",
+"acronym": "PTX"
+},
+"pufa": {
+"full": "polyunsaturated fatty acids",
+"acronym": "PUFA"
+},
+"pufas": {
+"full": "polyunsaturated fatty acids",
+"acronym": "PUFAs"
+},
+"put": {
+"full": "putrescine",
+"acronym": "PUT"
+},
+"pvc": {
+"full": "polyvinyl chloride",
+"acronym": "PVC"
+},
+"pvdf": {
+"full": "polyvinylidene fluoride",
+"acronym": "PVDF"
+},
+"pvk": {
+"full": "perovskite",
+"acronym": "PVK"
+},
+"pvp": {
+"full": "polyvinylpyrrolidone",
+"acronym": "PVP"
+},
+"pyo": {
+"full": "pyocyanin",
+"acronym": "PYO"
+},
+"pyrs": {
+"full": "pyrethroids",
+"acronym": "PYRs"
+},
+"pyy": {
+"full": "peptide yy",
+"acronym": "PYY"
+},
+"pz": {
+"full": "piperazine",
+"acronym": "PZ"
+},
+"qas": {
+"full": "quinolizidine alkaloids",
+"acronym": "QAs"
+},
+"que": {
+"full": "quercetin",
+"acronym": "QUE"
+},
+"r6g": {
+"full": "rhodamine 6g",
+"acronym": "R6G"
+},
+"rh-b": {
+"full": "rhodamine b",
+"acronym": "Rh-B"
+},
+"rhb": {
+"full": "rhodamine b",
+"acronym": "RhB"
+},
+"rif": {
+"full": "rifampicin",
+"acronym": "RIF"
+},
+"rna": {
+"full": "ribonucleic acids",
+"acronym": "RNA"
+},
+"ros": {
+"full": "reactive-oxygen-species",
+"acronym": "ROS"
+},
+"rox": {
+"full": "roxarsone",
+"acronym": "ROX"
+},
+"rrkm": {
+"full": "rice-ramsperger-kassel-marcus",
+"acronym": "RRKM"
+},
+"scfa": {
+"full": "short-chain fatty acids",
+"acronym": "SCFA"
+},
+"scfas": {
+"full": "short-chain fatty acids",
+"acronym": "SCFAs"
+},
+"sds": {
+"full": "sodium dodecyl sulfate",
+"acronym": "SDS"
+},
+"seco": {
+"full": "secoisolariciresinol",
+"acronym": "SECO"
+},
+"semet": {
+"full": "selenomethionine",
+"acronym": "SeMet"
+},
+"sfn": {
+"full": "sulforaphane",
+"acronym": "SFN"
+},
+"sgas": {
+"full": "steroidal glycoalkaloids",
+"acronym": "SGAs"
+},
+"sham": {
+"full": "salicylhydroxamic acid",
+"acronym": "SHAM"
+},
+"shmp": {
+"full": "sodium hexametaphosphate",
+"acronym": "SHMP"
+},
+"sic": {
+"full": "silicon carbide",
+"acronym": "SiC"
+},
+"sioc": {
+"full": "silicon oxycarbide",
+"acronym": "SiOC"
+},
+"smn": {
+"full": "sulfamethazine",
+"acronym": "SMN"
+},
+"smt": {
+"full": "sulfamethazine",
+"acronym": "SMT"
+},
+"smx": {
+"full": "sulfamethoxazole",
+"acronym": "SMX"
+},
+"sox": {
+"full": "sulfur oxides",
+"acronym": "SOx"
+},
+"stls": {
+"full": "sesquiterpene lactones",
+"acronym": "STLs"
+},
+"stx": {
+"full": "saxitoxin",
+"acronym": "STX"
+},
+"stz": {
+"full": "streptozotocin",
+"acronym": "STZ"
+},
+"t-bhp": {
+"full": "tert-butyl hydroperoxide",
+"acronym": "t-BHP"
+},
+"tags": {
+"full": "triacylglycerols",
+"acronym": "TAGs"
+},
+"tame": {
+"full": "tert-amyl methyl ether",
+"acronym": "TAME"
+},
+"tbab": {
+"full": "tetrabutylammonium bromide",
+"acronym": "TBAB"
+},
+"tbaf": {
+"full": "tetrabutylammonium fluoride",
+"acronym": "TBAF"
+},
+"tbbp-a": {
+"full": "tetrabromobisphenol a",
+"acronym": "TBBP-A"
+},
+"tbbpa": {
+"full": "tetrabromobisphenol a",
+"acronym": "TBBPA"
+},
+"tbbps": {
+"full": "tetrabromobisphenol s",
+"acronym": "TBBPS"
+},
+"tbd": {
+"full": "1,5,7-triazabicyclo[4.4.0]dec-5-ene",
+"acronym": "TBD"
+},
+"tbhp": {
+"full": "tert-butyl hydroperoxide",
+"acronym": "TBHP"
+},
+"tbhq": {
+"full": "tert-butylhydroquinone",
+"acronym": "TBHQ"
+},
+"tboep": {
+"full": "tris(2-butoxyethyl)phosphate",
+"acronym": "TBOEP"
+},
+"tbt": {
+"full": "tributyltin",
+"acronym": "TBT"
+},
+"tbz": {
+"full": "thiabendazole",
+"acronym": "TBZ"
+},
+"tcaa": {
+"full": "trichloroacetic acid",
+"acronym": "TCAA"
+},
+"tcal": {
+"full": "trichloroacetaldehyde",
+"acronym": "TCAL"
+},
+"tcbq": {
+"full": "tetrachlorobenzoquinone",
+"acronym": "TCBQ"
+},
+"tcc": {
+"full": "triclocarban",
+"acronym": "TCC"
+},
+"tcdd": {
+"full": "2,3,7,8-tetrachlorodibenzo-p-dioxin",
+"acronym": "TCDD"
+},
+"tce": {
+"full": "trichloroethene",
+"acronym": "TCE"
+},
+"tcfe": {
+"full": "trichlorofluoroethene",
+"acronym": "TCFE"
+},
+"tcnm": {
+"full": "trichloronitromethane",
+"acronym": "TCNM"
+},
+"tcnq": {
+"full": "tetracyanoquinodimethane",
+"acronym": "TCNQ"
+},
+"teb": {
+"full": "tebuconazole",
+"acronym": "TEB"
+},
+"tedb-diphobz": {
+"full": "tetradecabromo-1,4-diphenoxybenzene",
+"acronym": "TeDB-DiPhOBz"
+},
+"teoa": {
+"full": "triethanolamine",
+"acronym": "TEOA"
+},
+"teos": {
+"full": "tetraethyl orthosilicate",
+"acronym": "TEOS"
+},
+"tepa": {
+"full": "tetraethylenepentamine",
+"acronym": "TEPA"
+},
+"teta": {
+"full": "triethylenetetramine",
+"acronym": "TETA"
+},
+"tfa": {
+"full": "trifluoroacetic acid",
+"acronym": "TFA"
+},
+"tfms": {
+"full": "trifluoromethanesulfonic acid",
+"acronym": "TFMS"
+},
+"tfsi": {
+"full": "bis(trifluoromethylsulfonyl)imide",
+"acronym": "TFSI"
+},
+"thf": {
+"full": "tetrahydrofuran",
+"acronym": "THF"
+},
+"thiq": {
+"full": "tetrahydroisoquinoline",
+"acronym": "THIQ"
+},
+"thm": {
+"full": "trihalomethanes",
+"acronym": "THM"
+},
+"thms": {
+"full": "trihalomethanes",
+"acronym": "THMs"
+},
+"tht": {
+"full": "thioflavin t",
+"acronym": "ThT"
+},
+"thz": {
+"full": "terahertz",
+"acronym": "THz"
+},
+"tibp": {
+"full": "tri-iso-butyl phosphate",
+"acronym": "TiBP"
+},
+"tmah": {
+"full": "tetramethylammonium hydroxide",
+"acronym": "TMAH"
+},
+"tmao": {
+"full": "trimethylamine n-oxide",
+"acronym": "TMAO"
+},
+"tmd": {
+"full": "transition metal dichalcogenides",
+"acronym": "TMD"
+},
+"tmdc": {
+"full": "transition metal dichalcogenide",
+"acronym": "TMDC"
+},
+"tmdcs": {
+"full": "transition metal dichalcogenides",
+"acronym": "TMDCs"
+},
+"tmds": {
+"full": "transition metal dichalcogenides",
+"acronym": "TMDs"
+},
+"tmx": {
+"full": "thiamethoxam",
+"acronym": "TMX"
+},
+"tmz": {
+"full": "temozolomide",
+"acronym": "TMZ"
+},
+"tnbp": {
+"full": "tri-n-butyl phosphate",
+"acronym": "TnBP"
+},
+"tnbs": {
+"full": "2,4,6-trinitrobenzenesulfonic acid",
+"acronym": "TNBS"
+},
+"tnt": {
+"full": "2,4,6-trinitrotoluene",
+"acronym": "TNT"
+},
+"tol": {
+"full": "toluene",
+"acronym": "TOL"
+},
+"tphp": {
+"full": "triphenyl phosphate",
+"acronym": "TPHP"
+},
+"trans-dce": {
+"full": "trans-1,2-dichloroethene",
+"acronym": "trans-DCE"
+},
+"tsh": {
+"full": "thyroid-stimulating hormone",
+"acronym": "TSH"
+},
+"ttca": {
+"full": "2-threityl-thiazolidine-4-carboxylic acid",
+"acronym": "TTCA"
+},
+"ttr": {
+"full": "transthyretin",
+"acronym": "TTR"
+},
+"ttx": {
+"full": "tetrodotoxin",
+"acronym": "TTX"
+},
+"tudca": {
+"full": "tauroursodeoxycholic acid",
+"acronym": "TUDCA"
+},
+"txs": {
+"full": "thioxanthones",
+"acronym": "TXs"
+},
+"tyr-es": {
+"full": "tyrosol acyl esters",
+"acronym": "TYr-Es"
+},
+"udp": {
+"full": "uridine diphosphate",
+"acronym": "UDP"
+},
+"udpg": {
+"full": "uridine diphosphate glucose",
+"acronym": "UDPG"
+},
+"ufas": {
+"full": "unsaturated fatty acids",
+"acronym": "UFAs"
+},
+"uv-b": {
+"full": "ultraviolet-b",
+"acronym": "UV-B"
+},
+"uvb": {
+"full": "ultraviolet-b",
+"acronym": "UVB"
+},
+"vb12": {
+"full": "vitamin b12",
+"acronym": "VB12"
+},
+"vc": {
+"full": "vinyl chloride",
+"acronym": "VC"
+},
+"vd3": {
+"full": "vitamin d3",
+"acronym": "VD3"
+},
+"vea": {
+"full": "vitamin e acetate",
+"acronym": "VEA"
+},
+"vin": {
+"full": "vinclozolin",
+"acronym": "VIN"
+},
+"vlcfa": {
+"full": "very-long-chain fatty acid",
+"acronym": "VLCFA"
+},
+"vlcfas": {
+"full": "very long chain fatty acids",
+"acronym": "VLCFAs"
+},
+"vpa": {
+"full": "valproic acid",
+"acronym": "VPA"
+},
+"vtg": {
+"full": "vitellogenin",
+"acronym": "VTG"
+},
+"xh": {
+"full": "xanthohumol",
+"acronym": "XH"
+},
+"xn": {
+"full": "xanthohumol",
+"acronym": "XN"
+},
+"xos": {
+"full": "xylooligosaccharides",
+"acronym": "XOS"
+},
+"zea": {
+"full": "zearalenone",
+"acronym": "ZEA"
+},
+"zen": {
+"full": "zearalenone",
+"acronym": "ZEN"
+},
+"zif-8": {
+"full": "zeolitic imidazolate framework-8",
+"acronym": "ZIF-8"
+},
+"zno": {
+"full": "zinc oxide",
+"acronym": "ZnO"
+},
+"znpc": {
+"full": "zinc phthalocyanine",
+"acronym": "ZnPc"
+},
+"zvi": {
+"full": "zerovalent iron",
+"acronym": "ZVI"
+}
+}

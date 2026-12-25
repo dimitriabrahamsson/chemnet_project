@@ -1335,6 +1335,7 @@ class ClassLabelLookupTests(TestCase):
         from networkviewer.utils.chemical_classes import class_for_label_or_term
         self.assertEqual(class_for_label_or_term("PAHs (polycyclic aromatic hydrocarbons)").key, "pahs")
         self.assertEqual(class_for_label_or_term("PAHs").key, "pahs")
+        self.assertEqual(class_for_label_or_term("Polycyclic aromatic hydrocarbons (PAHs)").key, "pahs")
         self.assertIsNone(class_for_label_or_term("Pyrene"))
 
 
@@ -1746,6 +1747,34 @@ class ChemicalSynonymTests(TestCase):
         self.assertNotIn('dbps', self.name_map)
         self.assertNotEqual(self.canonical('bisphenol s'), self.canonical('bisphenols'))
 
+    def test_acronym_shown_after_full_name(self):
+        display = self.cs.build_synonyms.last_display
+        # PFOA, its full name and its anion are one entry, shown with both.
+        for name in ['pfoa', 'perfluorooctanoic acid', 'perfluorooctanoate']:
+            self.assertEqual(display[name], ('perfluorooctanoic acid', 'pfoa'))
+        self.assertEqual(display['methylmercury'], ('methylmercury', 'mehg'))
+        # Classes use their own full name and acronym.
+        self.assertEqual(display['pcb'], ('polychlorinated biphenyls', 'pcbs'))
+        self.assertEqual(display['pfaas'], ('per- and polyfluoroalkyl substances', 'pfas'))
+        # Ambiguous acronyms are never shown with a full name.
+        self.assertNotIn('dbp', display)
+        # The shown form finds the chemical too.
+        self.assertEqual(self.canonical('perfluorooctanoic acid (pfoa)'), 'pfoa')
+
+    def test_display_name_uses_full_name_and_acronym(self):
+        from networkviewer.utils import chemical_matching as cm
+        old = dict(self.cs._ACRONYM_DISPLAY)
+        try:
+            self.cs._ACRONYM_DISPLAY.clear()
+            self.cs._ACRONYM_DISPLAY.update(self.cs.build_synonyms.last_display)
+            cm.chemical_display_name.cache_clear()
+            self.assertEqual(cm.chemical_display_name('pfoa'), 'Perfluorooctanoic acid (PFOA)')
+            self.assertEqual(cm.chemical_display_name('PCBs'), 'Polychlorinated biphenyls (PCBs)')
+            self.assertEqual(cm.chemical_display_name('carbon'), 'Carbon')
+        finally:
+            self.cs._ACRONYM_DISPLAY.clear(); self.cs._ACRONYM_DISPLAY.update(old)
+            cm.chemical_display_name.cache_clear()
+
     def test_parse_uses_merged_names(self):
         from networkviewer.utils import chemical_matching as cm
         old = dict(self.cs._NAME_MAP), dict(self.cs._KEY_MAP)
@@ -1755,7 +1784,9 @@ class ChemicalSynonymTests(TestCase):
             entries = cm.parse_chemical_cell(
                 'PCB (Error); PCBs (Error); perfluorooctanoate (SNGREZUHAYWORS-UHFFFAOYSA-M)'
             )
-            self.assertEqual(entries, [('pcbs', None), ('perfluorooctanoate', self.KEY_PFOA)])
+            # The anion has PFOA's key up to the protonation letter and
+            # starts alike, so it joins the PFOA entry.
+            self.assertEqual(entries, [('pcbs', None), ('pfoa', self.KEY_PFOA)])
             self.assertEqual(cm.chemical_lookup_token('PCB'), 'name:pcbs')
             self.assertEqual(cm.chemical_lookup_token(self.KEY_PFOA_ANION), 'key:' + self.KEY_PFOA)
         finally:

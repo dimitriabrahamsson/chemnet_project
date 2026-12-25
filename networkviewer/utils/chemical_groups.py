@@ -20,6 +20,8 @@ in no group except "All", so filtering never guesses.
 import re
 from functools import lru_cache
 
+from .chemical_synonyms import acronym_display
+
 ALL = 'All'
 ORGANIC = 'Organic'
 INORGANIC = 'Inorganic'
@@ -398,6 +400,11 @@ def chemical_groups(name):
     raw = re.sub(r'\s+', ' ', str(name or '')).strip()
     if not raw or is_non_chemical(raw):
         return frozenset()
+    # "Perfluorooctanoic acid (PFOA)": a chemical shown with its acronym is
+    # in the groups of either name.
+    shown = re.match(r'^(.*\S)\s+\(([^()]+)\)$', raw)
+    if shown and acronym_display(shown.group(1).lower()):
+        return chemical_groups(shown.group(1)) | chemical_groups(shown.group(2))
     # "nitrite (NO2-)": classify the name, not the note in brackets.
     raw = re.sub(r'\s+\([^()]*\)$', '', raw) or raw
     lower = raw.lower()

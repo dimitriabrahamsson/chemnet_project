@@ -27,8 +27,10 @@ and decides which names belong together:
 
 ``canonical_entry`` then maps each ``(name, key)`` to the merged name and key.
 """
+import json
 import re
 from collections import Counter, defaultdict
+from pathlib import Path
 
 from .chemical_classes import CHEMICAL_CLASSES
 
@@ -219,6 +221,58 @@ ACRONYMS = {
     'alg': 'sodium alginate', 'srp': 'soluble reactive phosphorus', 'ddp': 'cisplatin',
 }
 
+# More acronyms found by scripts/build_chemical_acronyms.py in how abstracts
+# define them ("perfluorooctanoic acid (PFOA)"). ``ACRONYMS`` above wins where
+# both list one; ``ACRONYM_BLOCKLIST`` drops a found pair that is wrong.
+_FOUND_ACRONYMS_FILE = Path(__file__).resolve().parents[2] / 'data' / 'chemical_acronyms.json'
+
+
+def _load_found_acronyms():
+    try:
+        found = json.loads(_FOUND_ACRONYMS_FILE.read_text())
+    except (OSError, ValueError):
+        return {}, {}
+    pairs = {short: entry['full'] for short, entry in found.items() if isinstance(entry, dict)}
+    spellings = {short: entry['acronym'] for short, entry in found.items() if isinstance(entry, dict)}
+    return pairs, spellings
+
+
+FOUND_ACRONYMS, ACRONYM_SPELLINGS = _load_found_acronyms()
+
+# Acronyms that mean more than one chemical in these journals, that the
+# text mining matched to another compound, or that are element symbols or
+# everyday words. Never merged, never shown after a full name.
+ACRONYM_BLOCKLIST = frozenset(_names(
+    'dbp|dbps|don|mgo|mo|cr|phe|paa|tca|np|nps|fto|ala|cla|ldpe|hdpe|srfa|pu|lys|4-np|lis|tol|cur|que|'
+    'pvk|go|ope|pp|pe|ps|pa|pc|mp|mps|pm|om|oc|ec|bc|dom|nom|doc|toc|sd|cd|md|ms|ts|tn|tp|dr|ca|ce|'
+    'pet|tag|tags|dha|ara|eda|app|ast|pte|pts|res|van|dp|ptx|alg|srp|cps|nas|cbz|atz|4-cp|2-cp|1-np'
+))
+
+# How the classes in chemical_classes.py are shown. Other classes and
+# hand-made groups are shown by their name alone ("Dioxins").
+CLASS_DISPLAY = {
+    'pfas': ('per- and polyfluoroalkyl substances', 'pfas'),
+    'pahs': ('polycyclic aromatic hydrocarbons', 'pahs'),
+    'pcbs': ('polychlorinated biphenyls', 'pcbs'),
+    'pbdes': ('polybrominated diphenyl ethers', 'pbdes'),
+    'opes': ('organophosphate esters', 'opes'),
+    'trihalomethanes': ('trihalomethanes', 'thms'),
+    'haloacetic acids': ('haloacetic acids', 'haas'),
+}
+
+# An acronym is shown after the full name only when papers use it as a name
+# in at least this share of the chemical's studies, so rare ones such as
+# "ETH" for ethylene stay out (the names are still merged).
+MIN_ACRONYM_SHARE = 0.1
+
+
+def acronym_pairs():
+    """Acronym -> full name: the hand list, then the ones found in abstracts."""
+    pairs = {short: full for short, full in FOUND_ACRONYMS.items() if short not in ACRONYM_BLOCKLIST}
+    pairs.update({short: full for short, full in ACRONYMS.items() if short not in ACRONYM_BLOCKLIST})
+    return pairs
+
+
 # Short acronyms whose plural is the same thing ("PCB" / "PCBs").
 SHORT_PLURALS = frozenset(_names(
     'pah|pcb|pbde|pcdd|pcdf|pbdd|pbdf|pfca|pfaa|pfsa|pfpa|pfpia|pfecas|ope|scfa|pufa|mufa|ufa|sfa|'
@@ -256,6 +310,9 @@ _SPELLING_FIXES = [
 # name -> (canonical name, canonical key or None); key -> canonical key.
 _NAME_MAP = {}
 _KEY_MAP = {}
+# Any name of a chemical that has an acronym -> (full name, acronym), both
+# lower case, so it is shown as "Full name (ACRONYM)".
+_ACRONYM_DISPLAY = {}
 
 
 def _compact(name):
@@ -295,6 +352,11 @@ def canonical_name(name):
 
 def canonical_key(key):
     return _KEY_MAP.get(key, key)
+
+
+def acronym_display(name):
+    """``(full name, acronym)`` if ``name`` is shown as "Full name (ACRONYM)"."""
+    return _ACRONYM_DISPLAY.get(name)
 
 
 def synonym_groups():
@@ -380,10 +442,72 @@ def build_synonyms(entry_counts):
             uf.union(present[0], name)
         fixed_canonical.setdefault(present[0], group[0])
     acronym_names = set()
-    for short, full in ACRONYMS.items():
-        if short in mentions and full in mentions:
-            uf.union(full, short)
-            acronym_names.update((short, full))
+    # Acronym (and its plural or singular) -> full name, for display.
+    shown_pairs = {}
+
+    def present(name):
+        for variant in (name, name[:-1] if name.endswith('s') else name + 's'):
+            if variant in mentions:
+                return variant
+        return None
+
+    def same_compound(short, full):
+        # A found acronym that the lookup matched to a different compound
+        # than its full name ("LYS" was lysine, the full name lysozyme)
+        # is left out. Hand-listed ones are trusted.
+        if short in ACRONYMS:
+            return True
+        key_short, key_full = main_key(short), main_key(full)
+        if not key_short:
+            return True
+        return bool(key_full) and key_short[:14] == key_full[:14]
+
+    pairs = acronym_pairs()
+    for short, full in pairs.items():
+        full_name = present(full)
+        if not full_name:
+            continue
+        short_name = present(short) or short
+        if short_name in mentions:
+            if not same_compound(short_name, full_name):
+                continue
+            uf.union(full_name, short_name)
+            acronym_names.update((short_name, full_name))
+        shown_pairs.setdefault(full_name, Counter())[short_name] += mentions.get(short_name, 0) + 1
+
+    # Other full names of the same compound join it: "perfluorooctanoate"
+    # (the anion) and "trichloroethylene" have the InChIKey of
+    # "perfluorooctanoic acid" and "trichloroethene" up to the protonation
+    # letter. Stereoisomers (glucose, galactose) differ before that. The
+    # names must also start alike, as the lookup gave some unrelated words
+    # a compound's key ("shield" was zinc oxide).
+    # Names of classes and groups are left alone: the lookup gave
+    # "bisphenols" the key of bisphenol A.
+    group_names = {name for group in _class_groups() + NAMED_GROUPS for name in group}
+    by_key = defaultdict(list)
+    for full_name in shown_pairs:
+        key = main_key(full_name)
+        if key and full_name not in group_names:
+            by_key[key[:25]].append(full_name)
+
+    def starts_alike(a, b):
+        a, b = _compact(a), _compact(b)
+        common = 0
+        for x, y in zip(a, b):
+            if x != y:
+                break
+            common += 1
+        return common >= 8 or a.startswith(b) or b.startswith(a)
+
+    for name in mentions:
+        key = main_key(name)
+        if not key or len(name) < 6 or name in shown_pairs or name in group_names:
+            continue
+        for full_name in by_key.get(key[:25], ()):
+            same_ion = key == main_key(full_name) or (_acid_stem(name) and _acid_stem(name) == _acid_stem(full_name))
+            if same_ion and starts_alike(name, full_name):
+                uf.union(full_name, name)
+                break
 
     # 2. Spelling variants.
     by_compact = defaultdict(list)
@@ -456,6 +580,40 @@ def build_synonyms(entry_counts):
         for name in group:
             name_map[name] = (canon, key)
 
+    # Each group with an acronym is shown as "Full name (ACRONYM)": its most
+    # used full name and the acronym defined for it most often. Classes use
+    # CLASS_DISPLAY.
+    display = {}
+    groups_of = defaultdict(list)
+    for name in mentions:
+        groups_of[uf.find(name)].append(name)
+    for root, group in groups_of.items():
+        fixed = next((fixed_canonical[name] for name in group if name in fixed_canonical), None)
+        if fixed:
+            pair = CLASS_DISPLAY.get(fixed)
+            if pair:
+                for name in group:
+                    display[name] = pair
+                display[fixed] = pair
+            continue
+        fulls = [name for name in group if name in shown_pairs]
+        if not fulls:
+            continue
+        full = max(fulls, key=lambda name: (mentions[name], name))
+        plural = full.endswith('s')
+        shorts = shown_pairs[full]
+        short = max(shorts, key=lambda name: (name.endswith('s') == plural, shorts[name], name))
+        group_mentions = sum(mentions[name] for name in group)
+        short_mentions = sum(mentions[name] for name in group if name in shorts or name in pairs)
+        if short_mentions < MIN_ACRONYM_SHARE * group_mentions:
+            continue
+        for name in group:
+            display[name] = (full, short)
+        display.setdefault(short, (full, short))
+    for name, (canon, _) in name_map.items():
+        if name in display:
+            display.setdefault(canon, display[name])
+
     # A name the lookup matched to one key in some studies and to none in
     # others is the same chemical: give it the key everywhere.
     for name, keys in keys_of.items():
@@ -493,11 +651,26 @@ def build_synonyms(entry_counts):
                 if key_stems[target] & key_stems[other]:
                     key_map[other] = target
                     break
+    # A name merged into a group by its key ("perfluorooctanoate" into PFOA)
+    # brings its own protonation form of the key along.
+    for name, (canon, key) in name_map.items():
+        if not key:
+            continue
+        for other in keys_of.get(name, ()):
+            if other and other != key and other[:25] == key[:25] and other not in key_map:
+                key_map[other] = key
     # Point name-map keys at their merged key too.
     name_map = {
         name: (canon, key_map.get(key, key) if key else key)
         for name, (canon, key) in name_map.items()
     }
+    # The shown form ("perfluorooctanoic acid (pfoa)") finds the chemical
+    # too, as links and suggestions send it back.
+    for name, (full, short) in display.items():
+        shown = f'{full} ({short})'
+        if shown not in mentions and shown not in name_map:
+            name_map[shown] = name_map.get(name) or (name, key_map.get(main_key(name), main_key(name)))
+    build_synonyms.last_display = display
     return name_map, key_map
 
 
@@ -508,9 +681,12 @@ def learn_chemical_synonyms(entry_counts):
     _NAME_MAP.update(name_map)
     _KEY_MAP.clear()
     _KEY_MAP.update(key_map)
+    _ACRONYM_DISPLAY.clear()
+    _ACRONYM_DISPLAY.update(build_synonyms.last_display)
     return name_map, key_map
 
 
 def reset_chemical_synonyms():
     _NAME_MAP.clear()
     _KEY_MAP.clear()
+    _ACRONYM_DISPLAY.clear()

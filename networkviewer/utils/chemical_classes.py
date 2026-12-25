@@ -65,7 +65,7 @@ CHEMICAL_CLASSES = [
     ),
     ChemicalClass(
         key='pfas',
-        label='PFAS (per- and polyfluoroalkyl substances)',
+        label='Per- and polyfluoroalkyl substances (PFAS)',
         description=(
             'PFAS are thousands of synthetic organic chemicals in which carbon atoms carry fluorine '
             'instead of hydrogen. The carbon-fluorine bond is among the strongest in chemistry, which '
@@ -95,7 +95,7 @@ CHEMICAL_CLASSES = [
     ),
     ChemicalClass(
         key='pahs',
-        label='PAHs (polycyclic aromatic hydrocarbons)',
+        label='Polycyclic aromatic hydrocarbons (PAHs)',
         description=(
             'Polycyclic aromatic hydrocarbons (PAHs) are organic compounds made only of carbon and '
             'hydrogen, arranged in two or more fused benzene rings. They form when coal, oil, gas, '
@@ -123,7 +123,7 @@ CHEMICAL_CLASSES = [
     ),
     ChemicalClass(
         key='pcbs',
-        label='PCBs (polychlorinated biphenyls)',
+        label='Polychlorinated biphenyls (PCBs)',
         description=(
             'Polychlorinated biphenyls (PCBs) are a family of 209 compounds (congeners) in which one '
             'to ten chlorine atoms are attached to a biphenyl molecule. They were made from the 1920s '
@@ -146,7 +146,7 @@ CHEMICAL_CLASSES = [
     ),
     ChemicalClass(
         key='pbdes',
-        label='PBDEs (polybrominated diphenyl ethers)',
+        label='Polybrominated diphenyl ethers (PBDEs)',
         description=(
             'Polybrominated diphenyl ethers (PBDEs) are brominated flame retardants added to '
             'plastics, furniture foam, electronics and textiles. Commercial mixtures (penta-, octa- '
@@ -251,7 +251,7 @@ CHEMICAL_CLASSES = [
     ),
     ChemicalClass(
         key='opes',
-        label='Organophosphate esters',
+        label='Organophosphate esters (OPEs)',
         description=(
             'Organophosphate esters (OPEs) are phosphoric acid esters used as flame retardants and '
             'plasticizers in furniture foam, electronics and building materials. Use grew as PBDEs '
@@ -333,7 +333,7 @@ CHEMICAL_CLASSES = [
     ),
     ChemicalClass(
         key='thms',
-        label='Trihalomethanes',
+        label='Trihalomethanes (THMs)',
         description=(
             'Trihalomethanes (THMs) are disinfection byproducts that form when chlorine used to treat '
             'drinking water reacts with natural organic matter. The four regulated THMs are '
@@ -352,7 +352,7 @@ CHEMICAL_CLASSES = [
     ),
     ChemicalClass(
         key='haas',
-        label='Haloacetic acids',
+        label='Haloacetic acids (HAAs)',
         description=(
             'Haloacetic acids (HAAs) are disinfection byproducts that form when chlorine reacts with '
             'organic matter in water. Five of them (HAA5) are regulated in US drinking water, with a '
@@ -392,6 +392,19 @@ CHEMICAL_CLASSES = [
 
 _BY_TERM = {term: cls for cls in CHEMICAL_CLASSES for term in cls.terms}
 _BY_LABEL = {cls.label.casefold(): cls for cls in CHEMICAL_CLASSES}
+# Labels the site used before (links and bookmarks still send them).
+_BY_LABEL.update({
+    label.casefold(): next(cls for cls in CHEMICAL_CLASSES if cls.key == key)
+    for label, key in (
+        ('PFAS (per- and polyfluoroalkyl substances)', 'pfas'),
+        ('PAHs (polycyclic aromatic hydrocarbons)', 'pahs'),
+        ('PCBs (polychlorinated biphenyls)', 'pcbs'),
+        ('PBDEs (polybrominated diphenyl ethers)', 'pbdes'),
+        ('Organophosphate esters', 'opes'),
+        ('Trihalomethanes', 'thms'),
+        ('Haloacetic acids', 'haas'),
+    )
+})
 
 
 def _normalize(name):

@@ -1317,7 +1317,9 @@ def _entity_rows(kind, name, inchikey='', person=None):
         if chemical_class:
             return chemical_class_rows(chemical_class), chemical_class.label, ()
         key = inchikey if inchikey and inchikey not in ('Error', 'Not Found') else name
-        return chemical_rows(main, key), name, ()
+        # Shown as the site names it everywhere: "PFOA" -> "Perfluorooctanoic acid (PFOA)".
+        shown = chemical_display_name(canonical_chemical_name(normalize_chemical_name(name))) if name else name
+        return chemical_rows(main, key), shown, ()
     if kind == 'funder':
         funder = resolve_funder_name(name, ALL_COMPANY_NAME_LOOKUP)
         return get_company_funding_rows(funder), funder, (funder,)
