@@ -83,6 +83,7 @@ from .utils.chemical_matching import (
     canonical_names_by_inchikey,
     chemical_display_name,
     register_chemical_spellings,
+    learn_chemical_synonyms_from,
     chemical_rows,
     count_chemical_studies,
     is_generic_chemical,
@@ -306,7 +307,10 @@ main['Funding Sources'] = [
     for text, affiliations in zip(main['Funding Sources'], main['Affiliations'])
 ]
 
-# Parse each study's chemical list once so lookups match whole entries.
+# Merge names that mean the same chemical or group ("PCB" / "PCBs",
+# "PFAS" / "perfluoroalkyl", "MeHg" / "methylmercury"), then parse each
+# study's chemical list once so lookups match whole entries.
+learn_chemical_synonyms_from(main['Chemicals with InChIKey'])
 main = add_chemical_tokens(main)
 
 countries = dict(countries_for_language('en'))

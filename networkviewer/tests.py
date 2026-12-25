@@ -526,7 +526,7 @@ class DerivedTablesTests(TestCase):
                 'Authors': 'smith, ann, lee, bo',
                 'Affiliations': 'univ a, usa | not found',
                 'Funding Sources': 'fund x; not found; fund x',
-                'Chemicals with InChIKey': 'pfoa (sngrezuhaywors-uhfffaoysa-n); pah (Not Found)',
+                'Chemicals with InChIKey': 'pfoa (sngrezuhaywors-uhfffaoysa-n); goethite (Not Found)',
             },
             {
                 'DOI': '10.1/b',
@@ -542,7 +542,7 @@ class DerivedTablesTests(TestCase):
         table = build_chem_per_row(self.main).set_index('inchikey')
         self.assertEqual(table.loc['SNGREZUHAYWORS-UHFFFAOYSA-N', 'chemical'], ['pfoa'])
         self.assertEqual(table.loc['SNGREZUHAYWORS-UHFFFAOYSA-N', 'company'], ['fund x [Unknown]'])
-        self.assertEqual(table.loc['Error', 'chemical'], ['pah'])
+        self.assertEqual(table.loc['Error', 'chemical'], ['goethite'])
 
     def test_placeholders_and_broken_author_names_are_skipped(self):
         from networkviewer.utils.derived_tables import build_comparing_researchers, build_comparing_unis
@@ -1674,3 +1674,90 @@ class SearchSpeedTests(TestCase):
             self.assertNotIn(key, short.data)
             full = view.as_view()(factory.get('/x/'))
             self.assertIn(key, full.data)
+
+
+class ChemicalSynonymTests(TestCase):
+    """Names that mean the same chemical or group are merged (chemical_synonyms.py)."""
+
+    KEY_PFOA = 'SNGREZUHAYWORS-UHFFFAOYSA-N'
+    KEY_PFOA_ANION = 'SNGREZUHAYWORS-UHFFFAOYSA-M'
+    KEY_NO = 'MWUXSHHQAYIFBG-UHFFFAOYSA-N'
+    KEY_NOBELIUM = 'ORQBXQOJMQIAOY-UHFFFAOYSA-N'
+    KEY_PHENOL = 'ISWSIDIOOBJBQZ-UHFFFAOYSA-N'
+    KEY_NITRATE = 'NHNBFGGVMKEFGY-UHFFFAOYSA-N'
+    KEY_NITRIC = 'GRYLNZFGIOXLOG-UHFFFAOYSA-N'
+    KEY_DBP = 'DOIRQSBPFJWKBE-UHFFFAOYSA-N'
+    KEY_BPS = 'VPWNQTHUCYMVMZ-UHFFFAOYSA-N'
+
+    def setUp(self):
+        from networkviewer.utils import chemical_synonyms
+        self.cs = chemical_synonyms
+        counts = {
+            ('pcb', None): 60, ('pcbs', None): 90, ('polychlorinated biphenyls', None): 70,
+            ('polychlorinated biphenyl', None): 15,
+            ('pfas', None): 30, ('perfluoroalkyl', None): 25, ('perfluoroalkyl acids', None): 15,
+            ('polyfluoroalkyl', None): 60, ('pfaas', None): 12,
+            ('pfcas', None): 20, ('perfluorocarboxylic acids', None): 6,
+            ('pfoa', self.KEY_PFOA): 50, ('perfluorooctanoic acid', self.KEY_PFOA): 40,
+            ('perfluorooctanoate', self.KEY_PFOA_ANION): 14,
+            ('no', self.KEY_NOBELIUM): 80, ('nitric oxide', self.KEY_NO): 40,
+            ('mehg', None): 30, ('methylmercury', 'JJWSNOOGIUMOEE-UHFFFAOYSA-N'): 35,
+            ('phenol', self.KEY_PHENOL): 50, ('phenols', None): 35,
+            ('carbon', 'OKTJSMMVPCPJKN-UHFFFAOYSA-N'): 800, ('carbons', None): 30,
+            ('nitrate', self.KEY_NITRATE): 100, ('nitric acid', self.KEY_NITRIC): 20,
+            ('dbp', self.KEY_DBP): 14, ('dbps', None): 5,
+            ('bisphenol s', self.KEY_BPS): 8, ('bisphenols', None): 6,
+            ('graphene oxide', None): 15, ('graphene-oxide', None): 2,
+            ('sulphate', None): 3, ('sulfate', 'QAOWNCQODCNURD-UHFFFAOYSA-L'): 100,
+            ('pla', 'SIOXPEMLGUPBBT-UHFFFAOYSA-N'): 14, ('polylactic acid', None): 7,
+        }
+        self.name_map, self.key_map = self.cs.build_synonyms(counts)
+
+    def canonical(self, name):
+        return self.name_map.get(name, (name, None))[0]
+
+    def test_group_names_merge(self):
+        for name in ['pcb', 'pcbs', 'polychlorinated biphenyls', 'polychlorinated biphenyl']:
+            self.assertEqual(self.canonical(name), 'pcbs')
+        for name in ['pfas', 'perfluoroalkyl', 'perfluoroalkyl acids', 'polyfluoroalkyl', 'pfaas']:
+            self.assertEqual(self.canonical(name), 'pfas')
+        self.assertIsNone(self.name_map['pcb'][1])
+        # PFCAs are a subgroup of their own, not merged into PFAS.
+        self.assertEqual(self.canonical('perfluorocarboxylic acids'), 'pfcas')
+
+    def test_acronym_takes_the_full_names_key(self):
+        self.assertEqual(self.name_map['no'], ('no', self.KEY_NO))
+        self.assertEqual(self.name_map['nitric oxide'][1], self.KEY_NO)
+        self.assertEqual(self.canonical('mehg'), 'methylmercury')
+        # The full name has no key, so the acronym's guessed key is dropped.
+        self.assertEqual(self.name_map['pla'], ('pla', None))
+
+    def test_acid_and_anion_share_a_key(self):
+        self.assertEqual(self.key_map.get(self.KEY_PFOA_ANION), self.KEY_PFOA)
+        self.assertNotIn(self.KEY_NITRIC, self.key_map)
+        self.assertNotIn(self.KEY_NITRATE, self.key_map)
+
+    def test_plurals_and_spellings(self):
+        self.assertEqual(self.canonical('carbons'), 'carbon')
+        self.assertEqual(self.canonical('graphene-oxide'), 'graphene oxide')
+        self.assertEqual(self.canonical('sulphate'), 'sulfate')
+        # One compound vs a class: kept apart.
+        self.assertNotIn('phenols', self.name_map)
+        self.assertNotIn('dbps', self.name_map)
+        self.assertNotEqual(self.canonical('bisphenol s'), self.canonical('bisphenols'))
+
+    def test_parse_uses_merged_names(self):
+        from networkviewer.utils import chemical_matching as cm
+        old = dict(self.cs._NAME_MAP), dict(self.cs._KEY_MAP)
+        try:
+            self.cs._NAME_MAP.clear(); self.cs._NAME_MAP.update(self.name_map)
+            self.cs._KEY_MAP.clear(); self.cs._KEY_MAP.update(self.key_map)
+            entries = cm.parse_chemical_cell(
+                'PCB (Error); PCBs (Error); perfluorooctanoate (SNGREZUHAYWORS-UHFFFAOYSA-M)'
+            )
+            self.assertEqual(entries, [('pcbs', None), ('perfluorooctanoate', self.KEY_PFOA)])
+            self.assertEqual(cm.chemical_lookup_token('PCB'), 'name:pcbs')
+            self.assertEqual(cm.chemical_lookup_token(self.KEY_PFOA_ANION), 'key:' + self.KEY_PFOA)
+        finally:
+            self.cs._NAME_MAP.clear(); self.cs._NAME_MAP.update(old[0])
+            self.cs._KEY_MAP.clear(); self.cs._KEY_MAP.update(old[1])

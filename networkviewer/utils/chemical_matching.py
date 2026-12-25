@@ -18,6 +18,7 @@ from functools import lru_cache
 import pandas as pd
 
 from .chemical_groups import is_non_chemical
+from .chemical_synonyms import canonical_entry, canonical_key, canonical_name, learn_chemical_synonyms
 
 CHEMICALS_COLUMN = 'Chemicals with InChIKey'
 TOKENS_COLUMN = '_chemical_tokens'
@@ -52,8 +53,8 @@ def is_generic_chemical(name):
     return normalize_chemical_name(name) in GENERIC_CHEMICAL_TERMS
 
 
-def parse_chemical_cell(cell):
-    """Return ``[(normalized_name, INCHIKEY or None), ...]`` for one cell."""
+def _parse_entries(cell):
+    """``[(normalized_name, INCHIKEY or None), ...]`` as the cell writes them."""
     if cell is None or (not isinstance(cell, str) and pd.isna(cell)):
         return []
     entries = []
@@ -76,6 +77,50 @@ def parse_chemical_cell(cell):
     return entries
 
 
+def parse_chemical_cell(cell):
+    """Return ``[(normalized_name, INCHIKEY or None), ...]`` for one cell.
+
+    Names that mean the same chemical or group ("pcb", "pcbs",
+    "polychlorinated biphenyls") come back as one merged entry; see
+    ``chemical_synonyms``.
+    """
+    entries = []
+    for name, key in _parse_entries(cell):
+        entry = canonical_entry(name, key) if name else (name, canonical_key(key))
+        if entry not in entries:
+            entries.append(entry)
+    return entries
+
+
+def learn_chemical_synonyms_from(cells):
+    """Decide which chemical names to merge from every study's chemical list.
+
+    Call once on the whole chemical column, after it is normalised and
+    before ``add_chemical_tokens``.
+    """
+    counts = Counter()
+    for cell in cells:
+        counts.update(set(_parse_entries(cell)))
+    learn_chemical_synonyms(counts)
+    # Each merged name's usual key, so a search by name ("PFOA") also finds
+    # studies that wrote another name of that compound.
+    keys = defaultdict(Counter)
+    for (name, key), count in counts.items():
+        if name:
+            canon, canon_key = canonical_entry(name, key)
+            keys[canon][canon_key] += count
+    _NAME_KEYS.clear()
+    _NAME_KEYS.update({
+        name: found.most_common(1)[0][0] for name, found in keys.items()
+        if found.most_common(1)[0][0]
+    })
+    _ROW_INDEX_CACHE.clear()
+
+
+# Merged name -> the key it is most often matched to (see above).
+_NAME_KEYS = {}
+
+
 def chemical_tokens(cell):
     """Set of lookup tokens for one cell: every full name and every valid key."""
     tokens = set()
@@ -90,8 +135,8 @@ def chemical_tokens(cell):
 def chemical_lookup_token(value):
     """Token for a chemical given either its InChIKey or its name."""
     if is_valid_inchikey(value):
-        return 'key:' + str(value).strip().upper()
-    return 'name:' + normalize_chemical_name(value)
+        return 'key:' + canonical_key(str(value).strip().upper())
+    return 'name:' + canonical_name(normalize_chemical_name(value))
 
 
 def add_chemical_tokens(df):
@@ -204,19 +249,30 @@ def _row_index(df):
     return index
 
 
-def chemical_rows(df, value):
-    """Rows of ``df`` that mention the chemical (InChIKey or name) exactly."""
+def _positions(df, value):
+    """Row positions for a chemical: by key, or by name plus that name's key."""
     token = chemical_lookup_token(value)
     if token in ('name:', 'key:'):
-        return df.iloc[0:0]
-    return df.iloc[_row_index(df).get(token, [])]
+        return []
+    index = _row_index(df)
+    positions = index.get(token, [])
+    if token.startswith('name:'):
+        key = _NAME_KEYS.get(token[len('name:'):])
+        if key:
+            positions = sorted(set(positions) | set(index.get('key:' + key, [])))
+    return positions
+
+
+def chemical_rows(df, value):
+    """Rows of ``df`` that mention the chemical (InChIKey or name) exactly."""
+    return df.iloc[_positions(df, value)]
 
 
 def count_chemical_studies(df, value):
     """Distinct DOIs among rows that mention the chemical exactly."""
     from .substring_index import count_unique_dois
 
-    token = chemical_lookup_token(value)
-    if token in ('name:', 'key:'):
+    positions = _positions(df, value)
+    if not positions:
         return 0
-    return count_unique_dois(df, _row_index(df).get(token, []))
+    return count_unique_dois(df, positions)

@@ -64,9 +64,10 @@ from .utils.company_classifications import get_company_classification_details, g
 from .utils.funder_profiles import get_funder_profile
 from .utils.chemical_classes import CHEMICAL_CLASSES, class_for_label_or_term, class_for_term
 from .utils.chemical_profiles import chemical_profile
+from .utils.chemical_synonyms import canonical_key as canonical_chemical_key, canonical_name as canonical_chemical_name
 from .utils.chemical_groups import GROUP_OPTIONS as CHEMICAL_GROUP_OPTIONS
 from .utils.chemical_groups import chemical_groups as chemical_group_names
-from .utils.chemical_matching import chemical_display_name
+from .utils.chemical_matching import chemical_display_name, normalize_chemical_name
 import random
 import re
 import pandas as pd
@@ -233,6 +234,12 @@ class ChemicalSearchAPI(APIView):
         data = serializer.validated_data
         chemical = data.get('chemical', '').strip()
         inchikey = data.get('inchikey', '').strip().upper()
+        # "MeHg" -> "methylmercury", "PCB" -> "pcbs": the merged name the
+        # data uses (utils/chemical_synonyms.py).
+        if chemical and not class_for_label_or_term(chemical):
+            chemical = canonical_chemical_name(normalize_chemical_name(chemical))
+        if inchikey:
+            inchikey = canonical_chemical_key(inchikey)
         all_chemical_names = ALL_CHEMICAL_NAMES
         if chemical:
             chemical = resolve_case_insensitive_name(
@@ -1401,6 +1408,23 @@ class SuggestAPI(APIView):
     """
 
     _universities = None
+    _chemical_key_labels = None
+
+    @staticmethod
+    def _merged_chemical_label(q):
+        """The shown name of the entry ``q`` was merged into, or None."""
+        from .utils.chemical_matching import _NAME_KEYS, canonical_names_by_inchikey
+
+        name = normalize_chemical_name(q)
+        merged = canonical_chemical_name(name)
+        if not name or merged == name and name not in _NAME_KEYS:
+            return None
+        key = _NAME_KEYS.get(merged)
+        if key:
+            if SuggestAPI._chemical_key_labels is None:
+                SuggestAPI._chemical_key_labels = canonical_names_by_inchikey(main)
+            return SuggestAPI._chemical_key_labels.get(key)
+        return chemical_display_name(merged)
 
     def get(self, request):
         from .utils.explore import is_university_name, rank_names, institutions_in_entry
@@ -1425,8 +1449,14 @@ class SuggestAPI(APIView):
                 if folded in cls.label.casefold() or any(term.startswith(folded) for term in cls.terms):
                     suggestions.append({'name': cls.label, 'type': 'Class of chemicals', 'is_class': True})
             index = get_study_index()
+            # An acronym or other name merged into another ("MeHg" ->
+            # methylmercury, "nitric oxide" -> NO) suggests the merged entry first.
+            merged = SuggestAPI._merged_chemical_label(q)
+            if merged and merged in index.chemical_studies:
+                suggestions.append({'name': merged, 'type': 'Chemical', 'studies': index.chemical_studies[merged]})
             for chemical in rank_names(q, list(index.chemical_studies), index.chemical_studies, limit=8 - len(suggestions[:3])):
-                suggestions.append({'name': chemical, 'type': 'Chemical', 'studies': index.chemical_studies[chemical]})
+                if chemical != merged:
+                    suggestions.append({'name': chemical, 'type': 'Chemical', 'studies': index.chemical_studies[chemical]})
             suggestions = suggestions[:8]
         elif kind == 'university':
             index = get_study_index()
