@@ -1128,6 +1128,42 @@ class FundingInsightsTests(TestCase):
         self.assertEqual((metals['government'], metals['industry']), (1, 1))
         self.assertEqual(metals['industryShare'], 50.0)
 
+    def test_industry_ties_within_each_chemical_class(self):
+        from .utils.funding_insights import compute_funding_insights
+        classifications = {'Shell': 'Company', 'NSF': 'Government'}
+        data = compute_funding_insights(
+            ['NSF', 'NSF', 'Shell', '', '', 'Shell'],
+            [2015, 2015, 2015, 2005, 2005, 2016],
+            ['lead', 'lead; benzo[a]pyrene', 'benzo[a]pyrene', 'lead', 'lead', 'not a chemical'],
+            classifications,
+            tie_groups=['neither', 'authored', 'funded', 'authored', 'neither', 'both'],
+        )
+        # Studies without funding data count too; the study with no class does not.
+        self.assertEqual((data['totals']['classStudies'], data['totals']['classStudiesTied']), (5, 3))
+        metals = next(row for row in data['chemicalClasses'] if row['name'] == 'Metals and metalloids')
+        self.assertEqual((metals['studies'], metals['tieAuthored'], metals['tieFunded'], metals['tieBoth']), (4, 2, 0, 0))
+        pahs = next(row for row in data['chemicalClasses'] if row['name'] == 'Petroleum hydrocarbons and PAHs')
+        self.assertEqual((pahs['studies'], pahs['tieAuthored'], pahs['tieFunded']), (2, 1, 1))
+
+    def test_country_ties_count_each_author_country_once(self):
+        from .utils.funding_insights import compute_country_ties
+        data = compute_country_ties(
+            [['Japan', 'Korea'], ['Japan', 'Japan'], ['South Korea'], [], ['Peru']],
+            ['authored', 'funded', 'neither', 'both', 'both'],
+            min_studies=2,
+        )
+        self.assertEqual(data['totals'], {'studies': 5, 'withCountry': 4, 'withCountryTied': 3})
+        rows = {row['name']: row for row in data['countries']}
+        self.assertEqual(set(rows), {'Japan', 'South Korea'})
+        self.assertEqual((rows['Japan']['studies'], rows['Japan']['tieAuthored'], rows['Japan']['tieFunded']), (2, 1, 1))
+        self.assertEqual((rows['South Korea']['studies'], rows['South Korea']['tieAuthored']), (2, 1))
+
+    def test_no_tie_fields_without_tie_groups(self):
+        from .utils.funding_insights import compute_funding_insights
+        data = compute_funding_insights(['NSF'], [2015], ['lead'], {'NSF': 'Government'})
+        self.assertNotIn('classStudies', data['totals'])
+        self.assertNotIn('studies', data['chemicalClasses'][0])
+
 
 class IndustryAffiliationTests(TestCase):
     def setUp(self):
