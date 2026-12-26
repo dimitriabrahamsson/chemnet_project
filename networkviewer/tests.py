@@ -1128,6 +1128,25 @@ class FundingInsightsTests(TestCase):
         self.assertEqual((metals['government'], metals['industry']), (1, 1))
         self.assertEqual(metals['industryShare'], 50.0)
 
+    def test_industry_authors_and_government_only_studies(self):
+        from .utils.funding_insights import compute_funding_insights
+        classifications = {'Shell': 'Company', 'NSF': 'Government'}
+        data = compute_funding_insights(
+            ['NSF', 'NSF', 'Shell', '', ''],
+            [2015, 2015, 2015, 2005, 2005],
+            ['lead', 'lead; benzo[a]pyrene', 'benzo[a]pyrene', 'lead', 'lead'],
+            classifications,
+            tie_groups=['neither', 'authored', 'funded', 'authored', 'neither'],
+        )
+        totals = data['totals']
+        # The NSF study with an industry author is not government-only; the
+        # unfunded study with an industry author still counts as authored.
+        self.assertEqual((totals['governmentOnly'], totals['industryAuthored'], totals['anyIndustryTie']), (1, 2, 3))
+        self.assertEqual(totals['funded'], 3)
+        metals = next(row for row in data['chemicalClasses'] if row['name'] == 'Metals and metalloids')
+        self.assertEqual((metals['governmentOnly'], metals['authored']), (1, 2))
+        self.assertEqual((metals['governmentOnlyShare'], metals['authoredShare']), (100.0, 100.0))
+
 
 class IndustryAffiliationTests(TestCase):
     def setUp(self):
