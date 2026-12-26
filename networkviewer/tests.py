@@ -1796,3 +1796,36 @@ class ChemicalSynonymTests(TestCase):
         finally:
             self.cs._NAME_MAP.clear(); self.cs._NAME_MAP.update(old[0])
             self.cs._KEY_MAP.clear(); self.cs._KEY_MAP.update(old[1])
+
+
+class NonChemicalNameTests(TestCase):
+    """Organisms, authors, isotope ratios, bonds and units are not chemicals (scripts/find_non_chemicals.py)."""
+
+    def test_found_non_chemicals_are_dropped(self):
+        from networkviewer.utils.chemical_groups import is_non_chemical
+        for name in ['Bifidobacterium', 'Pseudonocardia dioxanivorans CB1190', 'Schwartz JD',
+                     'Δδ13C', 'delta(15)N', 'C-Cl', 'cis-DCE · m(-2)', 'Goldstein DA']:
+            self.assertTrue(is_non_chemical(name), name)
+        # Real chemicals that look alike stay.
+        for name in ['Benzene', 'δ-MnO2', 'Δ9-THC', 'Fe-Mn', 'Black phosphorus', 'Steviol glycosides']:
+            self.assertFalse(is_non_chemical(name), name)
+
+    def test_rules(self):
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location(
+            'find_non_chemicals', Path(__file__).resolve().parents[1] / 'scripts' / 'find_non_chemicals.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        keyed = {'benzene', 'steviol glycosides'}
+        words = {'steviol', 'glycosides', 'benzene', 'black', 'phosphorus'}
+        common = {'pcb'}
+        reason = lambda name: module.reason(name, keyed, words, common)
+        self.assertEqual(reason('Bifidobacterium'), 'organism')
+        self.assertEqual(reason('Pseudomonas syringae'), 'organism')
+        self.assertEqual(reason('Schwartz JD'), 'author name')
+        self.assertEqual(reason('δ13C'), 'isotope ratio')
+        self.assertEqual(reason('C-Cl'), 'chemical bond')
+        self.assertEqual(reason('cis-DCE · m(-2)'), 'number with units')
+        for name in ['Benzene', 'Sheboygan PCB', 'Black phosphorus', 'Pt-Rh', 'δ-MnO2', 'Δ9-THC', 'Liquefied petroleum gas']:
+            self.assertIsNone(reason(name), name)

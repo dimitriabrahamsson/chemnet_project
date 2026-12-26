@@ -17,8 +17,10 @@ A chemical can belong to several classes (PCBs are halogenated organics and
 persistent organic pollutants). A name that none of the rules recognise is
 in no group except "All", so filtering never guesses.
 """
+import json
 import re
 from functools import lru_cache
+from pathlib import Path
 
 from .chemical_synonyms import acronym_display
 
@@ -122,6 +124,19 @@ NON_CHEMICAL_NAMES = frozenset({
 
 # Companies named in methods sections ("Monsanto Co., St. Louis").
 NON_CHEMICAL_NAMES |= frozenset({'monsanto co', 'monsanto'})
+
+# Organisms, cited authors, isotope ratios, chemical bonds and numbers with
+# units, found in main.csv by scripts/find_non_chemicals.py ("Bifidobacterium",
+# "Schwartz JD", "δ13C", "C-Cl", "cis-DCE · m(-2)").
+def _load_found_non_chemicals():
+    path = Path(__file__).resolve().parents[2] / 'data' / 'non_chemical_names.json'
+    try:
+        return frozenset(json.loads(path.read_text()))
+    except (OSError, ValueError):
+        return frozenset()
+
+
+NON_CHEMICAL_NAMES |= _load_found_non_chemicals()
 
 # Genetically modified crop events ("MON 87427", "NK603", "DAS-40278-9"):
 # names of plant lines, not of chemicals.
