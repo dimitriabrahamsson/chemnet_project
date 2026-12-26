@@ -340,6 +340,9 @@ _SPELLING_FIXES = [
     (re.compile(r'aluminium'), 'aluminum'),
     (re.compile(r'caesium'), 'cesium'),
     (re.compile(r'^poly\(([^()]+)\)'), r'poly\1'),
+    # Common misspellings in the text: "diochloroethene", "chlorethylene".
+    (re.compile(r'diochloro'), 'dichloro'),
+    (re.compile(r'chloreth'), 'chloroeth'),
 ]
 
 # name -> (canonical name, canonical key or None); key -> canonical key.
