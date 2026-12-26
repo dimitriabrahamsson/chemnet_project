@@ -1174,8 +1174,8 @@ class FundingInsightsAPI(APIView):
     _cached = None
 
     def get(self, request):
-        from .network_functions import industry_ties
-        from .utils.funding_insights import compute_funding_insights
+        from .network_functions import get_study_index, industry_ties
+        from .utils.funding_insights import compute_country_ties, compute_funding_insights
 
         if FundingInsightsAPI._cached is None:
             def column(name):
@@ -1186,6 +1186,9 @@ class FundingInsightsAPI(APIView):
                 column('Chemicals Mentioned').fillna(''),
                 company_classification_dict,
                 tie_groups=industry_ties.groups,
+            )
+            FundingInsightsAPI._cached['countryTies'] = compute_country_ties(
+                get_study_index().countries, industry_ties.groups,
             )
         return Response({'success': True, **FundingInsightsAPI._cached})
 

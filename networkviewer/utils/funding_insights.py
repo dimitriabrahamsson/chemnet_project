@@ -142,3 +142,45 @@ def compute_funding_insights(funding_sources, years, chemicals, classifications,
             for name in top
         ],
     }
+
+
+# Spellings of one country that the affiliation parser keeps apart.
+COUNTRY_ALIASES = {'Korea': 'South Korea'}
+TIE_GROUPS = ('both', 'funded', 'authored', 'neither')
+
+
+def compute_country_ties(study_countries, tie_groups, min_studies=300):
+    """Industry ties of the studies with an author in each country.
+
+    ``study_countries`` holds each study's author countries and
+    ``tie_groups`` its ``IndustryTies`` group, in the same order. A study
+    counts once for every country among its authors. Countries with fewer
+    than ``min_studies`` studies are left out of the list (their studies
+    still count in the totals).
+    """
+    by_country = defaultdict(Counter)
+    totals = Counter()
+    for countries, tie in zip(study_countries, tie_groups):
+        names = {COUNTRY_ALIASES.get(name, name) for name in countries or () if name}
+        totals['studies'] += 1
+        if not names:
+            continue
+        totals['withCountry'] += 1
+        if tie != 'neither':
+            totals['withCountryTied'] += 1
+        for name in names:
+            by_country[name]['studies'] += 1
+            by_country[name][tie] += 1
+    rows = [
+        {
+            'name': name,
+            'studies': counts['studies'],
+            'tieBoth': counts['both'],
+            'tieFunded': counts['funded'],
+            'tieAuthored': counts['authored'],
+        }
+        for name, counts in by_country.items()
+        if counts['studies'] >= min_studies
+    ]
+    rows.sort(key=lambda row: (-row['studies'], row['name']))
+    return {'totals': dict(totals), 'minStudies': min_studies, 'countries': rows}
