@@ -30,13 +30,16 @@ def compute_funding_insights(funding_sources, years, chemicals, classifications,
 
     The three inputs are parallel columns of the study table. ``tie_groups``
     (optional, parallel too) is each study's group from ``IndustryTies``
-    (``both``/``funded``/``authored``/``neither``); with it the chemical
-    classes are also counted for studies with an industry-affiliated author
-    and for government-funded studies with no industry tie at all.
+    (``both``/``funded``/``authored``/``neither``); with it each chemical
+    class also gets the number of its studies in each group, over every
+    study (funding data or not), so a class's industry share is measured
+    against its own size.
     """
     by_year = defaultdict(Counter)
     totals = Counter()
-    class_counts = {GOVERNMENT: Counter(), 'Industry': Counter(), 'GovernmentOnly': Counter(), 'Authored': Counter()}
+    class_counts = {GOVERNMENT: Counter(), 'Industry': Counter()}
+    # Every study, by chemical class and industry-tie group.
+    class_ties = defaultdict(Counter)
     tie_totals = Counter()
     if tie_groups is None:
         tie_groups = [None] * len(funding_sources)
@@ -55,21 +58,17 @@ def compute_funding_insights(funding_sources, years, chemicals, classifications,
             types[source] = classifications.get(source, 'Unknown')
         kinds = set(types.values())
         industry = bool(kinds & set(INDUSTRY_TYPES))
-        authored = tie in ('both', 'authored')
-        if not sources and not authored:
+        if not sources and tie is None:
             continue
         classes = set()
         for name in set(_split(chemicals_text)):
             classes |= chemical_groups(name) & set(CLASS_GROUPS)
-        if tie is not None:
-            if authored:
-                tie_totals['industryAuthored'] += 1
-                class_counts['Authored'].update(classes)
-            if industry or authored:
-                tie_totals['anyIndustryTie'] += 1
-            elif GOVERNMENT in kinds:
-                tie_totals['governmentOnly'] += 1
-                class_counts['GovernmentOnly'].update(classes)
+        if tie is not None and classes:
+            tie_totals['classStudies'] += 1
+            tie_totals['classStudies_' + tie] += 1
+            for group in classes:
+                class_ties[group]['studies'] += 1
+                class_ties[group][tie] += 1
         if not sources:
             continue
         year = _year(year_value)
@@ -104,8 +103,6 @@ def compute_funding_insights(funding_sources, years, chemicals, classifications,
     keys = ('funded', 'corporate', 'industryBacked', 'industry')
     gov_total = totals['government'] or 1
     ind_total = totals['industry'] or 1
-    gov_only_total = tie_totals['governmentOnly'] or 1
-    authored_total = tie_totals['industryAuthored'] or 1
     class_rows = [
         {
             'name': group,
@@ -113,10 +110,12 @@ def compute_funding_insights(funding_sources, years, chemicals, classifications,
             'industry': class_counts['Industry'][group],
             'governmentShare': round(class_counts[GOVERNMENT][group] / gov_total * 100, 1),
             'industryShare': round(class_counts['Industry'][group] / ind_total * 100, 1),
-            'governmentOnly': class_counts['GovernmentOnly'][group],
-            'governmentOnlyShare': round(class_counts['GovernmentOnly'][group] / gov_only_total * 100, 1),
-            'authored': class_counts['Authored'][group],
-            'authoredShare': round(class_counts['Authored'][group] / authored_total * 100, 1),
+            **({
+                'studies': class_ties[group]['studies'],
+                'tieBoth': class_ties[group]['both'],
+                'tieFunded': class_ties[group]['funded'],
+                'tieAuthored': class_ties[group]['authored'],
+            } if tie_totals['classStudies'] else {}),
         }
         for group in CLASS_GROUPS
     ]
@@ -124,7 +123,11 @@ def compute_funding_insights(funding_sources, years, chemicals, classifications,
     return {
         'totals': {
             **{key: totals[key] for key in keys + ('government',)},
-            **{key: tie_totals[key] for key in ('governmentOnly', 'industryAuthored', 'anyIndustryTie')},
+            # Studies mentioning any chemical class, and those with an industry tie.
+            **({
+                'classStudies': tie_totals['classStudies'],
+                'classStudiesTied': sum(tie_totals['classStudies_' + g] for g in ('both', 'funded', 'authored')),
+            } if tie_totals['classStudies'] else {}),
         },
         'years': [{'year': year, **{key: by_year[year][key] for key in keys}} for year in year_list],
         'chemicalClasses': class_rows,
