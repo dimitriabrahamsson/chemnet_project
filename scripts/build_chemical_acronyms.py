@@ -74,7 +74,8 @@ def _long_form(words, short):
     """Schwartz-Hearst: the shortest run of words ending at the bracket whose
     letters spell ``short`` in order, the first letter starting a word."""
     s = re.sub(r's$', '', short) if len(short) > 2 and short[-1] == 's' and short[-2].isupper() else short
-    s = [c.lower() for c in s if c.isalnum()]
+    # Letters only: "TiO2" is spelled out by "titanium dioxide".
+    s = [c.lower() for c in s if c.isalpha()]
     if not s:
         return None
     max_words = min(len(s) + 5, len(s) * 2)
@@ -157,6 +158,44 @@ def _known(name, names):
     return next((v for v in _variants(name) if v in names), None)
 
 
+_LOCANT_RE = re.compile(r'^(?:\d+(?:,\d+)*-|(?:o|m|p|ortho|meta|para|cis|trans)-)')
+
+
+def _strip_locant(name):
+    return _LOCANT_RE.sub('', name)
+
+
+def _name_cluster(name):
+    return re.sub(r'[\s\-]+|s$', '', name)
+
+
+def _clusters(longs, names, skeleton, normal=lambda name: name):
+    """Group full names of one compound: same spelling but for spaces,
+    hyphens or a plural s, or the same InChIKey but for the protonation
+    letter ("perfluorooctanoic acid" / "perfluorooctanoate")."""
+    parent = {}
+
+    def find(item):
+        while parent.setdefault(item, item) != item:
+            item = parent[item]
+        return item
+
+    for long_form in longs:
+        base = normal(long_form)
+        tags = ['name:' + _name_cluster(base)]
+        known = _known(base, names)
+        if known and known in skeleton:
+            tags.append('key:' + skeleton[known])
+        for tag in tags:
+            a, b = find(long_form), find(tag)
+            if a != b:
+                parent[a] = b
+    clusters = defaultdict(Counter)
+    for long_form, count in longs.items():
+        clusters[find(long_form)][long_form] += count
+    return list(clusters.values())
+
+
 def choose(definitions, names, skeleton, spellings):
     by_short = defaultdict(Counter)
     for (short, long_form), count in definitions.items():
@@ -165,32 +204,38 @@ def choose(definitions, names, skeleton, spellings):
     review = []
     for short, longs in by_short.items():
         total = sum(longs.values())
-        # Full names of one compound count together: "perfluorooctanoic
-        # acid" and "perfluorooctanoate", "trichloroethene" and
-        # "trichloroethylene" (same InChIKey but for the protonation
-        # letter), and spellings that
-        # differ only in spaces, hyphens or a plural s.
-        clusters = defaultdict(Counter)
-        for long_form, count in longs.items():
-            known = _known(long_form, names)
-            if known and known in skeleton:
-                cluster = 'key:' + skeleton[known]
-            else:
-                cluster = 'name:' + re.sub(r'[\s\-]+|s$', '', long_form)
-            clusters[cluster][long_form] += count
-        cluster, members = max(clusters.items(), key=lambda item: sum(item[1].values()))
+        clusters = _clusters(longs, names, skeleton)
+        # The most used meaning that is a chemical ("PCE": tetrachloroethene,
+        # not power conversion efficiency); the shares below decide.
+        chemical = [c for c in clusters if any(_known(name, names) for name in c)]
+        members = max(chemical or clusters, key=lambda c: sum(c.values()))
         count = sum(members.values())
         # Show the full name the papers use most, among the chemical names.
         candidates = [name for name in members if _known(name, names)]
         long_form = (max(candidates, key=lambda name: (names[_known(name, names)], members[name]))
                      if candidates else members.most_common(1)[0][0])
+        # "DCB" defined as 1,4- and as 1,2-dichlorobenzene: together they
+        # mean dichlorobenzene, when the data has that name.
+        if count / total < MIN_SHARE:
+            isomers = max(_clusters(longs, names, {}, _strip_locant), key=lambda c: sum(c.values()))
+            general = _strip_locant(isomers.most_common(1)[0][0])
+            if sum(isomers.values()) > count and _known(general, names):
+                members, count, long_form = isomers, sum(isomers.values()), general
         long_known = _known(long_form, names) is not None
         short_known = _known(short, names) is not None
         share = count / total
+        # Share among the definitions that name a chemical: "PCE" is power
+        # conversion efficiency in solar-cell papers, tetrachloroethene in
+        # the rest. Used only when the text mining gave the acronym the
+        # full name's own InChIKey.
+        chemical_total = sum(n for name, n in longs.items() if _known(name, names) or name in members)
+        same_key = (short_known and long_known
+                    and skeleton.get(_known(short, names), 'a')[:14] == skeleton.get(_known(long_form, names), 'b')[:14])
+        share_ok = share >= MIN_SHARE or (same_key and count / chemical_total >= MIN_SHARE)
         # The full name must be a chemical the text mining found, so
         # "antibiotic resistance genes (ARGs)" stays out. Element symbols
         # ("Mo", "Pu") are never taken as acronyms of something else.
-        keep = (count >= MIN_COUNT and share >= MIN_SHARE and long_known
+        keep = (count >= MIN_COUNT and share_ok and long_known
                 and _compact(short) not in ELEMENT_SYMBOLS)
         if short_known or long_known:
             review.append({
@@ -202,7 +247,19 @@ def choose(definitions, names, skeleton, spellings):
                 'kept': keep,
             })
         if keep:
-            chosen[short] = {'full': _known(long_form, names), 'acronym': spellings[short].most_common(1)[0][0]}
+            full = _known(long_form, names)
+            chosen[short] = {'full': full, 'acronym': spellings[short].most_common(1)[0][0], 'definitions': count}
+    # "1,4-DCB" is 1,4-dichlorobenzene when "DCB" is dichlorobenzene.
+    for short, entry in list(chosen.items()):
+        for name in names:
+            if not name.endswith(short) or name == short:
+                continue
+            prefix = name[:-len(short)]
+            if not _LOCANT_RE.fullmatch(prefix) or name in chosen:
+                continue
+            full = _known(prefix + _strip_locant(entry['full']), names)
+            if full:
+                chosen[name] = {'full': full, 'acronym': prefix + entry['acronym'], 'definitions': entry['definitions']}
     review.sort(key=lambda row: -(row['acronym_studies'] + row['full_name_studies']))
     return chosen, review
 

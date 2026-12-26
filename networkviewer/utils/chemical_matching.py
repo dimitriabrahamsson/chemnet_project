@@ -20,6 +20,7 @@ import pandas as pd
 from .chemical_groups import is_non_chemical
 from .chemical_synonyms import (
     ACRONYM_SPELLINGS,
+    ELEMENT_NAMES,
     acronym_display,
     canonical_entry,
     canonical_key,
@@ -201,6 +202,8 @@ def register_chemical_spellings(cells):
 
 def _acronym_spelling(short):
     """How papers write an acronym: "pfoa" -> "PFOA", "pahs" -> "PAHs"."""
+    if short in ELEMENT_NAMES:
+        return short.capitalize()
     spelling = ACRONYM_SPELLINGS.get(short) or _SPELLINGS.get(short, short)
     if spelling == spelling.lower():
         spelling = spelling[:-1].upper() + 's' if len(spelling) > 3 and spelling.endswith('s') else spelling.upper()

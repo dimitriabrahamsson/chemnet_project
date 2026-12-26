@@ -148,7 +148,8 @@ class ChemicalMatchingTests(TestCase):
 
     def test_canonical_name_is_most_common_name_for_key(self):
         names = self.cm.canonical_names_by_inchikey(self.df)
-        self.assertEqual(names["UFHFLCQGNIYNRP-UHFFFAOYSA-N"], "Hydrogen")
+        # Elements are shown with their symbol.
+        self.assertEqual(names["UFHFLCQGNIYNRP-UHFFFAOYSA-N"], "Hydrogen (H)")
 
     def test_generic_terms(self):
         self.assertTrue(self.cm.is_generic_chemical(" Carbon "))
@@ -954,12 +955,14 @@ class ChemicalDisplayNameTests(TestCase):
         self.cm.register_chemical_spellings([])
 
     def test_published_spelling_wins_over_lower_case(self):
-        self.assertEqual(self.cm.chemical_display_name("co2"), "CO2")
+        # A formula with its name in the data is shown after the name.
+        self.assertEqual(self.cm.chemical_display_name("co2"), "Carbon dioxide (CO2)")
         self.assertEqual(self.cm.chemical_display_name("nas"), "NAs")
 
     def test_names_start_with_a_capital(self):
         self.assertEqual(self.cm.chemical_display_name("methane"), "Methane")
-        self.assertEqual(self.cm.chemical_display_name("calcium carbonate"), "Calcium carbonate")
+        self.assertEqual(self.cm.chemical_display_name("calcium carbonate"), "Calcium carbonate (CaCO3)")
+        self.assertEqual(self.cm.chemical_display_name("benzene"), "Benzene")
 
     def test_locants_and_mixed_case_words_keep_their_lower_case_start(self):
         self.assertEqual(self.cm.chemical_display_name("p-xylene"), "p-xylene")
@@ -1770,7 +1773,8 @@ class ChemicalSynonymTests(TestCase):
             cm.chemical_display_name.cache_clear()
             self.assertEqual(cm.chemical_display_name('pfoa'), 'Perfluorooctanoic acid (PFOA)')
             self.assertEqual(cm.chemical_display_name('PCBs'), 'Polychlorinated biphenyls (PCBs)')
-            self.assertEqual(cm.chemical_display_name('carbon'), 'Carbon')
+            self.assertEqual(cm.chemical_display_name('carbon'), 'Carbon (C)')
+            self.assertEqual(cm.chemical_display_name('phenol'), 'Phenol')
         finally:
             self.cs._ACRONYM_DISPLAY.clear(); self.cs._ACRONYM_DISPLAY.update(old)
             cm.chemical_display_name.cache_clear()

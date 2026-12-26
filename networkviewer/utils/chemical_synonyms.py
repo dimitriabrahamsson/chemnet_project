@@ -219,6 +219,7 @@ ACRONYMS = {
     'zif-8': 'zeolitic imidazolate framework-8', 'pz': 'piperazine', 'eda': 'ethylenediamine',
     'dp': 'dechlorane plus', 'ptx': 'paclitaxel', 'ast': 'astaxanthin', 'tbm': 'bromoform',
     'alg': 'sodium alginate', 'srp': 'soluble reactive phosphorus', 'ddp': 'cisplatin',
+    '6ppd-q': '6ppd-quinone', '6ppdq': '6ppd-quinone',
 }
 
 # More acronyms found by scripts/build_chemical_acronyms.py in how abstracts
@@ -234,10 +235,16 @@ def _load_found_acronyms():
         return {}, {}
     pairs = {short: entry['full'] for short, entry in found.items() if isinstance(entry, dict)}
     spellings = {short: entry['acronym'] for short, entry in found.items() if isinstance(entry, dict)}
-    return pairs, spellings
+    definitions = {short: entry.get('definitions', 0) for short, entry in found.items() if isinstance(entry, dict)}
+    return pairs, spellings, definitions
 
 
-FOUND_ACRONYMS, ACRONYM_SPELLINGS = _load_found_acronyms()
+FOUND_ACRONYMS, ACRONYM_SPELLINGS, ACRONYM_DEFINITIONS = _load_found_acronyms()
+
+# An acronym defined this often in abstracts is merged with its full name
+# even when the text mining looked the acronym up as another compound
+# ("1,4-DCB" as 1,4-dichlorobutane): the lookup of short names is a guess.
+TRUSTED_DEFINITIONS = 5
 
 # Acronyms that mean more than one chemical in these journals, that the
 # text mining matched to another compound, or that are element symbols or
@@ -245,7 +252,8 @@ FOUND_ACRONYMS, ACRONYM_SPELLINGS = _load_found_acronyms()
 ACRONYM_BLOCKLIST = frozenset(_names(
     'dbp|dbps|don|mgo|mo|cr|phe|paa|tca|np|nps|fto|ala|cla|ldpe|hdpe|srfa|pu|lys|4-np|lis|tol|cur|que|'
     'pvk|go|ope|pp|pe|ps|pa|pc|mp|mps|pm|om|oc|ec|bc|dom|nom|doc|toc|sd|cd|md|ms|ts|tn|tp|dr|ca|ce|'
-    'pet|tag|tags|dha|ara|eda|app|ast|pte|pts|res|van|dp|ptx|alg|srp|cps|nas|cbz|atz|4-cp|2-cp|1-np'
+    'pet|tag|tags|dha|ara|eda|app|ast|pte|pts|res|van|dp|ptx|alg|srp|cps|nas|cbz|atz|4-cp|2-cp|1-np|'
+    'ln2|1-naph|thm4|2,3,5,6-pcb|epa|ng|sam|abs|imp|dim|tco|tec|ber|azo'
 ))
 
 # How the classes in chemical_classes.py are shown. Other classes and
@@ -262,8 +270,35 @@ CLASS_DISPLAY = {
 
 # An acronym is shown after the full name only when papers use it as a name
 # in at least this share of the chemical's studies, so rare ones such as
-# "ETH" for ethylene stay out (the names are still merged).
-MIN_ACRONYM_SHARE = 0.1
+# "ETH" for ethylene stay out (the names are still merged). Element symbols
+# are always shown: "Carbon (C)".
+MIN_ACRONYM_SHARE = 0.05
+
+
+# Element symbols and their names: "Zn" is shown as "Zinc (Zn)". Merged only
+# where the text mining gave both the same InChIKey (or found none for the
+# name, as for "gold"), so "CO" (carbon monoxide) never becomes cobalt.
+ELEMENT_NAMES = dict(item.split(':') for item in _names(
+    'h:hydrogen|li:lithium|be:beryllium|b:boron|c:carbon|n:nitrogen|o:oxygen|f:fluorine|na:sodium|'
+    'mg:magnesium|al:aluminum|si:silicon|p:phosphorus|s:sulfur|cl:chlorine|k:potassium|ca:calcium|'
+    'sc:scandium|ti:titanium|v:vanadium|cr:chromium|mn:manganese|fe:iron|co:cobalt|ni:nickel|cu:copper|'
+    'zn:zinc|ga:gallium|ge:germanium|as:arsenic|se:selenium|br:bromine|rb:rubidium|sr:strontium|'
+    'y:yttrium|zr:zirconium|nb:niobium|mo:molybdenum|ru:ruthenium|rh:rhodium|pd:palladium|ag:silver|'
+    'cd:cadmium|in:indium|sn:tin|sb:antimony|te:tellurium|i:iodine|cs:cesium|ba:barium|la:lanthanum|'
+    'ce:cerium|nd:neodymium|gd:gadolinium|hf:hafnium|ta:tantalum|w:tungsten|re:rhenium|os:osmium|'
+    'ir:iridium|pt:platinum|au:gold|hg:mercury|tl:thallium|pb:lead|bi:bismuth|po:polonium|rn:radon|'
+    'ra:radium|th:thorium|u:uranium|pu:plutonium|am:americium'
+))
+
+ELEMENT_SYMBOL_OF = {name: symbol for symbol, name in ELEMENT_NAMES.items()}
+AMBIGUOUS_SYMBOLS = frozenset(_names('co|in|no|as|be|he|i|y|u|w|v|s|b|c|o|n|h|f|k|p'))
+
+# Other names of one compound that the acronym rule cannot see, because the
+# acronym is spelled out from another name ("PCE" from perchloroethylene).
+FULL_NAME_SYNONYMS = {
+    'perchloroethylene': 'tetrachloroethene', 'perchloroethene': 'tetrachloroethene',
+    'tetrachloroethylene': 'tetrachloroethene',
+}
 
 
 def acronym_pairs():
@@ -455,7 +490,7 @@ def build_synonyms(entry_counts):
         # A found acronym that the lookup matched to a different compound
         # than its full name ("LYS" was lysine, the full name lysozyme)
         # is left out. Hand-listed ones are trusted.
-        if short in ACRONYMS:
+        if short in ACRONYMS or ACRONYM_DEFINITIONS.get(short, 0) >= TRUSTED_DEFINITIONS:
             return True
         key_short, key_full = main_key(short), main_key(full)
         if not key_short:
@@ -463,6 +498,16 @@ def build_synonyms(entry_counts):
         return bool(key_full) and key_short[:14] == key_full[:14]
 
     pairs = acronym_pairs()
+    if 'pce' not in ACRONYM_BLOCKLIST:
+        pairs['pce'] = 'tetrachloroethene'
+    for name, full in FULL_NAME_SYNONYMS.items():
+        if name in mentions and full in mentions:
+            uf.union(full, name)
+    for symbol, element in ELEMENT_NAMES.items():
+        key_symbol, key_element = main_key(symbol), main_key(element)
+        if symbol in mentions and element in mentions and key_symbol and key_element in (key_symbol, None):
+            uf.union(element, symbol)
+            shown_pairs.setdefault(element, Counter())[symbol] += mentions[symbol] + 1
     for short, full in pairs.items():
         full_name = present(full)
         if not full_name:
@@ -580,6 +625,7 @@ def build_synonyms(entry_counts):
         for name in group:
             name_map[name] = (canon, key)
 
+    class_names = {group[0] for group in _class_groups()}
     # Each group with an acronym is shown as "Full name (ACRONYM)": its most
     # used full name and the acronym defined for it most often. Classes use
     # CLASS_DISPLAY.
@@ -589,12 +635,29 @@ def build_synonyms(entry_counts):
         groups_of[uf.find(name)].append(name)
     for root, group in groups_of.items():
         fixed = next((fixed_canonical[name] for name in group if name in fixed_canonical), None)
-        if fixed:
-            pair = CLASS_DISPLAY.get(fixed)
-            if pair:
-                for name in group:
-                    display[name] = pair
-                display[fixed] = pair
+        if fixed in CLASS_DISPLAY:
+            pair = CLASS_DISPLAY[fixed]
+            for name in group:
+                display[name] = pair
+            display[fixed] = pair
+            continue
+        if fixed in class_names:
+            # Other classes are shown by their own name ("Dioxins").
+            continue
+        element = next((name for name in group if name in ELEMENT_SYMBOL_OF), None)
+        if element:
+            for name in group:
+                display[name] = (element, ELEMENT_SYMBOL_OF[element])
+            continue
+        # A symbol whose name never appears ("Au", no "gold"), unless the
+        # symbol is also a common formula or word ("CO", "in").
+        symbol = next((name for name in group if name in ELEMENT_NAMES
+                       and name not in AMBIGUOUS_SYMBOLS and main_key(name)), None)
+        if symbol:
+            for name in group:
+                display[name] = (ELEMENT_NAMES[symbol], symbol)
+            # "gold" then finds the studies that wrote "Au".
+            display.setdefault(ELEMENT_NAMES[symbol], (ELEMENT_NAMES[symbol], symbol))
             continue
         fulls = [name for name in group if name in shown_pairs]
         if not fulls:
@@ -666,10 +729,13 @@ def build_synonyms(entry_counts):
     }
     # The shown form ("perfluorooctanoic acid (pfoa)") finds the chemical
     # too, as links and suggestions send it back.
-    for name, (full, short) in display.items():
-        shown = f'{full} ({short})'
-        if shown not in mentions and shown not in name_map:
-            name_map[shown] = name_map.get(name) or (name, key_map.get(main_key(name), main_key(name)))
+    for name, (full, short) in list(display.items()):
+        if name not in mentions:
+            continue
+        target = name_map.get(name) or (name, key_map.get(main_key(name), main_key(name)))
+        for alias in (f'{full} ({short})', full, short):
+            if alias not in mentions and alias not in name_map:
+                name_map[alias] = target
     build_synonyms.last_display = display
     return name_map, key_map
 
