@@ -55,6 +55,15 @@ JOURNALS = {
     'omega': ('ACS Omega', 'omega_papers_', 2016),
     'estl': ('Environmental Science & Technology Letters', 'estl_papers_', 2014),
     'ehp': ('Environmental Health Perspectives', 'ehp_papers_', 2014),
+    # Added Jan 2027 from OpenAlex downloads (abstracts, article type, missing
+    # funders); the pipeline keeps only articles and reviews for these.
+    'esta': ('ACS ES&T Air', 'esta_papers_', 2024),
+    'envau': ('ACS Environmental Au', 'envau_papers_', 2021),
+    'este': ('ACS ES&T Engineering', 'este_papers_', 2021),
+    'estw': ('ACS ES&T Water', 'estw_papers_', 2021),
+    'ef': ('Energy & Fuels', 'ef_papers_', 2014),
+    'iecr': ('Industrial & Engineering Chemistry Research', 'iecr_papers_', 2014),
+    'acssce': ('ACS Sustainable Chemistry & Engineering', 'acssce_papers_', 2014),
 }
 
 OUTPUT_COLUMNS = [
