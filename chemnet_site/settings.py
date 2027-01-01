@@ -188,6 +188,8 @@ CORS_ALLOWED_ORIGINS = [
     "https://chemnet.vercel.app",
     "https://chemnet-project-frontend.vercel.app",
     "https://chemnet-db.vercel.app",  # Dimitri's own frontend deployment
+    "https://chemicalfundingatlas.org",  # Chemical Funding Atlas domain
+    "https://www.chemicalfundingatlas.org",
 ]
 CORS_ALLOWED_ORIGINS = _environment_list('CORS_ALLOWED_ORIGINS', CORS_ALLOWED_ORIGINS)
 CSRF_TRUSTED_ORIGINS = _environment_list('CSRF_TRUSTED_ORIGINS', CORS_ALLOWED_ORIGINS)
