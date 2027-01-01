@@ -145,8 +145,10 @@ _KNOWN = [
     ('ConocoPhillips', COMPANY, 'co-oil-gas', r'\bConocoPhillips\b|\bConoco\b|\bPhillips Petroleum\b'),
     ('Saudi Aramco', COMPANY, 'co-oil-gas', r'(?i)\bAramco\b'),
     ('Sinopec', COMPANY, 'co-oil-gas', r'(?i)\bSinopec\b|\bChina Petroleum (&|and) Chemical\b'),
-    ('PetroChina', COMPANY, 'co-oil-gas', r'(?i)\bPetroChina\b|\bChina National Petroleum\b|\bCNPC\b'),
-    ('CNOOC', COMPANY, 'co-oil-gas', r'\bCNOOC\b|\bChina National Offshore Oil\b'),
+    # Named as their state-owned parents, as funders are (utils/funder_merges.py).
+    ('China National Petroleum Corporation', COMPANY, 'co-oil-gas',
+     r'(?i)\bPetroChina\b|\bChina National Petroleum\b|\bCNPC\b'),
+    ('China National Offshore Oil Corporation', COMPANY, 'co-oil-gas', r'\bCNOOC\b|\bChina National Offshore Oil\b'),
     ('Petrobras', COMPANY, 'co-oil-gas', r'(?i)\bPetrobras\b|\bPetr[oó]leo Brasileiro\b'),
     ('Repsol', COMPANY, 'co-oil-gas', r'(?i)\bRepsol\b'),
     ('Pemex', COMPANY, 'co-oil-gas', r'\bPEMEX\b|\bPemex\b|\bPetr[oó]leos Mexicanos\b'),

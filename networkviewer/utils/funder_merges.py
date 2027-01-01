@@ -56,6 +56,33 @@ FUNDER_MERGES = {
     ),
     'Saudi Aramco': ('Aramco Services Company',),
     'Sinopec': ('SINOPEC Zhenhai Refining & Chemical Company', 'China Petrochemical Corporation'),
+    # PetroChina is CNPC's listed subsidiary (CNPC holds over 80%), and
+    # CNOOC Limited is CNOOC's: merged into the state-owned parents, unlike
+    # other listed companies, so each group is one row (Dimitri, 2027-01-01).
+    # PetroChina Innovation Foundation stays separate as a corporate foundation;
+    # university alliances ("CNPC-SWPU Innovation Alliance") stay separate too.
+    'China National Petroleum Corporation': (
+        'CNPC', 'China National Petroleum Company', 'PetroChina', 'PetroChina Company Limited',
+        'PetroChina Southwest Oil and Gas Field Company', 'PetroChina Southwest Oil and Gasfeild Company',
+        'PetroChina Southwest Oil and Gasfield Company', 'PetroChina Southwest Oil & Gas field Company',
+        'PetroChina Exploration & Production Company', 'PetroChina Technology Development',
+        'PetroChina Changqing Oilfield Company', 'PetroChina Scientific Research and Technology Development Project',
+        'Petrochemical Research Institute, China National Petroleum Corporation',
+        'Research Institute of Petroleum Exploration and Development, China National Petroleum Corporation',
+        'Research Institute of Petroleum Exploration and Development of China National Petroleum Company',
+        'CNPC Innovation Fund', 'CNPC Innovation Found', 'CNPC Key Laboratory of Nano Chemistry',
+        'CNPC Chuanqing Drilling Engineering Company Limited', 'Chuanqing Drilling Engineering Co., Ltd., CNPC',
+        'the Major Technology Field Test Project of China National Petroleum Corporation',
+        'the Major Scientific and Technological Project of China National Petroleum Corporation',
+        'CNPC’s Key Applied Science and Technology Project',
+    ),
+    'China National Offshore Oil Corporation': (
+        'CNOOC', 'CNOOC Limited', 'CNOOC Ltd.', 'CNOOC International', 'CNOOC Gas & Power Group Research & Development Center of China',
+        'China National Offshore Oil Corporation Energy Development Co., Ltd.',
+        'CNOOC Research Institute Co., Ltd., Science and Technology Projects',
+        'The Science and Technology Project of CNOOC',
+        'State Key Laboratory of Offshore Oil Exploitation, China National Offshore Oil Corporation Research Institute',
+    ),
     # Renamed: GDF Suez became Engie in 2015; Val d'Orbieu-UCCOAR now trades as Vinadeis.
     'Engie': ('GDF Suez',),
     'Vinadeis': ('Val d’Orbieu-UCCOAR',),
