@@ -220,6 +220,12 @@ ACRONYMS = {
     'dp': 'dechlorane plus', 'ptx': 'paclitaxel', 'ast': 'astaxanthin', 'tbm': 'bromoform',
     'alg': 'sodium alginate', 'srp': 'soluble reactive phosphorus', 'ddp': 'cisplatin',
     '6ppd-q': '6ppd-quinone', '6ppdq': '6ppd-quinone',
+    # Kept by hand after the 11-journal rebuild (Jan 2027) diluted their share
+    # of definitions below the script's threshold.
+    '6ppd': "n-(1,3-dimethylbutyl)-n'-phenyl-p-phenylenediamine", 'ppds': 'p-phenylenediamines',
+    'etbe': 'ethyl tert-butyl ether', 'doss': 'dioctyl sodium sulfosuccinate',
+    'biocl': 'bismuth oxychloride', 'tol': 'toluene', 'osa': 'octenyl succinic anhydride',
+    'hpts': '8-hydroxypyrene-1,3,6-trisulfonic acid',
 }
 
 # More acronyms found by scripts/build_chemical_acronyms.py in how abstracts
