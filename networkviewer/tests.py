@@ -130,16 +130,18 @@ class ChemicalMatchingTests(TestCase):
         self.df = pd.DataFrame({"DOI": ["a", "b", "c"], "Chemicals with InChIKey": self.CELLS})
 
     def test_short_names_do_not_match_inside_other_text(self):
-        # "e" and "sa" appear inside almost every InChIKey; only exact entries count.
-        self.assertEqual(list(self.cm.chemical_rows(self.df, "e")["DOI"]), ["b"])
+        # "sa" appears inside almost every InChIKey; only exact entries count.
         self.assertTrue(self.cm.chemical_rows(self.df, "sa").empty)
+        # Single letters ("e", "h") are dropped as pieces of formulas.
+        self.assertTrue(self.cm.chemical_rows(self.df, "e").empty)
 
     def test_names_match_whole_entries_ignoring_case(self):
         self.assertEqual(list(self.cm.chemical_rows(self.df, "Arsenic")["DOI"]), ["a"])
 
     def test_inchikey_lookup_matches_any_name_with_that_key(self):
         rows = self.cm.chemical_rows(self.df, "UFHFLCQGNIYNRP-UHFFFAOYSA-N")
-        self.assertEqual(list(rows["DOI"]), ["a", "b", "c"])
+        # Study "a" names it only as the bare symbol "h", which is dropped.
+        self.assertEqual(list(rows["DOI"]), ["b", "c"])
 
     def test_works_without_precomputed_tokens_and_with_them(self):
         tokenized = self.cm.add_chemical_tokens(self.df.copy())
@@ -1544,6 +1546,82 @@ class NonChemicalNameTests(TestCase):
             self.assertTrue(is_non_chemical(name), name)
         for name in ('monensin', 'glyphosate', 'NK-1'):
             self.assertFalse(is_non_chemical(name), name)
+
+
+class NonChemicalRoundTwoTests(TestCase):
+    """Single letters, substituents, study acronyms, congeners, amino-acid codes, cited authors."""
+
+    def test_single_letters_and_substituents_are_not_chemicals(self):
+        from networkviewer.utils.chemical_groups import is_non_chemical
+        for name in ('N', 'H', 'π', 'methyl', '4-hydroxybenzyl', 'hydroxybenzyl'):
+            self.assertTrue(is_non_chemical(name), name)
+        for name in ('hydroxyl', 'carbaryl', 'biphenyl', 'nitrogen', 'PCB-153'):
+            self.assertFalse(is_non_chemical(name), name)
+
+    def test_acronym_defined_in_the_abstract_merges_in_that_study(self):
+        from networkviewer.utils.study_acronyms import merge_cell
+        cell = ('4-qm (not found); 4-quinone methide (not found); n(4-hydroxybenzyl)valine (not found); '
+                '4-ohbn-val (not found); 4-ohbnval (not found); valine (kzsnjwfqevhdmf-bypyzucnsa-n)')
+        abstract = ('adducts form N(4-hydroxybenzyl)valine (4-OHBn-Val) from 4-quinone methide (4-QM) and '
+                    'valine (Val).')
+        merged = merge_cell(cell, abstract, known={})
+        names = [item.split(' (')[0] for item in merged.split('; ')]
+        self.assertEqual(names, ['4-quinone methide', 'n(4-hydroxybenzyl)valine', 'valine'])
+        # Nothing changes without a definition.
+        self.assertIs(merge_cell(cell, 'no brackets here', known={}), cell)
+
+    def test_acronym_looked_up_as_another_compound_is_kept(self):
+        from networkviewer.utils.study_acronyms import merge_cell
+        cell = 'no (qjgqumvdzzsdjx-uhfffaoysa-n); nitric oxide (mwuxsheqnsxzye-uhfffaoysa-n)'
+        self.assertEqual(merge_cell(cell, 'nitric oxide (NO) was measured', known={}), cell)
+
+    def test_congener_spellings(self):
+        from networkviewer.utils.chemical_synonyms import congener_id
+        for name in ('pcb153', 'pcb-153', 'pcb 153', 'cb-153', 'polychlorinated biphenyl-153',
+                     'chlorinated biphenyl 153'):
+            self.assertEqual(congener_id(name), 'pcb-153', name)
+        self.assertEqual(congener_id('bde47'), 'bde-47')
+        self.assertEqual(congener_id('polybrominated biphenyl 153'), 'pbb-153')
+        self.assertIsNone(congener_id('pcb-999'))
+        self.assertIsNone(congener_id('pcbs'))
+
+    def test_congeners_and_amino_acid_codes_merge(self):
+        from networkviewer.utils.chemical_synonyms import build_synonyms
+        key = 'MVWHGTYKUMDIHL-UHFFFAOYSA-N'
+        val = 'KZSNJWFQEVHDMF-BYPYZUCNSA-N'
+        counts = {
+            ('pcb-153', key): 5, ('pcb153', None): 2, ('polychlorinated biphenyl-153', None): 1,
+            ('val', val): 4, ('valine', val): 2,
+        }
+        name_map, _ = build_synonyms(counts)
+        self.assertEqual(name_map['pcb153'], ('pcb-153', key))
+        self.assertEqual(name_map['polychlorinated biphenyl-153'], ('pcb-153', key))
+        self.assertEqual(name_map['val'][0], 'valine')
+
+    def test_cited_authors_with_one_initial(self):
+        import importlib.util
+        from pathlib import Path
+        path = Path(__file__).resolve().parent.parent / 'scripts' / 'find_non_chemicals.py'
+        spec = importlib.util.spec_from_file_location('find_non_chemicals', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        words = {'vitamin', 'ochratoxin'}
+        self.assertEqual(module.is_author_one_initial('Ballester F', set(), words), 'strong')
+        self.assertEqual(module.is_author_one_initial('Fernández-Somoano A', set(), words), 'strong')
+        self.assertIsNone(module.is_author_one_initial('Vitamin D', set(), words))
+        self.assertIsNone(module.is_author_one_initial('DNase I', set(), words))
+        self.assertEqual(module.is_author_one_initial('Asperporonin A', set(), words), 'weak')
+        self.assertEqual(module.reason('Gynecol 189(5)', set(), words, set()), 'citation or web page text')
+        self.assertEqual(module.reason('–411', set(), words, set()), 'number or punctuation')
+
+
+class ParentCompanyMergeTests(TestCase):
+    def test_petrochina_and_cnooc_go_to_their_parents(self):
+        from networkviewer.utils.funder_aliases import canonical_funder as canonical_funder_name
+        self.assertEqual(canonical_funder_name('PetroChina Company Limited'), 'China National Petroleum Corporation')
+        self.assertEqual(canonical_funder_name('PetroChina'), 'China National Petroleum Corporation')
+        self.assertEqual(canonical_funder_name('CNOOC'), 'China National Offshore Oil Corporation')
+        self.assertEqual(canonical_funder_name('PetroChina Innovation Foundation'), 'PetroChina Innovation Foundation')
 
 
 class ForeignFunderNameRuleTests(TestCase):

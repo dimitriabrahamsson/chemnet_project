@@ -2511,15 +2511,17 @@
       ]
     },
     {
-      "funder": "PetroChina Company Limited",
-      "aliases": [],
+      "funder": "China National Petroleum Corporation",
+      "aliases": [
+        "PetroChina Company Limited"
+      ],
       "review": "description",
-      "summary": "PetroChina is the listed oil and gas arm of China National Petroleum Corporation, a Chinese state-owned company. Its documented track record has not been reviewed yet.",
+      "summary": "China National Petroleum Corporation (CNPC) is a Chinese state-owned oil and gas company; PetroChina is its listed subsidiary, and studies naming either are counted here. Its documented track record has not been reviewed yet.",
       "last_reviewed": "2026-12-22",
       "record": [],
       "summary_sources": [
         {
-          "label": "PetroChina",
+          "label": "PetroChina (CNPC's listed subsidiary)",
           "url": "https://www.petrochina.com.cn/"
         }
       ]

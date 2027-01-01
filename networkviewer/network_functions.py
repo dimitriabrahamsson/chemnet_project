@@ -77,6 +77,7 @@ from .utils.chemical_groups import (
     in_group as chemical_in_group,
     resolve_group as resolve_chemical_group,
 )
+from .utils.study_acronyms import merge_study_acronyms
 from .utils.chemical_matching import (
     add_chemical_tokens,
     parse_chemical_cell,
@@ -310,6 +311,11 @@ main['Funding Sources'] = [
 # Merge names that mean the same chemical or group ("PCB" / "PCBs",
 # "PFAS" / "perfluoroalkyl", "MeHg" / "methylmercury"), then parse each
 # study's chemical list once so lookups match whole entries.
+# An acronym a paper defines for itself ("4-quinone methide (4-QM)") is the
+# same entry as its full name in that paper (utils/study_acronyms.py).
+main['Chemicals with InChIKey'] = merge_study_acronyms(
+    main['Chemicals with InChIKey'], main['Abstract'] if 'Abstract' in main.columns else [''] * len(main),
+)
 learn_chemical_synonyms_from(main['Chemicals with InChIKey'])
 main = add_chemical_tokens(main)
 

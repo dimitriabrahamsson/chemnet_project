@@ -143,9 +143,32 @@ NON_CHEMICAL_NAMES |= _load_found_non_chemicals()
 _GM_EVENT = re.compile(r'^(?:mon|das|syn|dp|nk)[\s-]?\d{3,}(?:-\d)?\b')
 
 
+# Substituents: parts of a molecule, not chemicals ("methyl", "4-hydroxybenzyl").
+# Radicals that are reactive species in their own right (hydroxyl, peroxyl,
+# phenoxyl), ions (uranyl, vanadyl), classes (carbonyls) and pesticides whose
+# names end in -yl (carbaryl, metalaxyl) are not listed and stay.
+SUBSTITUENT_NAMES = frozenset({
+    'methyl', 'ethyl', 'propyl', 'isopropyl', 'butyl', 'hexyl', 'octyl', 'dodecyl', 'octadecyl',
+    'phenyl', '4-phenyl', 'benzyl', 'hydroxybenzyl', '4-hydroxybenzyl', '2-hydroxybenzyl',
+    'acyl', 'aryl', 'alkyl', 'dialkyl', 'diaryl', 'acetyl', 'formyl', 'carboxyl', 'carboxyls',
+    'hydroxyls', 'carboxymethyl', 'hydroxymethyl', 'hydroxyethyl', 'hydroxypropyl', 'aminopropyl',
+    'sulfhydryl', 'sulfonyl', 'phosphoryl', 'silyl', 'trimethylsilyl', 'trityl', 'methoxyl',
+    'trifluoromethyl', 'pentafluorophenyl', 'allyl', 'propargyl', 'cyclohexyl', 'naphthyl',
+    '1-naphthyl', 'pyridyl', 'pyridinyl', 'piperazinyl', 'ferrocenyl', 'diethylaminoethyl',
+    'alkenyl', 'alkynyl', 'ethynyl', 'dimethyl', 'diethyl', 'monomethyl', 'glycosyl', 'glucosyl',
+    'galactosyl', 'aminoacyl', 'glutamyl', 'γ-glutamyl', 'prolyl', 'lysyl', 'tyrosyl',
+    'cysteinyl', 'galloyl', 'feruloyl', 'palmitoyl', 'malonyl', 'methacryloyl', 'guaiacyl',
+    'syringyl', 'xyl',
+})
+
+
 def is_non_chemical(name):
     text = re.sub(r'\s+', ' ', str(name or '').strip()).lower()
-    return text in NON_CHEMICAL_NAMES or bool(_GM_EVENT.match(text))
+    # A single letter or symbol ("N", "H", "π") is a piece of a formula or
+    # of a longer name ("N-terminal"), never what a study is about.
+    if len(text) == 1:
+        return True
+    return text in NON_CHEMICAL_NAMES or text in SUBSTITUENT_NAMES or bool(_GM_EVENT.match(text))
 
 
 # --- Hand list --------------------------------------------------------------

@@ -301,6 +301,39 @@ FULL_NAME_SYNONYMS = {
 }
 
 
+# Three-letter amino-acid codes ("Val", "Met"): merged into the amino acid's
+# name, which the entry is shown as, where the text mining gave both the same
+# compound.
+AMINO_ACID_CODES = {
+    'ala': 'alanine', 'arg': 'arginine', 'asn': 'asparagine', 'asp': 'aspartic acid',
+    'cys': 'cysteine', 'gln': 'glutamine', 'glu': 'glutamic acid', 'gly': 'glycine',
+    'his': 'histidine', 'ile': 'isoleucine', 'leu': 'leucine', 'lys': 'lysine',
+    'met': 'methionine', 'phe': 'phenylalanine', 'pro': 'proline', 'ser': 'serine',
+    'thr': 'threonine', 'trp': 'tryptophan', 'tyr': 'tyrosine', 'val': 'valine',
+}
+
+# Numbered congeners written several ways: "PCB153", "PCB-153", "CB-153",
+# "polychlorinated biphenyl-153" are one compound, as are "BDE47" and
+# "BDE-47", or "PBB 153" and "polybrominated biphenyl 153".
+_CONGENER_PATTERNS = [
+    (re.compile(r'^(?:poly)?chlorinated biphenyl[\s-]*(\d{1,3})$'), 'pcb'),
+    (re.compile(r'^p?cb[\s-]*(\d{1,3})$'), 'pcb'),
+    (re.compile(r'^(?:poly)?brominated diphenyl ether[\s-]*(\d{1,3})$'), 'bde'),
+    (re.compile(r'^p?bde[\s-]*(\d{1,3})$'), 'bde'),
+    (re.compile(r'^(?:poly)?brominated biphenyl[\s-]*(\d{1,3})$'), 'pbb'),
+    (re.compile(r'^pbb[\s-]*(\d{1,3})$'), 'pbb'),
+]
+
+
+def congener_id(name):
+    """``"pcb-153"`` for any spelling of congener 153, else None (1 to 209 only)."""
+    for pattern, family in _CONGENER_PATTERNS:
+        match = pattern.match(name)
+        if match and 1 <= int(match.group(1)) <= 209:
+            return f'{family}-{int(match.group(1))}'
+    return None
+
+
 def acronym_pairs():
     """Acronym -> full name: the hand list, then the ones found in abstracts."""
     pairs = {short: full for short, full in FOUND_ACRONYMS.items() if short not in ACRONYM_BLOCKLIST}
@@ -557,10 +590,17 @@ def build_synonyms(entry_counts):
                 uf.union(full_name, name)
                 break
 
-    # 2. Spelling variants.
+    # Amino-acid codes join the amino acid when both name one compound.
+    for code, full in AMINO_ACID_CODES.items():
+        if code in mentions and full in mentions:
+            key_code, key_full = main_key(code), main_key(full)
+            if not key_code or not key_full or key_code[:14] == key_full[:14]:
+                uf.union(full, code)
+
+    # 2. Spelling variants, and spellings of one numbered congener.
     by_compact = defaultdict(list)
     for name in mentions:
-        by_compact[_compact(name)].append(name)
+        by_compact[congener_id(name) or _compact(name)].append(name)
     for names in by_compact.values():
         for name in names[1:]:
             uf.union(names[0], name)
@@ -611,6 +651,8 @@ def build_synonyms(entry_counts):
                 break
         if canon is None:
             canon = max(group, key=lambda name: (mentions[name], len(name), name))
+            if canon in AMINO_ACID_CODES and AMINO_ACID_CODES[canon] in group:
+                canon = AMINO_ACID_CODES[canon]
         if is_class:
             key = None
         elif any(name in acronym_names for name in group):
