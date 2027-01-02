@@ -6,6 +6,7 @@ directorates and offices as separate funders ("division of chemistry",
 dozens of small nodes and bars, so they are merged into "national science
 foundation" when the data is loaded.
 """
+import sys
 import re
 import unicodedata
 from collections import Counter
@@ -291,7 +292,8 @@ def refresh_funder_categories(items, classifications):
             current = classifications.get(name) or classifications.get(name.strip().lower())
             if isinstance(current, str) and current:
                 category = current
-            refreshed.append(f"{name} [{category}]")
+            # Interned: the same few thousand labels repeat across millions of list entries.
+            refreshed.append(sys.intern(f"{name} [{category}]"))
         else:
             refreshed.append(item)
     return refreshed

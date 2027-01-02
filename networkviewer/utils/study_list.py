@@ -9,6 +9,7 @@ review. The same rows go to the page (paged JSON) and to a CSV file.
 import csv
 import io
 import re
+import zlib
 
 from .derived_tables import split_authors, split_funders
 
@@ -36,6 +37,21 @@ CSV_COLUMNS = (
     'Industry-affiliated organisations', 'Authors with industry affiliation', 'All funders',
     'Funding data available', 'Authors', 'Abstract',
 )
+
+
+def compress_abstracts(values):
+    """Abstracts as zlib-compressed UTF-8 (about a third of the memory); missing ones as None."""
+    return [
+        zlib.compress(value.encode('utf-8', 'surrogatepass'), 6) if isinstance(value, str) and value else None
+        for value in values
+    ]
+
+
+def abstract_text(value):
+    """An abstract as text, whether stored compressed (the server's data) or as plain text."""
+    if isinstance(value, (bytes, bytearray)):
+        return zlib.decompress(value).decode('utf-8', 'surrogatepass')
+    return value
 
 
 def _text(value):
@@ -103,7 +119,7 @@ def study_row(main, ties, position, with_abstract=False):
         'authors': [author for author in split_authors(_text(row.get('Authors'))) if author],
     }
     if with_abstract:
-        study['abstract'] = _text(row.get('Abstract'))
+        study['abstract'] = _text(abstract_text(row.get('Abstract')))
     return study
 
 

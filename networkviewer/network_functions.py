@@ -56,6 +56,8 @@ from .utils.author_matching import author_rows, count_author_studies
 from .utils.researcher_names import matching_names, name_readings
 from .utils.researcher_identity import fold as fold_text, institution_keys, split_name as split_person_name
 from .utils.display_case import CaseInsensitiveDict, unify_case
+from .utils.study_list import compress_abstracts
+from .utils.memory import release_memory
 from .utils.substring_index import casefold_text, count_studies_containing, rows_containing
 from .utils.funder_aliases import (
     canonicalize_classified_funders,
@@ -235,6 +237,12 @@ def load_remote_csv(url, cache_name, **read_csv_kwargs):
     """
     os.makedirs(_DATA_CACHE_DIR, exist_ok=True)
     cache_path = os.path.join(_DATA_CACHE_DIR, cache_name)
+    if os.path.isfile(url):
+        # A file already on this server (e.g. CHEMNET_MAIN_CSV_URL=/home/.../data/main.csv):
+        # read it in place, with no download and no second copy.
+        df = pd.read_csv(url, **read_csv_kwargs)
+        record_data_source(cache_name, url, 'local file', df)
+        return df
     try:
         df = pd.read_csv(url, **read_csv_kwargs)
         try:
@@ -318,6 +326,13 @@ main['Chemicals with InChIKey'] = merge_study_acronyms(
 )
 learn_chemical_synonyms_from(main['Chemicals with InChIKey'])
 main = add_chemical_tokens(main)
+
+# Abstracts are only read again to show one study at a time, so they are kept
+# compressed (see utils/study_list.py, abstract_text): they are the largest
+# column, and PythonAnywhere stops a process that uses more than 3 GB.
+if 'Abstract' in main.columns:
+    main['Abstract'] = compress_abstracts(main['Abstract'])
+release_memory()
 
 countries = dict(countries_for_language('en'))
 country_names = list(countries.values())
@@ -693,12 +708,8 @@ def classify_companies_series(companies_list):
 
 # Modifying Database by removing certain columns
 
-comparing_companies = main.drop(['DOI', 'URL','Year','Title','Chemicals Mentioned','Abstract'], axis = 1)
-
-# Creating new dataframe that had a list of companies, a list of chemicals, and a list of affiliations per row
-
-companies = comparing_companies['Funding Sources'].str.split(r'[;]').explode().str.strip().tolist()
-no_dup_comp = list(set(companies))
+# Every funder name, for the funder search's suggestions.
+no_dup_comp = list(set(main['Funding Sources'].str.split(r'[;]').explode().str.strip().tolist()))
 
 # # Create company classification dictionary
 # print("Creating company classification dictionary...")
@@ -769,31 +780,6 @@ no_dup_comp = list(set(companies))
 # for category, count in sorted(classification_stats.items()):
 #     print(f"  {category}: {count} companies")
 
-affiliations = comparing_companies['Affiliations'].str.split(r'[|]').explode().str.strip().tolist()
-no_dup_aff = list(set(affiliations))
-new_no_dup_aff = []
-for aff in no_dup_aff:
-    if isinstance(aff,str) and aff != '':
-        if ',' in aff:
-            attributes = aff.split(',')
-            ext_delimiter = False
-            for attr in attributes:
-                if ';' in attr:
-                    poss_delimiter = attr.split(';')
-                    first = poss_delimiter[0].lower().strip()
-                    for country in country_names:
-                        if country.lower() in first:
-                            ext_delimiter = True
-                    if ext_delimiter == False:
-                        for abb in countries:
-                            if abb.lower() == first:
-                                ext_delimiter = True
-            if ext_delimiter == True:
-                new_no_dup_aff.extend([a.strip() for a in aff.split(';')])
-            else:
-                new_no_dup_aff.append(aff)
-    else:
-        continue
 def match_items_against_master(df, column, master_list, delimiters=r'[;]'):
     """
     Given a DataFrame and a master list, return a new column of matched items.
@@ -1171,6 +1157,7 @@ _derived_tables = build_derived_tables_cached(
     countries_of=extract_country_list,
 )
 company_assoc = _derived_tables['company_assoc']
+release_memory()
 
 def _safe_parse_list_cell(value):
     if isinstance(value, list):
@@ -3491,7 +3478,9 @@ def _load_study_index():
     return StudyIndex.from_state(state, industry_ties, funder_category)
 
 
+release_memory()
 _study_index = _load_study_index()
+release_memory()
 
 
 def get_study_index():

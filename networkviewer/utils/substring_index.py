@@ -10,15 +10,33 @@ The matching rule is unchanged: plain substring, case-sensitive unless a
 """
 
 import weakref
+from array import array
 from bisect import bisect_right
 
 _SEPARATOR = '\n'
+_SEPARATOR_BYTES = b'\n'
+
+
+def _compact(rows):
+    """Row numbers as a 4-byte array: a list of Python ints takes twice the memory."""
+    return array('I', rows)
 
 
 class SubstringIndex:
+    """The rows' text joined into one UTF-8 string, searched with ``bytes.find``.
+
+    Only this one copy of the text is kept (UTF-8 bytes take a quarter of the
+    memory of a str holding one non-Latin character). Substring tests on UTF-8
+    bytes give the same answers as on the text, because a character's bytes
+    never match across another character's.
+    """
+
     def __init__(self, values, normalize=None):
-        texts = []
         self.missing = set()
+        self.special = {}
+        parts = []
+        starts = array('Q')
+        offset = 0
         for position, value in enumerate(values):
             if normalize is not None:
                 text = normalize(value)
@@ -28,29 +46,39 @@ class SubstringIndex:
                 # str.contains(..., na=False) never matches a missing value.
                 text = ''
                 self.missing.add(position)
-            texts.append(text)
+            # Rows whose text contains the separator can't be searched in the
+            # joined string without risking a match across rows; check them
+            # one by one instead.
+            if _SEPARATOR in text:
+                self.special[position] = text
+                encoded = b''
+            else:
+                encoded = text.encode('utf-8', 'surrogatepass')
+            starts.append(offset)
+            parts.append(encoded)
+            offset += len(encoded) + 1
+        starts.append(offset)
         self.normalize = normalize
-        # Rows whose text contains the separator can't be searched in the
-        # joined string without risking a match across rows; check them
-        # one by one instead.
-        self.special = {i for i, text in enumerate(texts) if _SEPARATOR in text}
-        self.texts = texts
-        self.text = _SEPARATOR.join('' if i in self.special else t for i, t in enumerate(texts))
-        self.starts = []
-        offset = 0
-        for i, text in enumerate(texts):
-            self.starts.append(offset)
-            offset += (0 if i in self.special else len(text)) + 1
-        self.row_count = len(texts)
+        self.text = _SEPARATOR_BYTES.join(parts)
+        self.starts = starts
+        self.row_count = len(parts)
         self._token_rows = None
+
+    def _row_bytes(self, i):
+        return self.text[self.starts[i]:self.starts[i + 1] - 1]
+
+    def _row_text(self, i):
+        if i in self.special:
+            return self.special[i]
+        return self._row_bytes(i).decode('utf-8', 'surrogatepass')
 
     def _word_indexes(self):
         if self._token_rows is None:
             exact, prefixes, suffixes = {}, {}, {}
-            for i, text in enumerate(self.texts):
+            for i in range(self.row_count):
                 if i in self.missing:
                     continue
-                for word in set(text.split(' ')):
+                for word in set(self._row_text(i).split(' ')):
                     exact.setdefault(word, []).append(i)
                     if len(word) >= 3:
                         prefix_rows = prefixes.setdefault(word[:3], [])
@@ -59,6 +87,9 @@ class SubstringIndex:
                         suffix_rows = suffixes.setdefault(word[-3:], [])
                         if not suffix_rows or suffix_rows[-1] != i:
                             suffix_rows.append(i)
+            for table in (exact, prefixes, suffixes):
+                for key, rows in table.items():
+                    table[key] = _compact(rows)
             self._token_rows = (exact, prefixes, suffixes)
         return self._token_rows
 
@@ -74,41 +105,46 @@ class SubstringIndex:
         if len(words) < 2:
             return None
         exact, prefixes, suffixes = self._word_indexes()
-        options = [exact.get(word, []) for word in words[1:-1] if word]
+        empty = ()
+        options = [exact.get(word, empty) for word in words[1:-1] if word]
         first, last = words[0], words[-1]
         if len(first) >= 3:
-            options.append(suffixes.get(first[-3:], []))
+            options.append(suffixes.get(first[-3:], empty))
         if len(last) >= 3:
-            options.append(prefixes.get(last[:3], []))
+            options.append(prefixes.get(last[:3], empty))
         if not options:
             return None
         return min(options, key=len)
+
+    def _row_contains(self, i, target, target_bytes):
+        if i in self.special:
+            return target in self.special[i]
+        return target_bytes in self._row_bytes(i)
 
     def positions(self, target):
         if self.normalize is not None:
             target = self.normalize(target)
         elif not isinstance(target, str):
             target = str(target)
+        target_bytes = target.encode('utf-8', 'surrogatepass')
         if not target or _SEPARATOR in target:
-            found = [
-                i for i, text in enumerate(self.texts)
-                if i not in self.missing and target in text
+            return [
+                i for i in range(self.row_count)
+                if i not in self.missing and self._row_contains(i, target, target_bytes)
             ]
-            return found
         candidates = self._candidates(target)
         if candidates is not None:
-            texts = self.texts
-            return [i for i in candidates if target in texts[i]]
-        found = set(i for i in self.special if target in self.texts[i])
+            return [i for i in candidates if self._row_contains(i, target, target_bytes)]
+        found = set(i for i, text in self.special.items() if target in text)
         text, starts = self.text, self.starts
-        position = text.find(target)
+        position = text.find(target_bytes)
         while position != -1:
             row = bisect_right(starts, position) - 1
             found.add(row)
             next_row = row + 1
             if next_row >= self.row_count:
                 break
-            position = text.find(target, starts[next_row])
+            position = text.find(target_bytes, starts[next_row])
         return sorted(found)
 
 

@@ -41,7 +41,13 @@ Deploy the Django API on PythonAnywhere and the Next.js frontend on Vercel. Depl
 
    from django.core.wsgi import get_wsgi_application
    application = get_wsgi_application()
+
+   # Load the data and prepare the chart answers before the workers start
+   # (networkviewer/preload.py).
+   import networkviewer.preload
    ```
+
+   PythonAnywhere stops any process that uses more than 3 GB. With 11 journals (103,000 studies) the web app needs about 1.8 GB once `warm_data` has saved its tables, and `warm_data` itself peaks at about 2.3 GB. Check both again when the data grows.
 
    Generate the secret on PythonAnywhere with `python -c "import secrets; print(secrets.token_urlsafe(50))"`. Keep it in the PythonAnywhere WSGI configuration only; never commit it. The startup-table flag prevents slow network-backed dataframe regeneration on every web-app reload. The committed funding tables are loaded by the application.
 
@@ -86,7 +92,16 @@ The API reads one study table, `main.csv`, and builds every other lookup table (
    os.environ['CHEMNET_MAIN_CSV_URL'] = 'https://ucsf.box.com/shared/static/<id>.csv'
    ```
 
-4. Delete the old graphs (`rm ~/chemnet_project/staticfiles/network_*.html`) so they are redrawn from the new data, then Reload. Startup takes longer than before (about 20 seconds of table building on top of the download).
+4. In a Bash console, build the saved tables, so the web app never builds them itself (that takes longer than PythonAnywhere lets a start-up run, and more memory):
+
+   ```bash
+   cd ~/chemnet_project
+   SECRET_KEY=warm-only DEBUG=True CHEMNET_MAIN_CSV_URL=<the URL or file in the WSGI file> venv/bin/python manage.py warm_data
+   ```
+
+5. Delete the old graphs (`rm ~/chemnet_project/staticfiles/network_*.html`) so they are redrawn from the new data, then Reload.
+
+`CHEMNET_MAIN_CSV_URL` can also be a file on the server (e.g. `/home/<user>/chemnet_project/data/main.csv`, which git ignores): it is then read in place instead of downloaded on every start.
 
 ## Chart snapshot for the frontend
 
