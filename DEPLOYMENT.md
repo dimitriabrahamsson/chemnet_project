@@ -87,3 +87,13 @@ The API reads one study table, `main.csv`, and builds every other lookup table (
    ```
 
 4. Delete the old graphs (`rm ~/chemnet_project/staticfiles/network_*.html`) so they are redrawn from the new data, then Reload. Startup takes longer than before (about 20 seconds of table building on top of the download).
+
+## Chart snapshot for the frontend
+
+The Data Charts and Funding Table pages read saved copies of their API answers from the frontend's `public/snapshot/` folder, so they appear at once instead of waiting for this server. After every new main.csv or code change (on PythonAnywhere after `warm_data`, or on any machine with the same main.csv and code), write them and commit them in `chemnet_project_frontend`:
+
+```bash
+python manage.py export_snapshot ../chemnet_project_frontend/public/snapshot
+```
+
+Until the snapshot is refreshed, those pages show the previous data; pages the snapshot does not cover still ask the API.

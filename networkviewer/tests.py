@@ -1943,3 +1943,16 @@ class NonChemicalNameTests(TestCase):
         self.assertEqual(reason('cis-DCE · m(-2)'), 'number with units')
         for name in ['Benzene', 'Sheboygan PCB', 'Black phosphorus', 'Pt-Rh', 'δ-MnO2', 'Δ9-THC', 'Liquefied petroleum gas']:
             self.assertIsNone(reason(name), name)
+
+
+class SnapshotKeyTests(TestCase):
+    """export_snapshot's file names must match src/services/snapshot.ts in the frontend."""
+
+    def test_keys_match_the_frontend(self):
+        from networkviewer.management.commands.export_snapshot import snapshot_key
+        # Values computed by snapshotKey() in the frontend.
+        self.assertEqual(snapshot_key('funding-stats/'), 'funding-stats-a2dd7581')
+        self.assertEqual(
+            snapshot_key('funding-hierarchy/?category=industry nonprofit&top_n=20'),
+            'funding-hierarchy-category-industry-nonprofit-top-n-20-df880517',
+        )
