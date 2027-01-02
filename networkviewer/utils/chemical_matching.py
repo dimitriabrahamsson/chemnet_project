@@ -49,6 +49,21 @@ GENERIC_CHEMICAL_TERMS = frozenset({
 })
 
 
+# Names the text mining matched to the wrong PubChem record. The value is the
+# right InChIKey, or None where the name is ambiguous or has no single
+# compound ("g-C3N4" was matched to hydrogen cyanide, "Arg" to aragonite,
+# "PbS" can be lead sulfide or phosphate-buffered saline).
+WRONG_KEYS = {
+    'arg': 'ODKSFYDXXFIFQN-BYPYZUCNSA-N',      # L-arginine, not aragonite
+    'dha': 'MBMBGCFOFBJSGT-KUBAVDMBSA-N',      # docosahexaenoic acid
+    'fe0': 'XEEYBQQBJWHFJM-UHFFFAOYSA-N',      # iron (zero-valent)
+    'zns': 'DRDVZXDWVBGGMH-UHFFFAOYSA-N',      # zinc sulfide
+    'g-c3n4': None, 'mno': None, 'dma': None, 'mos': None, 'pas': None,
+    'nico': None, 'pbs': None, 'pan': None, 'azo': None, 'ferric': None,
+    'ferrous': None, 'keto': None,
+}
+
+
 def normalize_chemical_name(name):
     return re.sub(r'\s+', ' ', str(name or '').strip()).lower()
 
@@ -80,6 +95,8 @@ def _parse_entries(cell):
             # "EPA" and similar words the text mining took for chemicals.
             continue
         key = key.upper() if is_valid_inchikey(key) else None
+        if name in WRONG_KEYS:
+            key = WRONG_KEYS[name]
         if name or key:
             entries.append((name, key))
     return entries

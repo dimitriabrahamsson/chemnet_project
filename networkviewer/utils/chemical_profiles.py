@@ -60,7 +60,7 @@ _POLYMER_RE = re.compile(
     r'urethane|carbonate|lactic acid|methyl methacrylate|acrylamide|tetrafluoroethylene|'
     r'dimethylsiloxane|ethylene glycol|vinyl alcohol|vinylpyrrolidone)s?|'
     r'pe|pp|ps|pvc|pet|pmma|ptfe|pdms|peg|pla|nylon(?:[- ]?\d+(?:,\d+)?)?|cellulose|chitosan|'
-    r'chitin|starch|microplastics?|nanoplastics?|plastics?)$'
+    r'chitin|starch|microplastics?|nanoplastics?|plastics?|g-c3n4|graphitic carbon nitride|carbon nitride)$'
 )
 _MINERAL_NAMES = frozenset((
     'quartz', 'goethite', 'hematite', 'haematite', 'magnetite', 'maghemite', 'calcite',
@@ -82,7 +82,14 @@ _GROUP_RE = re.compile(
     r'thiols?|amines?|phenols|quinones|oxides?|methyl|ethyl|hydrocarbons|alkanes|alkenes|'
     r'aromatics|sugars|amino acids|fatty acids|organic acids|carboxylic acids|metals|'
     r'heavy metals|trace metals|nutrients|halides|radicals|antibiotics|pesticides|herbicides|'
-    r'insecticides|fungicides|pharmaceuticals|flame retardants|plasticizers|plasticisers)$'
+    r'insecticides|fungicides|pharmaceuticals|flame retardants|plasticizers|plasticisers|'
+    r'sugars?|esters?|ethers?|disulfides?|sulfonamides?|sulfones?|sterols?|epoxides?|'
+    r'phenylpropanoids?|flavonols?|flavonoids|bile acids?|schiff bases?|saponins?|'
+    r'sesquiterpenes?|triterpenes?|triterpenoids?|isoflavones?|imines?|carbamates|porphyrins?|'
+    r'imidazolium|glucosides?|glucuronides?|diols?|dicarboxylic acids?|cannabinoids?|'
+    r'hydrides?|β-lactams?|beta-lactams?|tocopherols|procyanidins|proanthocyanidins|'
+    r'ginsenosides|pyrazines|triazoles|triazines|azo dyes|alkaloids|polyphenols|terpenes|'
+    r'anthocyanins|catechins|carotenoids|peptides|proteins|lipids|polysaccharides)$'
 )
 
 _CAS_RE = re.compile(r'^\d{2,7}-\d{2}-\d$')

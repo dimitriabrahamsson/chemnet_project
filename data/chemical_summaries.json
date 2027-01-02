@@ -8267,6 +8267,3482 @@
       "batch": 6,
       "review": "approved",
       "last_reviewed": "2026-12-23"
+    },
+    {
+      "name": "Tyrosine",
+      "inchikeys": [
+        "OUYCCCASQSFEME-QMMMGPOBSA-N"
+      ],
+      "summary": "An amino acid, one of the 20 amino acids that make up proteins. The body makes it from phenylalanine and uses it to make dopamine, adrenaline, thyroid hormones and melanin. Food studies measure it in proteins and fermented foods, where it can crystallize in aged cheese.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Tryptophan",
+      "inchikeys": [
+        "QIVBCDIJIAJPQS-VIFPVBQESA-N"
+      ],
+      "summary": "An essential amino acid, one of the 20 amino acids that make up proteins, that people must get from food. The body uses it to make serotonin, melatonin and niacin, and gut bacteria break it down into indoles. It also makes proteins fluoresce, which is used to track dissolved organic matter in water.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Glutamic acid",
+      "inchikeys": [
+        "WHUUTDBJXJRKMK-VKHMYHEASA-N"
+      ],
+      "summary": "An amino acid, one of the 20 amino acids that make up proteins, and the main excitatory signaling molecule in the brain. Its salt monosodium glutamate (MSG) gives the savory umami taste and is made on a large scale by bacterial fermentation as a food additive.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Lysine",
+      "inchikeys": [
+        "KDXKERNSBIXSRK-YFKPBYRVSA-N"
+      ],
+      "summary": "An essential amino acid, one of the 20 amino acids that make up proteins, that people and livestock must get from food. It is often the amino acid in shortest supply in cereal-based feed, so it is made by fermentation and added to animal feed. In cooked food it reacts with sugars in the browning (Maillard) reaction.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Phenylalanine",
+      "inchikeys": [
+        "COLNVLDHVKWLRT-QMMMGPOBSA-N"
+      ],
+      "summary": "An essential amino acid, one of the 20 amino acids that make up proteins, and the starting point for tyrosine in animals and for lignin and many flavor and defense compounds in plants. People with the inherited disorder phenylketonuria must limit it, including from the sweetener aspartame.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Glycine",
+      "inchikeys": [
+        "DHMQDGOQFOQNFH-UHFFFAOYSA-N"
+      ],
+      "summary": "The simplest amino acid, one of the 20 amino acids that make up proteins, and a signaling molecule in the spinal cord. It is a building block of collagen and glutathione, and the herbicide glyphosate is built on it (N-phosphonomethyl glycine).",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Glycerol",
+      "inchikeys": [
+        "PEDCQBHIVMGVHV-UHFFFAOYSA-N"
+      ],
+      "summary": "A sweet, thick liquid with three alcohol groups that forms the backbone of fats and oils. About one tenth of the mass of biodiesel production comes out as crude glycerol, so many studies look at turning it into fuels and chemicals. It is also used in food, cosmetics and drugs.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Arginine",
+      "inchikeys": [
+        "ODKSFYDXXFIFQN-BYPYZUCNSA-N"
+      ],
+      "summary": "An amino acid, one of the 20 amino acids that make up proteins. The body uses it to make nitric oxide, which widens blood vessels, and to remove nitrogen in the urea cycle. It is added to feed and sold as a supplement.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Alanine",
+      "inchikeys": [
+        "QNAYBMKLOCPYGJ-REOHCLBHSA-N"
+      ],
+      "summary": "A simple amino acid, one of the 20 amino acids that make up proteins. It carries nitrogen from muscle to the liver, and it is a common free amino acid in foods and in the dissolved organic nitrogen of natural waters.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Serine",
+      "inchikeys": [
+        "MTCFGRXMJLQNBG-REOHCLBHSA-N"
+      ],
+      "summary": "An amino acid, one of the 20 amino acids that make up proteins. Its side chain is where many enzymes act, including those blocked by organophosphate pesticides and nerve agents. It is also used to make phospholipids of cell membranes.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Aspartic acid",
+      "inchikeys": [
+        "CKLJMWTZIZZHCS-REOHCLBHSA-N"
+      ],
+      "summary": "An acidic amino acid, one of the 20 amino acids that make up proteins. It is one of the two building blocks of the sweetener aspartame, and its polymer, polyaspartate, is a biodegradable scale inhibitor and detergent ingredient.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Quercetin",
+      "inchikeys": [
+        "REFJWTPEDVJJIY-UHFFFAOYSA-N"
+      ],
+      "summary": "A yellow plant flavonoid found in onions, apples, berries, tea and capers. It is a strong antioxidant in laboratory tests and one of the most studied dietary polyphenols, and it is sold as a supplement.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Proline",
+      "inchikeys": [
+        "ONIBWKKTOPOVIA-BYPYZUCNSA-N"
+      ],
+      "summary": "An amino acid, one of the 20 amino acids that make up proteins, with its side chain closed into a ring. It is abundant in collagen, and plants pile it up when stressed by drought, salt or cold, so it is measured as a marker of plant stress.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Oleic acid",
+      "inchikeys": [
+        "ZQPPMHVWECSIRJ-KTKRTIGZSA-N"
+      ],
+      "summary": "An 18-carbon fatty acid with one double bond, the main fat in olive oil and common in most vegetable oils and animal fats. It is a key part of biodiesel made from these oils and is used in soaps, surfactants and to coat nanoparticles.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Heptane",
+      "inchikeys": [
+        "IMNFDUFMRHMDMM-UHFFFAOYSA-N"
+      ],
+      "summary": "A seven-carbon alkane found in gasoline. It defines zero on the octane scale, because it knocks readily in engines, and it is used as a solvent and as a model compound for gasoline and for asphaltene studies of crude oil.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Hexane",
+      "inchikeys": [
+        "VLKZOEOYAKHREP-UHFFFAOYSA-N"
+      ],
+      "summary": "A six-carbon alkane from crude oil, used as a solvent to extract oil from soybeans and other seeds, in glues and in laboratories. Long exposure to n-hexane damages nerves in the arms and legs.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Histidine",
+      "inchikeys": [
+        "HNDVDQJCIGZPNO-YFKPBYRVSA-N"
+      ],
+      "summary": "An essential amino acid, one of the 20 amino acids that make up proteins, that binds metals such as zinc, copper and nickel in proteins. In spoiling fish, bacteria turn it into histamine, which causes scombroid food poisoning.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Catechin",
+      "inchikeys": [
+        "PFTAWBLQPZVEMU-DZGCQCFKSA-N"
+      ],
+      "summary": "A flavan-3-ol, a plant antioxidant found in tea, cocoa, grapes, wine and apples. Catechins are the building blocks of condensed tannins (proanthocyanidins), and their levels are used to judge the quality of tea and cocoa.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Chlorophyll",
+      "inchikeys": [
+        "KPJIJGZVAWIZMG-LEGXGVPYSA-P"
+      ],
+      "summary": "The green pigment that plants, algae and cyanobacteria use to capture light in photosynthesis. Chlorophyll a is measured in lakes and oceans as an indicator of algal biomass and is tracked from satellites.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft",
+      "structure": "group"
+    },
+    {
+      "name": "Butanol",
+      "inchikeys": [
+        "LRHPLDYGYMQRHN-UHFFFAOYSA-N"
+      ],
+      "summary": "A four-carbon alcohol used as a solvent and to make plastics and coatings. It can be made by fermentation and is studied as a biofuel because it carries more energy than ethanol and mixes better with gasoline and diesel.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Succinate",
+      "inchikeys": [
+        "KDYFGRWQOYBRFD-UHFFFAOYSA-L"
+      ],
+      "summary": "A four-carbon acid (succinic acid and its salts) formed in the citric acid cycle of all cells. It can be made by fermentation of sugars and is studied as a renewable building block for plastics, solvents and chemicals.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Curcumin",
+      "inchikeys": [
+        "VFLDPWHFBUODDF-FCXRPNKRSA-N"
+      ],
+      "summary": "The yellow pigment of turmeric, used as a spice, food coloring and supplement. It is studied widely for antioxidant and anti-inflammatory effects, but it is poorly absorbed by the body, and it is also used as a color indicator in sensors.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Methionine",
+      "inchikeys": [
+        "FFEARJCKVFRZRR-BYPYZUCNSA-N"
+      ],
+      "summary": "An essential amino acid, one of the 20 amino acids that make up proteins, that contains sulfur. It is made industrially for poultry feed, and the body uses it to make S-adenosylmethionine, the main donor of methyl groups, including for DNA methylation.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Leucine",
+      "inchikeys": [
+        "ROHFNLRQFUQHCH-YFKPBYRVSA-N"
+      ],
+      "summary": "An essential branched-chain amino acid, one of the 20 amino acids that make up proteins. It signals muscle cells to build protein, and whey protein is rich in it. Its breakdown by microbes gives malty flavor compounds in fermented foods.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Fructose",
+      "inchikeys": [
+        "LKDRXBCSQODPBY-VRPWFDPXSA-N"
+      ],
+      "summary": "A simple sugar found in fruit and honey and, with glucose, in table sugar and high-fructose corn syrup. High intake is studied for links to fatty liver and metabolic disease, and it is a starting material for biofuels and platform chemicals such as 5-hydroxymethylfurfural.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Hexadecane (cetane)",
+      "inchikeys": [
+        "DCAYPVUWAIABOU-UHFFFAOYSA-N"
+      ],
+      "summary": "A 16-carbon alkane, also called cetane, found in diesel and crude oil. It ignites easily and defines 100 on the cetane number scale that rates diesel ignition quality, and it is a common model compound for diesel fuel and for oil biodegradation.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Gallic acid",
+      "inchikeys": [
+        "LNTHITQWFMADLM-UHFFFAOYSA-N"
+      ],
+      "summary": "A plant phenolic acid found in tea, grapes, oak bark and gallnuts. It is a building block of hydrolyzable tannins and is the standard against which total phenolic content of foods is reported.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Galactose",
+      "inchikeys": [
+        "WQZGKKKJIJFFOK-SVZMEOIVSA-N"
+      ],
+      "summary": "A simple sugar that, with glucose, makes up lactose, the sugar of milk. It is also part of plant gums, agar and hemicelluloses, and galacto-oligosaccharides are added to foods as prebiotics.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Linoleic acid",
+      "inchikeys": [
+        "OYHQOLUKZRVURQ-HZJYTTRNSA-N"
+      ],
+      "summary": "An essential omega-6 fatty acid with 18 carbons and two double bonds, the main fat in soybean, corn and sunflower oils. It oxidizes readily, giving rancid flavors, and it is a main component of biodiesel made from these oils.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Ethylene glycol",
+      "inchikeys": [
+        "LYCAIKOWRPUZTN-UHFFFAOYSA-N"
+      ],
+      "summary": "A sweet-tasting liquid used in antifreeze, aircraft de-icing fluid and to make PET plastic and polyester. It is toxic when swallowed, harming the kidneys, and runoff from airport de-icing can deplete oxygen in streams.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Epigallocatechin gallate (EGCG)",
+      "inchikeys": [
+        "WMBWREPUVVBILR-WIYYLYMNSA-N"
+      ],
+      "summary": "The most abundant catechin in green tea. It is one of the most studied food polyphenols for antioxidant and possible health effects, and high doses from green tea extract supplements have been linked to liver injury.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Monoethanolamine (MEA)",
+      "inchikeys": [
+        "HZAXFHJVJLSVMW-UHFFFAOYSA-N"
+      ],
+      "summary": "An amine alcohol used as a water-based solvent to scrub carbon dioxide and hydrogen sulfide from natural gas and flue gas. It is the benchmark solvent in carbon capture studies; it degrades in use and can form nitrosamines and other emissions. It is also used in detergents and cosmetics.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "NADPH",
+      "inchikeys": [
+        "XJLXINKUBYWONI-NNYOXOHSSA-K"
+      ],
+      "summary": "A coenzyme that carries electrons for building molecules in cells, including fats, and for defenses against oxidative stress. It powers the cytochrome P450 enzymes that break down drugs and pollutants, and plants make it in photosynthesis.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Threonine",
+      "inchikeys": [
+        "AYFVYJQAPQTCCC-GBXIJSLDSA-N"
+      ],
+      "summary": "An essential amino acid, one of the 20 amino acids that make up proteins. It is made by fermentation and added to pig and poultry feed, and it is a site where proteins carry sugar chains and phosphate groups.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Butyrate",
+      "inchikeys": [
+        "FERIUCNNQQJTOY-UHFFFAOYSA-M"
+      ],
+      "summary": "A four-carbon fatty acid (butyric acid and its salts) that gut bacteria make from dietary fiber. It feeds the cells lining the colon and is studied for gut health. It gives rancid butter its smell and is made in anaerobic digestion and fermentation.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Furfural",
+      "inchikeys": [
+        "HYBBIBNJHNGZAN-UHFFFAOYSA-N"
+      ],
+      "summary": "An aldehyde made from the hemicellulose of corncobs, oat hulls and other crop waste. It is a platform chemical for renewable fuels, solvents and resins, and it forms in heated foods and in the pretreatment of biomass, where it slows fermentation.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Valine",
+      "inchikeys": [
+        "KZSNJWFQEVHDMF-BYPYZUCNSA-N"
+      ],
+      "summary": "An essential branched-chain amino acid, one of the 20 amino acids that make up proteins. It is added to pig and poultry feed, and swapping it for glutamic acid in hemoglobin is the change that causes sickle cell disease.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "N-Acetylcysteine (NAC)",
+      "inchikeys": [
+        "PWKSKIMOESPYIA-BYPYZUCNSA-N"
+      ],
+      "summary": "A form of the amino acid cysteine used as a medicine to treat acetaminophen overdose and to loosen mucus. In laboratory studies it is used as an antioxidant to test whether a toxic effect comes from oxidative stress.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Dopamine",
+      "inchikeys": [
+        "VYFYYTLLBUKUHU-UHFFFAOYSA-N"
+      ],
+      "summary": "A signaling molecule in the brain involved in movement, reward and motivation; its loss causes Parkinson's disease. It is a target of many toxicology studies of pesticides and metals, and polydopamine, made from it, is used to coat materials.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Doxorubicin",
+      "inchikeys": [
+        "AOJJSUZBOXZQNB-TZSSRYMLSA-N"
+      ],
+      "summary": "A cancer drug of the anthracycline class used for breast cancer, leukemias and lymphomas. Its use is limited by heart damage. It is a model drug in nanoparticle drug-delivery studies and is found in hospital wastewater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Glutamine",
+      "inchikeys": [
+        "ZDXPYRJPNDTMRX-VKHMYHEASA-N"
+      ],
+      "summary": "The most abundant free amino acid in the blood, one of the 20 amino acids that make up proteins. Cells lining the gut and immune cells use it as fuel, and many cancer cells depend on it. It is sold as a supplement.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Aniline",
+      "inchikeys": [
+        "PAYRUJLWNCNPSJ-UHFFFAOYSA-N"
+      ],
+      "summary": "An aromatic amine made from benzene, used mostly to make MDI for polyurethane foam, and also rubber chemicals, dyes, drugs and pesticides. It is toxic to the blood, turning hemoglobin into methemoglobin, and is found in industrial wastewater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "5-Hydroxymethylfurfural (HMF)",
+      "inchikeys": [
+        "NOEGNKMFWQHSLB-UHFFFAOYSA-N"
+      ],
+      "summary": "A compound formed when sugars are heated or dehydrated, found in honey, coffee, dried fruit and baked goods, where it is a marker of heat treatment. It is studied as a renewable platform chemical for fuels and for FDCA, a plastic building block.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Indole",
+      "inchikeys": [
+        "SIKJAQJRHWYJAI-UHFFFAOYSA-N"
+      ],
+      "summary": "A ring compound made by bacteria from tryptophan, found in feces, coal tar and some flowers. It signals between bacteria and is part of many natural products and drugs, and it is found in animal farm emissions and in coal and oil processing.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Palmitic acid",
+      "inchikeys": [
+        "IPCSVZSSVZVIGE-UHFFFAOYSA-N"
+      ],
+      "summary": "A saturated 16-carbon fatty acid, the most common saturated fat in animals and plants, and the main fatty acid of palm oil. It is used in soaps and cosmetics and is found in biodiesel, cooking emissions and organic aerosols.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Pyrrole",
+      "inchikeys": [
+        "KAESVJOAVNADME-UHFFFAOYSA-N"
+      ],
+      "summary": "A five-membered ring containing nitrogen that is the building block of heme, chlorophyll and vitamin B12. It is found in biomass smoke and bio-oil, and polypyrrole is a conducting polymer used in sensors and electrodes.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Octane",
+      "inchikeys": [
+        "TVMXDCGIABBOFY-UHFFFAOYSA-N"
+      ],
+      "summary": "An eight-carbon alkane found in gasoline and used as a solvent. Straight-chain n-octane is a model fuel compound; the octane rating of gasoline is named after a branched isomer, isooctane.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Thiophene",
+      "inchikeys": [
+        "YTPLMLYBLZKORZ-UHFFFAOYSA-N"
+      ],
+      "summary": "A five-membered ring containing sulfur found in crude oil and coal. It and its derivatives are the sulfur compounds that refineries must remove to make low-sulfur fuels, and polythiophenes are used in organic solar cells.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Ferulic acid",
+      "inchikeys": [
+        "KSEBMYQBYZTDHS-HWKANZROSA-N"
+      ],
+      "summary": "A phenolic acid that links lignin and hemicellulose in plant cell walls, found in cereal bran, coffee and vegetables. It is an antioxidant used in foods and cosmetics and a starting material for making vanillin by fermentation.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Chlorogenic acid",
+      "inchikeys": [
+        "CWVRJTMFETXNAD-JUHZACGLSA-N"
+      ],
+      "summary": "A phenolic compound made of caffeic and quinic acids, the main polyphenol in coffee, and common in apples, potatoes and sunflower seeds. It breaks down when coffee is roasted and is studied for antioxidant and metabolic effects.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Xylose",
+      "inchikeys": [
+        "SRBFZHDQGSBBOR-IOVATXLUSA-N"
+      ],
+      "summary": "A five-carbon sugar that is the main building block of hemicellulose in wood and crop residues. Getting microbes to ferment it is a key step in making ethanol from cellulosic biomass, and it is the raw material for xylitol and furfural.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Heme",
+      "inchikeys": [
+        "KABFMIBPWCXCRK-UHFFFAOYSA-L"
+      ],
+      "summary": "An iron-containing ring compound that carries oxygen in hemoglobin and myoglobin and is the active site of cytochrome enzymes. Heme iron from red meat is well absorbed and is studied for its role in colorectal cancer risk.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Pyruvate",
+      "inchikeys": [
+        "LCTONWCANYUPML-UHFFFAOYSA-M"
+      ],
+      "summary": "A three-carbon acid (pyruvic acid and its salts) that sugar breakdown produces in all cells. It sits at the crossroads of metabolism, feeding the citric acid cycle or fermentation to lactate or ethanol.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Creatinine",
+      "inchikeys": [
+        "DDRJAANPRJIHGJ-UHFFFAOYSA-N"
+      ],
+      "summary": "A waste product of creatine in muscle that the kidneys remove from the blood. Blood levels are used to measure kidney function, and urine levels are used to correct for dilution when measuring pollutants in urine.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Beta-carotene",
+      "inchikeys": [
+        "OENHQHLEOONYIE-JLTXGRSLSA-N"
+      ],
+      "summary": "An orange plant pigment found in carrots, sweet potatoes and leafy greens, which the body turns into vitamin A. High-dose supplements raised lung cancer risk in smokers in two large trials.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Acrylamide",
+      "inchikeys": [
+        "HRPVXLWXLXDGHG-UHFFFAOYSA-N"
+      ],
+      "summary": "A chemical used to make polyacrylamide for water treatment, papermaking and oil recovery. It also forms when starchy foods such as fries, chips and coffee are fried, baked or roasted. It is neurotoxic and is classified as probably carcinogenic to humans.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "FDA: acrylamide",
+          "url": "https://www.fda.gov/food/process-contaminants-food/acrylamide"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "NADH",
+      "inchikeys": [
+        "BAWFJGJZGIEFAR-NNYOXOHSSA-N"
+      ],
+      "summary": "A coenzyme that carries electrons from the breakdown of food to the cell's energy-making machinery. The balance of NADH and NAD+ reflects a cell's energy state, and it is used in enzyme assays and in microbial fuel cell studies.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Resveratrol",
+      "inchikeys": [
+        "LUKBXSAWLPMMSZ-OWOJBTEDSA-N"
+      ],
+      "summary": "A plant compound found in grape skins, red wine, peanuts and Japanese knotweed, made by plants against fungal attack. It has been widely studied for possible health effects and is sold as a supplement.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Dibenzothiophene",
+      "inchikeys": [
+        "IYYZUPMFVPLQIF-UHFFFAOYSA-N"
+      ],
+      "summary": "A sulfur ring compound found in crude oil and diesel. It and its methylated forms are the hardest sulfur compounds for refineries to remove, so it is the standard test compound in desulfurization studies, and it is used to fingerprint oil spills.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Gamma-aminobutyric acid (GABA)",
+      "inchikeys": [
+        "BTCSSZJGUNDROE-UHFFFAOYSA-N"
+      ],
+      "summary": "The main calming (inhibitory) signaling molecule in the brain. Many insecticides, such as fipronil and the cyclodienes, act by blocking GABA receptors in insects. It is also made by lactic acid bacteria and added to functional foods.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Uridine diphosphate (UDP)",
+      "inchikeys": [
+        "XCCTYIAWTASOJW-XVFCMESISA-N"
+      ],
+      "summary": "A nucleotide that carries sugars in cells. UDP-glucuronosyltransferase enzymes use it to attach glucuronic acid to drugs, pollutants and hormones so the body can excrete them, and plants use UDP-sugars to make cellulose.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Epicatechin",
+      "inchikeys": [
+        "PFTAWBLQPZVEMU-UKRRQHHQSA-N"
+      ],
+      "summary": "A flavan-3-ol found in cocoa, tea, apples and grapes, and the main flavanol in dark chocolate. It is studied for effects on blood vessels and is a building block of condensed tannins.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Furan",
+      "inchikeys": [
+        "YLQBMQCUIZJEEH-UHFFFAOYSA-N"
+      ],
+      "summary": "A five-membered ring containing oxygen that forms when foods such as coffee and canned or jarred foods are heated. It is used to make solvents and resins and is possibly carcinogenic to humans.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "FDA: furan in food",
+          "url": "https://www.fda.gov/food/process-contaminants-food/furan-food"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Vanillin",
+      "inchikeys": [
+        "MWOOGOJBHIARFG-UHFFFAOYSA-N"
+      ],
+      "summary": "The main flavor compound of vanilla. Most vanillin is made from petrochemicals or from lignin left over from paper making, rather than from vanilla beans. It is used in food and fragrances and as a model compound for lignin.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Caffeic acid",
+      "inchikeys": [
+        "QAIPRVGONGVQAS-DUXPYHPUSA-N"
+      ],
+      "summary": "A plant phenolic acid found in coffee, fruits and vegetables, mostly bound as chlorogenic acid. It is an antioxidant and an intermediate in making lignin.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "Rutin",
+      "inchikeys": [
+        "IKGXIBQEEMLURG-NVPNHPEKSA-N"
+      ],
+      "summary": "A flavonoid made of quercetin bound to a sugar, found in buckwheat, asparagus, citrus and tea. It is used as a supplement and is common in food polyphenol studies.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 7,
+      "review": "draft"
+    },
+    {
+      "name": "p-Coumaric acid",
+      "inchikeys": [
+        "NGSWKAQJJWESNS-ZZXKWVIFSA-N"
+      ],
+      "summary": "A plant phenolic acid found in cereals, peanuts, tomatoes and grass. It is bound into lignin, especially in grasses, and is a starting point for making flavonoids and other plant phenolics.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Isoleucine",
+      "inchikeys": [
+        "AGPKZVBTJJNPAG-WHFBIAKZSA-N"
+      ],
+      "summary": "An essential branched-chain amino acid, one of the 20 amino acids that make up proteins. It is added to pig feed with valine so that feed can contain less protein, which cuts nitrogen in manure.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Propionate",
+      "inchikeys": [
+        "XBDQKXXYIPTUBI-UHFFFAOYSA-M"
+      ],
+      "summary": "A three-carbon fatty acid (propionic acid and its salts) made by gut bacteria from fiber and by anaerobic digestion. Its calcium and sodium salts are added to bread and animal feed to stop mold.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Lactose",
+      "inchikeys": [
+        "GUBGYTABKSRVRQ-DCSYEGIMSA-N"
+      ],
+      "summary": "The sugar of milk, made of glucose and galactose. Many adults digest it poorly (lactose intolerance). Whey left over from cheese making is rich in lactose and is a large dairy waste stream studied for fermentation into fuels and chemicals.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Bisulfite",
+      "inchikeys": [
+        "LSNNMFCWUKXFEE-UHFFFAOYSA-M"
+      ],
+      "summary": "A sulfur ion (HSO3-) formed when sulfur dioxide dissolves in water. Bisulfite and sulfite salts preserve wine, dried fruit and other foods, remove chlorine in water treatment and pulp wood in the sulfite process. Bisulfite treatment of DNA is the standard way to map DNA methylation.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Alpha-linolenic acid",
+      "inchikeys": [
+        "DTOSIQBPPRVQHS-PDBXOOCHSA-N"
+      ],
+      "summary": "An essential omega-3 fatty acid with 18 carbons and three double bonds, found in flaxseed, chia, walnuts, canola and soybean oils. The body turns a little of it into EPA and DHA.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Guanine",
+      "inchikeys": [
+        "UYTPUPDQBNUYGX-UHFFFAOYSA-N"
+      ],
+      "summary": "One of the four bases of DNA and RNA. It is the base most easily oxidized, so its oxidized form, 8-OHdG, is used as a marker of oxidative DNA damage. Crystals of guanine give fish scales and spider bodies their shine.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Acetyl-CoA",
+      "inchikeys": [
+        "ZSLZBFCDCINBPY-ZSJPKINUSA-N"
+      ],
+      "summary": "A molecule that carries two-carbon acetyl groups in cells. It links the breakdown of sugars, fats and amino acids to the citric acid cycle and is the starting point for making fatty acids, cholesterol and many natural products.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Serotonin",
+      "inchikeys": [
+        "QZAYGJVTTNCVMB-UHFFFAOYSA-N"
+      ],
+      "summary": "A signaling molecule made from tryptophan that acts in the brain on mood, sleep and appetite, and in the gut. Most of the body's serotonin is made in the gut. Antidepressants such as fluoxetine act on its reuptake.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Imidazole",
+      "inchikeys": [
+        "RAXXELZNTBOGNW-UHFFFAOYSA-N"
+      ],
+      "summary": "A five-membered ring with two nitrogens, found in the amino acid histidine. It is the core of azole fungicides and drugs and of imidazolium ionic liquids, and it is used to build metal-organic frameworks (ZIFs) studied for gas capture.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Stearic acid",
+      "inchikeys": [
+        "QIQXTHQIDYTFRH-UHFFFAOYSA-N"
+      ],
+      "summary": "A saturated 18-carbon fatty acid common in animal fats, cocoa butter and shea butter. It is used in soaps, candles, cosmetics and rubber, and as a coating and lubricant.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Dodecane",
+      "inchikeys": [
+        "SNRUBQQJIBEYMU-UHFFFAOYSA-N"
+      ],
+      "summary": "A 12-carbon alkane found in kerosene, jet fuel and diesel. It is a common model compound for jet and diesel fuel in combustion and spray studies, and it is a solvent in nuclear fuel reprocessing.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Acrylic acid",
+      "inchikeys": [
+        "NIXOWILDQLNWCW-UHFFFAOYSA-N"
+      ],
+      "summary": "A reactive acid made from propylene and used to make superabsorbent polymers for diapers, and acrylic plastics, paints, adhesives and coatings. Routes to make it from glycerol or sugars are studied.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Beta-cyclodextrin",
+      "inchikeys": [
+        "WHGYBXFWUBPSRW-FOUAGVGXSA-N"
+      ],
+      "summary": "A ring of seven glucose units, made from starch, with a water-repelling cavity that can hold other molecules. It is used to carry drugs and flavors, to remove cholesterol from foods and to trap pollutants in adsorbents.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Decane",
+      "inchikeys": [
+        "DIOQZVSQGTUSAI-UHFFFAOYSA-N"
+      ],
+      "summary": "A 10-carbon alkane found in kerosene and diesel. It is a model fuel in combustion research and a non-polar solvent.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Docosahexaenoic acid (DHA)",
+      "inchikeys": [
+        "MBMBGCFOFBJSGT-KUBAVDMBSA-N"
+      ],
+      "summary": "A long-chain omega-3 fatty acid found in fish and algae oils and concentrated in the brain and retina. Fish advice weighs its benefits against methylmercury in the same fish. It is made for supplements and infant formula from microalgae.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Cisplatin",
+      "inchikeys": [
+        "LXZZYRPGZAFOLE-UHFFFAOYSA-L"
+      ],
+      "summary": "A platinum-based cancer drug used for testicular, ovarian, lung and other cancers. It works by binding DNA. It damages the kidneys and hearing, and platinum drugs are found in hospital wastewater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Asparagine",
+      "inchikeys": [
+        "DCXYFEDJOCDNAF-REOHCLBHSA-N"
+      ],
+      "summary": "An amino acid, one of the 20 that make up proteins. Free asparagine in potatoes and cereals reacts with sugars during frying and baking to form acrylamide, so food makers lower it with the enzyme asparaginase.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "FDA: acrylamide",
+          "url": "https://www.fda.gov/food/process-contaminants-food/acrylamide"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Genistein",
+      "inchikeys": [
+        "TZBJGXHYKVUXJN-UHFFFAOYSA-N"
+      ],
+      "summary": "An isoflavone found mainly in soybeans. It acts like a weak estrogen, so it is studied as a phytoestrogen in diets and infant formula, and as a natural estrogenic compound in wastewater and plant-processing effluents.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Hexanal",
+      "inchikeys": [
+        "JARKCYVAAOWBJS-UHFFFAOYSA-N"
+      ],
+      "summary": "A six-carbon aldehyde formed when linoleic acid in foods oxidizes. It gives a green, grassy smell and is the usual marker of rancidity in oils, nuts and meat. It is also emitted by wood products indoors.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Coumarin",
+      "inchikeys": [
+        "ZYGHJZDHTFUPRJ-UHFFFAOYSA-N"
+      ],
+      "summary": "A sweet-smelling plant compound found in tonka beans, cassia cinnamon and sweet clover. Its use as a food additive is restricted because high doses harm the liver. Its ring is the core of warfarin and of fluorescent dyes.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Melamine",
+      "inchikeys": [
+        "JDSHMPZPIAZGSV-UHFFFAOYSA-N"
+      ],
+      "summary": "A nitrogen-rich chemical used to make melamine-formaldehyde resins for laminates, dishware and glues. It was added to milk and pet food in China to fake protein content, causing kidney stones in infants in 2008. It is possibly carcinogenic to humans.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Arabinose",
+      "inchikeys": [
+        "SRBFZHDQGSBBOR-HWQSCIPKSA-N"
+      ],
+      "summary": "A five-carbon sugar found in hemicellulose, pectin and plant gums. It is part of the sugars released when crop waste is broken down for biofuels, and engineered bacteria use it to switch genes on in the laboratory.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Dimethyl ether",
+      "inchikeys": [
+        "LCGLNKUTAGEVQW-UHFFFAOYSA-N"
+      ],
+      "summary": "The simplest ether, a gas used as an aerosol propellant. It burns cleanly without soot and is studied as a diesel substitute and a carrier for hydrogen. It can be made from methanol, natural gas, coal or biomass.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Uric acid",
+      "inchikeys": [
+        "LEHOTFFKMJEONL-UHFFFAOYSA-N"
+      ],
+      "summary": "The end product of purine breakdown in people and the main nitrogen waste of birds and reptiles. High blood levels cause gout, and it is one of the main antioxidants in blood.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Tannic acid",
+      "inchikeys": [
+        "LRBQNJMCXXYXIU-PPKXGCFTSA-N"
+      ],
+      "summary": "A hydrolyzable tannin made of gallic acid bound to glucose, taken from oak galls and sumac. It is used in leather tanning, wine making and dyes, as a model for natural tannins, and to bind metals and proteins in coatings and adsorbents.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft",
+      "structure": "mixture"
+    },
+    {
+      "name": "Quinoline",
+      "inchikeys": [
+        "SMWDFEZZVXVKRB-UHFFFAOYSA-N"
+      ],
+      "summary": "A nitrogen ring compound found in coal tar and crude oil, used to make dyes, drugs and pesticides. It is found at coal tar and wood-preserving sites and in coking wastewater, and the core of antimalarial drugs is built on it.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Piperazine",
+      "inchikeys": [
+        "GLUUGHFHXGJENI-UHFFFAOYSA-N"
+      ],
+      "summary": "A ring compound with two nitrogens, used as a deworming drug and as the core of many medicines, including fluoroquinolone antibiotics. Concentrated piperazine is a fast, stable solvent studied for carbon dioxide capture.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Methicillin",
+      "inchikeys": [
+        "RJQXTJLFIWVMTO-TYNCELHUSA-N"
+      ],
+      "summary": "A penicillin antibiotic introduced in 1959 and no longer used. Its name lives on in MRSA (methicillin-resistant Staphylococcus aureus), the bacteria resistant to penicillin-type antibiotics, which is tracked in hospitals, livestock and the environment.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Linalool",
+      "inchikeys": [
+        "CDOSHBSSFJOMGT-UHFFFAOYSA-N"
+      ],
+      "summary": "A floral-smelling terpene alcohol found in lavender, coriander, citrus and many flowers. It is one of the most used fragrance ingredients, and when exposed to air it forms oxidation products that can cause skin allergy.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Phytic acid",
+      "inchikeys": [
+        "IMQLKJBTEOYOSI-UHFFFAOYSA-N"
+      ],
+      "summary": "The main storage form of phosphorus in seeds and grains. Pigs and poultry cannot digest it, so it passes into manure unless the enzyme phytase is added to feed. It also binds iron and zinc, lowering their absorption from plant foods.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Abscisic acid",
+      "inchikeys": [
+        "JLIDBLDQVAYHNE-YKALOCIXSA-N"
+      ],
+      "summary": "A plant hormone that closes leaf pores (stomata) during drought and keeps seeds dormant. It is measured in plant stress studies and used in farming to ripen and color fruit.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Epoxy resin",
+      "inchikeys": [
+        "RYSXGWPNVZQNNB-UHFFFAOYSA-N"
+      ],
+      "summary": "Plastics made mostly by reacting bisphenol A with epichlorohydrin and then curing them with a hardener. They are used in can linings, coatings, adhesives, wind turbine blades and electronics, and can release BPA.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft",
+      "structure": "polymer"
+    },
+    {
+      "name": "Deoxynivalenol (DON)",
+      "inchikeys": [
+        "LINOMUASTDIRTM-QGRHZQQGSA-N"
+      ],
+      "summary": "A toxin made by Fusarium fungi on wheat, barley and maize, also called vomitoxin because it causes vomiting in pigs. It is the mycotoxin most often found in cereals, and the FDA sets advisory levels for it.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "FDA: mycotoxins",
+          "url": "https://www.fda.gov/food/natural-toxins-food/mycotoxins"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Acetylcholine",
+      "inchikeys": [
+        "OIPILFWXSMYKGL-UHFFFAOYSA-N"
+      ],
+      "summary": "A signaling molecule that carries messages from nerves to muscles and within the brain. Organophosphate and carbamate insecticides and nerve agents block the enzyme that breaks it down (acetylcholinesterase), and neonicotinoids act on its receptors in insects.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Congo red",
+      "inchikeys": [
+        "IQFVPQOLBLOTPF-UHFFFAOYSA-L"
+      ],
+      "summary": "A red azo dye made from benzidine, once used for cotton and now used to stain amyloid in tissue. It is a standard test pollutant in studies of dye removal from wastewater. Dyes made from benzidine are classified as carcinogenic to humans.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Lycopene",
+      "inchikeys": [
+        "OAIJSZIZWZSQBC-GYZMGTAESA-N"
+      ],
+      "summary": "The red carotenoid pigment of tomatoes, watermelon and pink grapefruit. Cooking and processing make it easier to absorb, and it is studied for links to prostate cancer and heart disease.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Isooctane",
+      "inchikeys": [
+        "NHTMVDHEPJAVLT-UHFFFAOYSA-N"
+      ],
+      "summary": "A branched eight-carbon alkane (2,2,4-trimethylpentane) that resists engine knock and defines 100 on the octane scale. It is made at refineries for gasoline and is a standard gasoline surrogate in combustion research.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "8-Hydroxy-2'-deoxyguanosine (8-OHdG)",
+      "inchikeys": [
+        "HCAJQHYUCKICQH-VPENINKCSA-N"
+      ],
+      "summary": "A product of oxidative damage to DNA, formed when reactive oxygen attacks guanine. It is measured in urine and tissues as a biomarker of oxidative stress in studies of air pollution, metals and other exposures.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Pentane",
+      "inchikeys": [
+        "OFBQJSOFQDEBGM-UHFFFAOYSA-N"
+      ],
+      "summary": "A five-carbon alkane found in natural gas liquids and gasoline. It is used as a blowing agent for polystyrene foam and as a solvent, and it contributes to ground-level ozone as a volatile organic compound.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Sodium hypochlorite",
+      "inchikeys": [
+        "SUKJFIGYRHOWBL-UHFFFAOYSA-N"
+      ],
+      "summary": "The active ingredient of household bleach, used to disinfect drinking water, wastewater and swimming pools and to bleach textiles and paper. It reacts with organic matter to form disinfection byproducts such as trihalomethanes.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Folic acid",
+      "inchikeys": [
+        "OVBPIULPVIDEAO-LBPRGKRZSA-N",
+        "OVBPIULPVIDEAO-GFCCVEGCSA-N"
+      ],
+      "summary": "The synthetic form of folate, a B vitamin needed to make DNA. Many countries add it to flour to prevent neural tube defects in babies, and it is advised for women who may become pregnant. Natural folates are found in leafy greens and legumes.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Purine",
+      "inchikeys": [
+        "KDCGOANMDULRCW-UHFFFAOYSA-N"
+      ],
+      "summary": "The double ring that is the core of adenine and guanine in DNA and RNA, of caffeine and of uric acid. Foods rich in purines, such as organ meats and some fish, raise uric acid and gout risk.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Luteolin",
+      "inchikeys": [
+        "IQPNAANSBPBGFQ-UHFFFAOYSA-N"
+      ],
+      "summary": "A yellow flavone found in celery, parsley, thyme, peppers and chamomile. It is a common subject of food polyphenol and anti-inflammatory studies.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Pyrimidine",
+      "inchikeys": [
+        "CZPWVGJYEJSRLH-UHFFFAOYSA-N"
+      ],
+      "summary": "A six-membered ring with two nitrogens that is the core of the DNA and RNA bases cytosine, thymine and uracil, and of drugs such as 5-fluorouracil and many fungicides and herbicides.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Kaempferol",
+      "inchikeys": [
+        "IYRMWMYZSQPJKC-UHFFFAOYSA-N"
+      ],
+      "summary": "A flavonol found in kale, beans, tea, broccoli and many other plants, often bound to sugars. It is a common subject of food polyphenol studies.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Squalene",
+      "inchikeys": [
+        "YYGNTYWPHWGJRM-AAJYLUCBSA-N"
+      ],
+      "summary": "A 30-carbon oil that cells use to make cholesterol and other sterols. It is abundant in shark liver oil, olive oil and amaranth. It is used in cosmetics and vaccine adjuvants, and on skin it reacts with ozone to form indoor air pollutants.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Mannose",
+      "inchikeys": [
+        "WQZGKKKJIJFFOK-QTVWNMPRSA-N"
+      ],
+      "summary": "A simple sugar found in plant hemicellulose (mannans) in softwood, coffee and konjac. It is one of the sugars released from softwood in biofuel processes, and it is part of the sugar chains on proteins.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Arachidonic acid",
+      "inchikeys": [
+        "YZXBAPSDXZZRGB-DOFZRALJSA-N"
+      ],
+      "summary": "An omega-6 fatty acid with 20 carbons found in meat, eggs and cell membranes. The body turns it into prostaglandins and other signaling molecules that drive inflammation, the target of aspirin and similar drugs.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Aflatoxin B1",
+      "inchikeys": [
+        "OQIQSTLJSLGHID-WNWIJWBNSA-N"
+      ],
+      "summary": "A toxin made by Aspergillus molds on maize, peanuts, tree nuts and spices stored warm and damp. It is the most potent natural liver carcinogen known, and aflatoxins are classified as carcinogenic to humans. The FDA and other agencies limit it in food and feed.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "FDA: mycotoxins",
+          "url": "https://www.fda.gov/food/natural-toxins-food/mycotoxins"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Malic acid",
+      "inchikeys": [
+        "BJEPYKJPYRNKOW-UHFFFAOYSA-N"
+      ],
+      "summary": "A fruit acid that gives apples and unripe grapes their sourness, and an intermediate of the citric acid cycle. It is used as a food acidulant, and in winemaking bacteria turn it into softer lactic acid.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Propylene glycol",
+      "inchikeys": [
+        "DNIAPMSPPWPWGF-UHFFFAOYSA-N"
+      ],
+      "summary": "A liquid used in food, drugs, cosmetics, e-cigarette liquids and as a less toxic antifreeze and aircraft de-icer. It is made from propylene oxide or from glycerol, and de-icing runoff can deplete oxygen in streams.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Histamine",
+      "inchikeys": [
+        "NTYJJOPFIAHURM-UHFFFAOYSA-N"
+      ],
+      "summary": "A signaling molecule that drives allergic reactions. Bacteria make it from histidine in spoiling tuna, mackerel and other fish, causing scombroid poisoning, so the FDA sets limits for it in fish.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Naringenin",
+      "inchikeys": [
+        "FTVWIRXFELQLPI-ZDUSSCGKSA-N"
+      ],
+      "summary": "A flavanone found in grapefruit, oranges and tomatoes, mostly bound to sugars as naringin, which makes grapefruit bitter. It is a common subject of food polyphenol studies.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Azoxystrobin",
+      "inchikeys": [
+        "WFDXOXNFNRHQEC-GHRIWEEISA-N"
+      ],
+      "summary": "A strobilurin fungicide, one of the most used fungicides worldwide, applied to cereals, rice, soybeans, fruit and vegetables. It blocks fungal respiration. It is often found in streams near farmland and is toxic to aquatic invertebrates and fish.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Ochratoxin A",
+      "inchikeys": [
+        "RWQKHEORZBHNRI-BMIGLBTASA-N"
+      ],
+      "summary": "A toxin made by Aspergillus and Penicillium molds on cereals, coffee, dried fruit, wine and spices. It damages the kidneys and is possibly carcinogenic to humans, and many countries limit it in foods.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "FDA: mycotoxins",
+          "url": "https://www.fda.gov/food/natural-toxins-food/mycotoxins"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "1-Propanol",
+      "inchikeys": [
+        "BDERNNFJNOPAEC-UHFFFAOYSA-N"
+      ],
+      "summary": "A three-carbon alcohol used as a solvent in inks, coatings and hand sanitizers. It forms in small amounts in fermentation and is studied as a fuel additive.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Sorbate",
+      "inchikeys": [
+        "WSWCOQWTEOXDQX-UHFFFAOYSA-M"
+      ],
+      "summary": "Sorbic acid and its salt potassium sorbate, preservatives that stop molds and yeasts in cheese, baked goods, wine and drinks.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Ningnanmycin",
+      "inchikeys": [
+        "AMNAZJFEONUVTD-KEWDHRJRSA-N"
+      ],
+      "summary": "An antiviral agricultural antibiotic made by Streptomyces bacteria, used in China against plant viruses such as tobacco mosaic virus. It is the standard comparison in studies of new plant antiviral compounds.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 8,
+      "review": "draft"
+    },
+    {
+      "name": "Ethylenediamine",
+      "inchikeys": [
+        "PIICEJLVQHRZGT-UHFFFAOYSA-N"
+      ],
+      "summary": "A two-carbon diamine used to make the chelating agent EDTA, fungicides, epoxy hardeners and drugs. It binds metals and is used to add amine groups to adsorbents for carbon dioxide and metal capture. It can cause skin and airway allergy.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "4-Hydroxybenzoic acid",
+      "inchikeys": [
+        "FJKROLUGYXJWQN-UHFFFAOYSA-N"
+      ],
+      "summary": "A phenolic acid found in plants and made to produce parabens, its esters used as preservatives, and liquid-crystal polymers. It is the main breakdown product of parabens in the body and in water.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Carbendazim",
+      "inchikeys": [
+        "TWFZGCMQGLPBSX-UHFFFAOYSA-N"
+      ],
+      "summary": "A benzimidazole fungicide, also formed when the fungicides benomyl and thiophanate-methyl break down. It disrupts cell division and harms reproduction in animal tests; it is no longer approved in the EU but is still used elsewhere and is found in fruit, soils and water.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Adenine",
+      "inchikeys": [
+        "GFFGJBXGBJISGV-UHFFFAOYSA-N"
+      ],
+      "summary": "One of the four bases of DNA and RNA, and part of ATP, NADH and other molecules that carry energy in cells.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Choline",
+      "inchikeys": [
+        "OEYIOHPDSNJKLS-UHFFFAOYSA-N"
+      ],
+      "summary": "A nutrient needed to make cell membranes and the signaling molecule acetylcholine, found in eggs, meat and soybeans. Gut bacteria turn it into trimethylamine, which the liver makes into TMAO, studied for links to heart disease.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Triiodothyronine (T3)",
+      "inchikeys": [
+        "AUYYCJSJGJYCDS-LBPRGKRZSA-N"
+      ],
+      "summary": "The active thyroid hormone, made mostly from thyroxine (T4) in the body's tissues. It controls metabolism and brain development. Many pollutants, such as PBDEs, PCBs, perchlorate and PFAS, are studied for disrupting thyroid hormone levels.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Cyclic AMP (cAMP)",
+      "inchikeys": [
+        "IVOMOUWHDPKRLL-KQYNXXCUSA-N"
+      ],
+      "summary": "A small molecule made from ATP that passes hormone and other signals from a cell's surface to its inside. Bacteria use it to control which sugars they digest.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Cyanidin-3-O-glucoside",
+      "inchikeys": [
+        "RKWHWFONKJEUEF-GQUPQBGVSA-O"
+      ],
+      "summary": "The most common anthocyanin, the red to purple pigment of blackberries, black rice, red cabbage and many other fruits and vegetables. Its color changes with acidity, so it is used as a natural food color and in freshness indicators.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Riboflavin (vitamin B2)",
+      "inchikeys": [
+        "AUNGANRZJHBGPY-SCRDCRAPSA-N"
+      ],
+      "summary": "A yellow B vitamin found in milk, eggs, meat and fortified cereals, needed for the enzymes that release energy from food. It breaks down in light, and it is used as a food color and as a light-activated agent to make reactive oxygen.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Rapamycin (sirolimus)",
+      "inchikeys": [
+        "QFJCIRLUMZQUOT-HPLJOQBZSA-N"
+      ],
+      "summary": "A drug made by soil bacteria, first found on Easter Island, used to prevent organ transplant rejection and in drug-coated stents. It blocks mTOR, a protein that controls cell growth, and is widely used in research on aging and cancer.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Benzyl alcohol",
+      "inchikeys": [
+        "WVDDGKGOMKODPV-UHFFFAOYSA-N"
+      ],
+      "summary": "An aromatic alcohol found in fruit and essential oils, used as a preservative in drugs and cosmetics, as a solvent in paints and paint strippers, and in fragrances. It is a model compound for oxidation to benzaldehyde in catalysis.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Crystal violet",
+      "inchikeys": [
+        "ZXJXZNDDNMQXFV-UHFFFAOYSA-M"
+      ],
+      "summary": "A purple triphenylmethane dye, also called gentian violet, used in the Gram stain, inks and textiles and as an antiseptic. It is not approved for food fish in the US, and it is a standard test pollutant in studies of dye removal from wastewater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Anthraquinone",
+      "inchikeys": [
+        "RZVHIXYEVGDQDX-UHFFFAOYSA-N"
+      ],
+      "summary": "A three-ring quinone used to make hydrogen peroxide and dyes, to speed up wood pulping and as a bird repellent on seeds. It is found in diesel exhaust and air particles from combustion and is possibly carcinogenic to humans.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Apigenin",
+      "inchikeys": [
+        "KZNIFHPLKGYRTM-UHFFFAOYSA-N"
+      ],
+      "summary": "A flavone found in parsley, celery and chamomile tea. It is a common subject of food polyphenol studies.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Zearalenone",
+      "inchikeys": [
+        "MBMQEIFVQACCCH-QBODLPLBSA-N"
+      ],
+      "summary": "A toxin made by Fusarium fungi on maize, wheat and barley, often together with deoxynivalenol. It acts like estrogen, causing fertility problems in pigs, and many countries limit it in food and feed.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "FDA: mycotoxins",
+          "url": "https://www.fda.gov/food/natural-toxins-food/mycotoxins"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Boscalid",
+      "inchikeys": [
+        "WYEMLYFITZORAB-UHFFFAOYSA-N"
+      ],
+      "summary": "A fungicide that blocks fungal respiration (an SDHI fungicide), used on fruit, vegetables, vines and oilseed rape. It is long-lived in soil and often found in fruit, vegetables and surface water.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Choline chloride",
+      "inchikeys": [
+        "SGMZJAMFUVOLNK-UHFFFAOYSA-M"
+      ],
+      "summary": "A salt of choline made in large amounts as a feed additive for poultry and pigs. Mixed with urea, glycerol or organic acids, it forms deep eutectic solvents, studied as cheap, less toxic solvents for extraction and for dissolving biomass.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Pyrazole",
+      "inchikeys": [
+        "WTKZEGDFNFYCGP-UHFFFAOYSA-N"
+      ],
+      "summary": "A five-membered ring with two adjacent nitrogens. It is the core of many pesticides, such as fipronil, chlorantraniliprole and pyraclostrobin, and of drugs such as celecoxib.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Chalcone",
+      "inchikeys": [
+        "DQFBYFPFKXHELB-VAWYXSNFSA-N"
+      ],
+      "summary": "The parent compound of chalcones, the plant compounds from which flavonoids are made. Chalcone-based compounds are widely made and tested as possible drugs and pesticides.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Hydroxytyrosol",
+      "inchikeys": [
+        "JUUBCHWRXWPFFH-UHFFFAOYSA-N"
+      ],
+      "summary": "A phenolic antioxidant from olives and olive oil, also abundant in olive mill wastewater, which is studied as a source to recover it.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Retinal",
+      "inchikeys": [
+        "NCYCYZXNIZJOKI-OVSJKPMPSA-N"
+      ],
+      "summary": "A form of vitamin A that, bound to proteins called opsins, absorbs light in the eye. Microbial rhodopsins in ocean bacteria use it to capture light energy.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Astaxanthin",
+      "inchikeys": [
+        "MQZIGYBFDRPAKN-UWFIBFSHSA-N"
+      ],
+      "summary": "A red carotenoid made by microalgae that gives salmon, shrimp and flamingos their color. It is added to salmon feed and sold as a supplement, made from the alga Haematococcus or synthetically.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Ellagic acid",
+      "inchikeys": [
+        "AFSDNFLWKVMVRB-UHFFFAOYSA-N"
+      ],
+      "summary": "A polyphenol released from ellagitannins in pomegranates, strawberries, raspberries, walnuts and oak-aged wine. Gut bacteria turn it into urolithins, which are studied for health effects.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Acarbose",
+      "inchikeys": [
+        "CEMXHAPUFJOOSV-XGWNLRGSSA-N"
+      ],
+      "summary": "A diabetes drug that slows the breakdown of starch in the gut by blocking the enzyme alpha-glucosidase. It is the standard comparison in laboratory studies of food extracts that may lower blood sugar.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Levulinic acid",
+      "inchikeys": [
+        "JOOXCMJARBKPKM-UHFFFAOYSA-N"
+      ],
+      "summary": "A five-carbon acid made by treating sugars or cellulose with acid. It is a platform chemical from biomass for fuels, solvents such as gamma-valerolactone, and plastics.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Jasmonic acid",
+      "inchikeys": [
+        "ZNJFBWYDHIGLCU-HWKXXFMVSA-N"
+      ],
+      "summary": "A plant hormone made from linolenic acid that turns on defenses against insects and some diseases and helps control growth and ripening. Its methyl ester gives jasmine part of its scent.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Biotin (vitamin B7)",
+      "inchikeys": [
+        "YBJHBAHKTGYVGT-ZKWXMUAHSA-N"
+      ],
+      "summary": "A B vitamin needed by enzymes that make fatty acids and glucose. It binds very tightly to the proteins avidin and streptavidin, which is used to label and capture molecules in laboratory tests. High-dose supplements can distort some blood tests.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Ergosterol",
+      "inchikeys": [
+        "DNVPQKQSNYMLRS-APGDWVJJSA-N"
+      ],
+      "summary": "The main sterol in fungal cell membranes, the fungal version of cholesterol. Azole fungicides block its production. It is measured in soil and food to estimate fungal biomass, and UV light turns it into vitamin D2 in mushrooms.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Lutein",
+      "inchikeys": [
+        "KBPHJBAIARWVSC-RGZFRNHPSA-N"
+      ],
+      "summary": "A yellow carotenoid found in kale, spinach, egg yolk and marigold flowers. It collects in the retina, where it filters blue light, and is used as a supplement and to color egg yolks and chicken skin.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "5-Fluorouracil",
+      "inchikeys": [
+        "GHASVSINZRGABV-UHFFFAOYSA-N"
+      ],
+      "summary": "A cancer drug used for colorectal, breast, skin and other cancers that blocks DNA building. It is one of the most used chemotherapy drugs and is found in hospital wastewater.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Epichlorohydrin",
+      "inchikeys": [
+        "BRLQWZUYTZBJKN-UHFFFAOYSA-N"
+      ],
+      "summary": "A reactive chlorinated chemical used to make epoxy resins and water treatment polymers. It can be made from glycerol. It is probably carcinogenic to humans, and the US limits how much can be used in drinking water treatment.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "IARC classifications",
+          "url": "https://monographs.iarc.who.int/list-of-classifications"
+        },
+        {
+          "label": "EPA drinking water regulations",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Diacetyl",
+      "inchikeys": [
+        "QSJXEFYPDANLFS-UHFFFAOYSA-N"
+      ],
+      "summary": "A compound that gives butter its flavor, made by fermentation in dairy products, beer and wine. Breathing it at microwave popcorn and flavoring plants caused a severe lung disease in workers (bronchiolitis obliterans), and it has been found in e-cigarette liquids.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Butane",
+      "inchikeys": [
+        "IJDNQMDRQITEOD-UHFFFAOYSA-N"
+      ],
+      "summary": "A four-carbon alkane from natural gas and oil refining, part of liquefied petroleum gas (LPG) and lighter fuel. It is used as a propellant and refrigerant and to make butadiene and other chemicals.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Xanthine",
+      "inchikeys": [
+        "LRFVTYWOQMYALW-UHFFFAOYSA-N"
+      ],
+      "summary": "A purine formed when the body breaks down DNA and RNA, on the way to uric acid. Caffeine, theobromine and theophylline are methylated xanthines, and gout drugs block the enzyme xanthine oxidase.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Cinnamaldehyde",
+      "inchikeys": [
+        "KJPRLNWUNMBNBZ-QPJJXVBHSA-N"
+      ],
+      "summary": "The compound that gives cinnamon its flavor and smell. It is used in foods and fragrances and studied as a natural antimicrobial and insect repellent. It can cause skin allergy.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Carbon disulfide",
+      "inchikeys": [
+        "QGJOPFRUJISHPQ-UHFFFAOYSA-N"
+      ],
+      "summary": "A volatile, flammable liquid used to make viscose rayon and cellophane and some rubber chemicals and pesticides. Workplace exposure in rayon plants damages nerves and the heart. It is also a natural sulfur gas from oceans and wetlands.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "ATSDR ToxFAQs",
+          "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsLanding.aspx"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Trehalose",
+      "inchikeys": [
+        "HDTRYLNUVZCQOY-LIZSDCNHSA-N"
+      ],
+      "summary": "A sugar made of two glucose units that helps yeast, insects and some plants survive drying and freezing. It is used in foods and to protect proteins and cells during freeze-drying.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Maltose",
+      "inchikeys": [
+        "GUBGYTABKSRVRQ-PICCSMPSSA-N"
+      ],
+      "summary": "A sugar made of two glucose units, formed when enzymes break down starch. It is the main sugar in malted grain for beer and in glucose syrups.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Cinnamic acid",
+      "inchikeys": [
+        "WBYWAXJHAXSJNI-VOTSOKGWSA-N"
+      ],
+      "summary": "A plant compound made from phenylalanine that is the first step toward lignin, flavonoids and many other plant phenolics. It is found in cinnamon and balsams and its esters are used in flavors, fragrances and sunscreens.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Eicosapentaenoic acid (EPA)",
+      "inchikeys": [
+        "JAZBEHYOTPTENJ-RCHUDCCISA-N"
+      ],
+      "summary": "A long-chain omega-3 fatty acid found in fish and algae oils. A purified form (icosapent ethyl) is a prescription drug to lower triglycerides. Fish get it from algae through the food web.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Paclitaxel",
+      "inchikeys": [
+        "RCINICONZNJXQF-MZXODVADSA-N"
+      ],
+      "summary": "A cancer drug first found in the bark of the Pacific yew, used for breast, ovarian and lung cancers. It stops cell division by freezing microtubules. It is now made from cultured plant cells and is a model drug in nanoparticle delivery studies.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Terephthalic acid",
+      "inchikeys": [
+        "KKEYFWRCBNTPAC-UHFFFAOYSA-N"
+      ],
+      "summary": "A building block of PET plastic and polyester fiber, made from p-xylene. It is released when PET is broken down by chemical or enzymatic recycling, and it is a linker in metal-organic frameworks.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Taurine",
+      "inchikeys": [
+        "XOAAWQZATWQOTB-UHFFFAOYSA-N"
+      ],
+      "summary": "A sulfur-containing amino acid that is not used in proteins. It is found in meat, fish and energy drinks, and the liver uses it to make bile salts. Cats need it in their diet.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Carbazole",
+      "inchikeys": [
+        "UJOBWOGCFQCDNV-UHFFFAOYSA-N"
+      ],
+      "summary": "A three-ring nitrogen compound found in coal tar, crude oil and smoke. It is one of the nitrogen compounds refineries remove from fuels, and its derivatives are used in dyes, drugs and organic electronics. Halogenated carbazoles are newer pollutants found in sediments.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "2-Phenylethanol",
+      "inchikeys": [
+        "WRMNZCZEMHIOCP-UHFFFAOYSA-N"
+      ],
+      "summary": "An alcohol with a rose-like smell found in roses and made by yeast during fermentation of wine, beer and bread. It is a major fragrance ingredient and is made by fermentation as a natural flavor.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Theanine",
+      "inchikeys": [
+        "DATAGRPVKZEWHA-YFKPBYRVSA-N"
+      ],
+      "summary": "An amino acid found almost only in tea, where it gives the savory (umami) taste, and in some mushrooms. Shading tea plants raises it, and it is sold as a supplement for relaxation.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Alpha-tocopherol (vitamin E)",
+      "inchikeys": [
+        "GVJHHUAWPYXKBD-IEOSBIPESA-N"
+      ],
+      "summary": "The form of vitamin E the body keeps, a fat-soluble antioxidant found in vegetable oils, nuts and seeds. It protects fats from oxidation and is added to oils, foods and plastics.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        },
+        {
+          "label": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/list-all/"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Methacrylic acid",
+      "inchikeys": [
+        "CERQOIWHTDAKMF-UHFFFAOYSA-N"
+      ],
+      "summary": "A reactive acid used mainly to make methyl methacrylate for acrylic glass (PMMA), and in coatings, adhesives and dental materials.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Daidzein",
+      "inchikeys": [
+        "ZQSIJRDFPHDXIC-UHFFFAOYSA-N"
+      ],
+      "summary": "An isoflavone found mainly in soybeans that acts like a weak estrogen. Some people's gut bacteria turn it into equol, which is more estrogenic.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Metformin",
+      "inchikeys": [
+        "XZWYZXLIPXDOLR-UHFFFAOYSA-N"
+      ],
+      "summary": "The most prescribed drug for type 2 diabetes. It passes through the body unchanged, so it is one of the drugs found at the highest levels in wastewater and rivers, along with its breakdown product guanylurea.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
+    },
+    {
+      "name": "Melatonin",
+      "inchikeys": [
+        "DRLFMBDRBRZALE-UHFFFAOYSA-N"
+      ],
+      "summary": "A hormone made from serotonin in the brain at night that controls the sleep-wake cycle. It is sold as a sleep supplement and is also found in plants, where it protects against stress.",
+      "sources": [
+        {
+          "label": "PubChem",
+          "auto": "pubchem"
+        },
+        {
+          "label": "EPA CompTox",
+          "auto": "comptox"
+        }
+      ],
+      "batch": 9,
+      "review": "draft"
     }
   ]
 }
