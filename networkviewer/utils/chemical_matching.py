@@ -46,7 +46,23 @@ GENERIC_CHEMICAL_TERMS = frozenset({
     'salt', 'salts', 'acid', 'acids', 'organic', 'organics', 'mineral',
     'minerals', 'compound', 'compounds', 'chemical', 'chemicals',
     'nutrient', 'nutrients', 'electron', 'electrons', 'proton', 'protons',
+    'co', 'argon', 'h+', 'oxide', 'oxides',
 })
+
+
+# Names the text mining matched to the wrong PubChem record. The value is the
+# right InChIKey, or None where the name is ambiguous or has no single
+# compound ("g-C3N4" was matched to hydrogen cyanide, "Arg" to aragonite,
+# "PbS" can be lead sulfide or phosphate-buffered saline).
+WRONG_KEYS = {
+    'arg': 'ODKSFYDXXFIFQN-BYPYZUCNSA-N',      # L-arginine, not aragonite
+    'dha': 'MBMBGCFOFBJSGT-KUBAVDMBSA-N',      # docosahexaenoic acid
+    'fe0': 'XEEYBQQBJWHFJM-UHFFFAOYSA-N',      # iron (zero-valent)
+    'zns': 'DRDVZXDWVBGGMH-UHFFFAOYSA-N',      # zinc sulfide
+    'g-c3n4': None, 'mno': None, 'dma': None, 'mos': None, 'pas': None,
+    'nico': None, 'pbs': None, 'pan': None, 'azo': None, 'ferric': None,
+    'ferrous': None, 'keto': None,
+}
 
 
 def normalize_chemical_name(name):
@@ -58,7 +74,17 @@ def is_valid_inchikey(value):
 
 
 def is_generic_chemical(name):
-    return normalize_chemical_name(name) in GENERIC_CHEMICAL_TERMS
+    """True for elements and broad words ("Carbon (C)", "Oxygen", "CO").
+
+    Display labels carry the symbol ("Carbon (C)"), which is dropped first.
+    Bare "CO" is counted too: the text mining cannot tell carbon monoxide
+    from cobalt or from "Co." in an address, and carbon monoxide written out
+    is shown as "Carbon monoxide (CO)", which stays.
+    """
+    text = normalize_chemical_name(name)
+    if text in GENERIC_CHEMICAL_TERMS:
+        return True
+    return re.sub(r'\s*\([^()]*\)$', '', text) in GENERIC_CHEMICAL_TERMS
 
 
 def _parse_entries(cell):
@@ -80,6 +106,8 @@ def _parse_entries(cell):
             # "EPA" and similar words the text mining took for chemicals.
             continue
         key = key.upper() if is_valid_inchikey(key) else None
+        if name in WRONG_KEYS:
+            key = WRONG_KEYS[name]
         if name or key:
             entries.append((name, key))
     return entries

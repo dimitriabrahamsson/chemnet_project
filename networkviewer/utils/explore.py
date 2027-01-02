@@ -18,7 +18,7 @@ from functools import lru_cache
 
 from . import industry_affiliations as ia
 from .chemical_groups import in_group, is_non_chemical
-from .chemical_matching import chemical_display_name, parse_chemical_cell
+from .chemical_matching import chemical_display_name, is_generic_chemical, parse_chemical_cell
 from .derived_tables import split_affiliations, split_authors, split_funders, tidy_affiliation
 
 VIEWS = ('chemicals', 'funders', 'institutions', 'researchers', 'coauthors', 'countries')
@@ -195,7 +195,11 @@ class StudyIndex:
             }
             for key, (s, f, a, t) in counts.items()
         ]
-        items.sort(key=lambda item: (-item['studies'], -item['industry_any'], item['name'].casefold()))
+        # Elements and broad words ("Carbon (C)", "Oxygen (O)") are in most
+        # studies; they go after the specific chemicals, so the top of the
+        # ranking says what a funder or institution studies.
+        generic = (lambda item: is_generic_chemical(item['name'])) if view == 'chemicals' else (lambda item: False)
+        items.sort(key=lambda item: (generic(item), -item['studies'], -item['industry_any'], item['name'].casefold()))
         return items[:limit], len(items)
 
     def _items(self, position, view):

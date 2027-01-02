@@ -1462,6 +1462,11 @@ class ChemicalProfileTests(TestCase):
         self.assertEqual(self.cp.name_structure_kind('Microplastics'), 'polymer')
         self.assertIsNone(self.cp.name_structure_kind('Benzene'))
 
+    def test_more_group_words_and_materials(self):
+        for word in ('Sugar', 'Ester', 'Sterol', 'Flavonols', 'Saponins', 'Cannabinoid', 'Glucosides'):
+            self.assertEqual(self.cp.name_structure_kind(word), 'group', word)
+        self.assertEqual(self.cp.name_structure_kind('g-C3N4'), 'polymer')
+
     def test_mineral_keeps_facts_but_is_not_drawn(self):
         p = self.cp.chemical_profile('Quartz', 'VYPSYNLAJGMNEJ-UHFFFAOYSA-N', allow_network=False)
         self.assertEqual(p['structure'], 'mineral')
@@ -1486,6 +1491,29 @@ class ChemicalProfileTests(TestCase):
         self.assertIsNone(p['cid'])
         self.assertTrue(any('pubchem' in link['url'] for link in p['links']))
         self.assertEqual(p['summary_sources'], [])
+
+
+class WrongKeyTests(TestCase):
+    def test_wrong_pubchem_matches_are_corrected_or_dropped(self):
+        from networkviewer.utils.chemical_matching import _parse_entries
+        self.assertEqual(_parse_entries('Arg (FYHXNYLLNIKZMR-UHFFFAOYSA-N)'),
+                         [('arg', 'ODKSFYDXXFIFQN-BYPYZUCNSA-N')])
+        self.assertEqual(_parse_entries('g-C3N4 (LELOWRISYMNNSU-UHFFFAOYSA-N)'), [('g-c3n4', None)])
+
+    def test_methods_and_substituents_are_not_chemicals(self):
+        from networkviewer.utils.chemical_groups import is_non_chemical
+        for name in ('BET', 'LCA', 'cyclone', 'COOH', 'CH3', '31P'):
+            self.assertTrue(is_non_chemical(name), name)
+        self.assertFalse(is_non_chemical('Glycine'))
+
+
+class GenericChemicalTests(TestCase):
+    def test_element_labels_with_symbols_are_generic(self):
+        from networkviewer.utils.chemical_matching import is_generic_chemical
+        for label in ('Carbon (C)', 'Oxygen (O)', 'Hydrogen (H)', 'CO', 'carbon'):
+            self.assertTrue(is_generic_chemical(label), label)
+        for label in ('Carbon monoxide (CO)', 'Benzene', 'Perfluorooctanoic acid (PFOA)'):
+            self.assertFalse(is_generic_chemical(label), label)
 
 
 class ChemicalSummariesFileTests(TestCase):

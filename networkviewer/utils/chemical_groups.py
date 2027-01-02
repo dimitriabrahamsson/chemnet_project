@@ -125,6 +125,13 @@ NON_CHEMICAL_NAMES = frozenset({
 # Companies named in methods sections ("Monsanto Co., St. Louis").
 NON_CHEMICAL_NAMES |= frozenset({'monsanto co', 'monsanto'})
 
+# Methods, equipment and NMR nuclei read as chemicals: "BET" surface area,
+# "LCA" life cycle assessment, "cyclone" separators, "aldol" reactions,
+# "31P" and "1H" NMR, "dispatch" of power plants.
+NON_CHEMICAL_NAMES |= frozenset({
+    'bet', 'lca', 'cyclone', 'aldol', 'dispatch', '(1)h', '31p', '1h', '13c nmr', 'singular',
+})
+
 # Organisms, cited authors, isotope ratios, chemical bonds and numbers with
 # units, found in main.csv by scripts/find_non_chemicals.py ("Bifidobacterium",
 # "Schwartz JD", "δ13C", "C-Cl", "cis-DCE · m(-2)").
@@ -158,7 +165,7 @@ SUBSTITUENT_NAMES = frozenset({
     'alkenyl', 'alkynyl', 'ethynyl', 'dimethyl', 'diethyl', 'monomethyl', 'glycosyl', 'glucosyl',
     'galactosyl', 'aminoacyl', 'glutamyl', 'γ-glutamyl', 'prolyl', 'lysyl', 'tyrosyl',
     'cysteinyl', 'galloyl', 'feruloyl', 'palmitoyl', 'malonyl', 'methacryloyl', 'guaiacyl',
-    'syringyl', 'xyl',
+    'syringyl', 'xyl', 'cooh', 'nh2', 'ch2', 'ch3', 'methoxy', 'methylene',
 })
 
 
