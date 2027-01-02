@@ -1507,6 +1507,15 @@ class WrongKeyTests(TestCase):
         self.assertFalse(is_non_chemical('Glycine'))
 
 
+class GenericChemicalTests(TestCase):
+    def test_element_labels_with_symbols_are_generic(self):
+        from networkviewer.utils.chemical_matching import is_generic_chemical
+        for label in ('Carbon (C)', 'Oxygen (O)', 'Hydrogen (H)', 'CO', 'carbon'):
+            self.assertTrue(is_generic_chemical(label), label)
+        for label in ('Carbon monoxide (CO)', 'Benzene', 'Perfluorooctanoic acid (PFOA)'):
+            self.assertFalse(is_generic_chemical(label), label)
+
+
 class ChemicalSummariesFileTests(TestCase):
     def test_every_summary_is_sourced_and_keys_are_unique(self):
         from networkviewer.utils.chemical_profiles import SUMMARIES_FILE

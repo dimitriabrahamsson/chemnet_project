@@ -46,6 +46,7 @@ GENERIC_CHEMICAL_TERMS = frozenset({
     'salt', 'salts', 'acid', 'acids', 'organic', 'organics', 'mineral',
     'minerals', 'compound', 'compounds', 'chemical', 'chemicals',
     'nutrient', 'nutrients', 'electron', 'electrons', 'proton', 'protons',
+    'co', 'argon', 'h+', 'oxide', 'oxides',
 })
 
 
@@ -73,7 +74,17 @@ def is_valid_inchikey(value):
 
 
 def is_generic_chemical(name):
-    return normalize_chemical_name(name) in GENERIC_CHEMICAL_TERMS
+    """True for elements and broad words ("Carbon (C)", "Oxygen", "CO").
+
+    Display labels carry the symbol ("Carbon (C)"), which is dropped first.
+    Bare "CO" is counted too: the text mining cannot tell carbon monoxide
+    from cobalt or from "Co." in an address, and carbon monoxide written out
+    is shown as "Carbon monoxide (CO)", which stays.
+    """
+    text = normalize_chemical_name(name)
+    if text in GENERIC_CHEMICAL_TERMS:
+        return True
+    return re.sub(r'\s*\([^()]*\)$', '', text) in GENERIC_CHEMICAL_TERMS
 
 
 def _parse_entries(cell):
