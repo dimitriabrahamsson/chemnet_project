@@ -188,3 +188,4 @@ data/cache/*.csv
 data/cache/industry_affiliations.json
 data/cache/*.pkl
 data/cache/*.pkl.gz
+data/main.csv

@@ -346,25 +346,71 @@ def build_all_cached(main, cache_path, key, **kwargs):
     80,000 studies). The key should change whenever the data or the code that
     shapes it changes; a stale or unreadable cache is simply rebuilt.
     """
-    return cached_build(cache_path, key, lambda: build_all(main, **kwargs))
+    return cached_build(cache_path, key, lambda: build_all(main, **kwargs), share_strings=False)
 
 
-def cached_build(cache_path, key, build):
-    """``build()``, saved to cache_path (gzipped pickle) and reused while `key` stays the same."""
+def share_equal_strings(value, pool=None):
+    """``value`` with every repeated string (in DataFrames, dicts, lists, tuples, sets) made one object."""
+    if pool is None:
+        pool = {}
+
+    def share(item):
+        if isinstance(item, str):
+            return pool.setdefault(item, item)
+        if isinstance(item, list):
+            return [share(element) for element in item]
+        if isinstance(item, tuple):
+            return tuple(share(element) for element in item)
+        if isinstance(item, (set, frozenset)):
+            return item.__class__(share(element) for element in item)
+        if isinstance(item, dict):
+            return {share(k): share(v) for k, v in item.items()}
+        if isinstance(item, pd.DataFrame):
+            frame = item.copy(deep=False)
+            for column in frame.columns:
+                if frame[column].dtype == object:
+                    frame[column] = [share(element) for element in frame[column].tolist()]
+            return frame
+        if isinstance(item, pd.Series):
+            if item.dtype == object:
+                return pd.Series([share(element) for element in item.tolist()], index=item.index, name=item.name)
+            return item
+        return item
+
+    return share(value)
+
+
+def cached_build(cache_path, key, build, share_strings=True):
+    """``build()``, saved to cache_path (gzipped pickle) and reused while `key` stays the same.
+
+    A dict is saved one entry at a time, so pickling never holds a record of
+    every object at once (that record alone took hundreds of MB).
+    """
     try:
         with gzip.open(cache_path, 'rb') as handle:
-            cached = pickle.load(handle)
-        if isinstance(cached, dict) and cached.get('key') == key:
-            return cached['tables']
+            header = pickle.load(handle)
+            if isinstance(header, dict) and header.get('key') == key:
+                if 'parts' in header:
+                    return {name: pickle.load(handle) for name in header['parts']}
+                return header['tables']
     except (OSError, EOFError, gzip.BadGzipFile, pickle.UnpicklingError, AttributeError, ImportError, TypeError, ValueError):
         pass
     tables = build()
+    if share_strings:
+        # Equal strings become one object before saving: pickle then stores and
+        # loads each once, which roughly halves the memory the tables take.
+        tables = share_equal_strings(tables)
     try:
         os.makedirs(os.path.dirname(cache_path) or '.', exist_ok=True)
         temporary = f'{cache_path}.{os.getpid()}.tmp'
         # Compressed: about a quarter of the size, for a few seconds more to load.
         with gzip.open(temporary, 'wb', compresslevel=1) as handle:
-            pickle.dump({'key': key, 'tables': tables}, handle, protocol=pickle.HIGHEST_PROTOCOL)
+            if isinstance(tables, dict):
+                pickle.dump({'key': key, 'parts': list(tables)}, handle, protocol=pickle.HIGHEST_PROTOCOL)
+                for value in tables.values():
+                    pickle.dump(value, handle, protocol=pickle.HIGHEST_PROTOCOL)
+            else:
+                pickle.dump({'key': key, 'tables': tables}, handle, protocol=pickle.HIGHEST_PROTOCOL)
         os.replace(temporary, cache_path)
     except OSError:
         pass  # caching is best-effort
@@ -372,13 +418,19 @@ def cached_build(cache_path, key, build):
 
 
 def build_all(main, is_country=None, universities_of=None, countries_of=None):
-    """All four tables, parsing each study once."""
+    """All four tables, parsing each study once.
+
+    Each table's repeated strings are made one object as soon as it is built
+    (share_equal_strings), so the next table is built with less in memory:
+    manage.py warm_data must stay under PythonAnywhere's 3 GB per process.
+    """
     studies = _studies(main, is_country)
-    return {
-        'chem_per_row': build_chem_per_row(main, studies),
-        'comparing_unis': build_comparing_unis(main, studies),
-        'comparing_researchers': build_comparing_researchers(main, studies),
-        'company_assoc': build_company_assoc(
-            main, studies, universities_of=universities_of, countries_of=countries_of
-        ),
-    }
+    pool = {}
+    tables = {}
+    tables['chem_per_row'] = share_equal_strings(build_chem_per_row(main, studies), pool)
+    tables['comparing_unis'] = share_equal_strings(build_comparing_unis(main, studies), pool)
+    tables['comparing_researchers'] = share_equal_strings(build_comparing_researchers(main, studies), pool)
+    tables['company_assoc'] = share_equal_strings(build_company_assoc(
+        main, studies, universities_of=universities_of, countries_of=countries_of
+    ), pool)
+    return tables

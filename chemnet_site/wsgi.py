@@ -17,5 +17,6 @@ application = get_wsgi_application()
 
 # Load the study data now, in the process that starts the server, instead of
 # in the first request each worker gets: loading takes longer than the host's
-# limit on one request, and the workers then share one copy of the data.
-import networkviewer.network_functions  # noqa: E402,F401
+# limit on one request, and the workers then share one copy of the data. The
+# chart responses are prepared here too (see networkviewer/preload.py).
+import networkviewer.preload  # noqa: E402,F401
