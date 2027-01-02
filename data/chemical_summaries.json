@@ -8285,7 +8285,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Tryptophan",
@@ -8304,7 +8305,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Glutamic acid",
@@ -8323,7 +8325,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Lysine",
@@ -8342,7 +8345,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Phenylalanine",
@@ -8361,7 +8365,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Glycine",
@@ -8380,7 +8385,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Glycerol",
@@ -8399,7 +8405,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Arginine",
@@ -8418,7 +8425,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Alanine",
@@ -8437,7 +8445,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Serine",
@@ -8456,7 +8465,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Aspartic acid",
@@ -8475,7 +8485,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Quercetin",
@@ -8494,7 +8505,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Proline",
@@ -8513,7 +8525,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Oleic acid",
@@ -8532,7 +8545,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Heptane",
@@ -8551,7 +8565,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Hexane",
@@ -8574,7 +8589,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Histidine",
@@ -8593,7 +8609,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Catechin",
@@ -8612,7 +8629,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Chlorophyll",
@@ -8631,8 +8649,9 @@
         }
       ],
       "batch": 7,
-      "review": "draft",
-      "structure": "group"
+      "review": "approved",
+      "structure": "group",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Butanol",
@@ -8651,7 +8670,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Succinate",
@@ -8670,7 +8690,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Curcumin",
@@ -8689,7 +8710,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Methionine",
@@ -8708,7 +8730,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Leucine",
@@ -8727,7 +8750,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Fructose",
@@ -8746,7 +8770,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Hexadecane (cetane)",
@@ -8765,7 +8790,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Gallic acid",
@@ -8784,7 +8810,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Galactose",
@@ -8803,7 +8830,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Linoleic acid",
@@ -8822,7 +8850,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Ethylene glycol",
@@ -8845,7 +8874,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Epigallocatechin gallate (EGCG)",
@@ -8864,7 +8894,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Monoethanolamine (MEA)",
@@ -8883,7 +8914,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "NADPH",
@@ -8902,7 +8934,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Threonine",
@@ -8921,7 +8954,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Butyrate",
@@ -8940,7 +8974,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Furfural",
@@ -8959,7 +8994,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Valine",
@@ -8978,7 +9014,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "N-Acetylcysteine (NAC)",
@@ -8997,7 +9034,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Dopamine",
@@ -9016,7 +9054,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Doxorubicin",
@@ -9039,7 +9078,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Glutamine",
@@ -9058,7 +9098,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Aniline",
@@ -9081,7 +9122,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "5-Hydroxymethylfurfural (HMF)",
@@ -9100,7 +9142,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Indole",
@@ -9119,7 +9162,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Palmitic acid",
@@ -9138,7 +9182,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Pyrrole",
@@ -9157,7 +9202,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Octane",
@@ -9176,7 +9222,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Thiophene",
@@ -9195,7 +9242,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Ferulic acid",
@@ -9214,7 +9262,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Chlorogenic acid",
@@ -9233,7 +9282,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Xylose",
@@ -9252,7 +9302,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Heme",
@@ -9271,7 +9322,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Pyruvate",
@@ -9290,7 +9342,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Creatinine",
@@ -9309,7 +9362,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Beta-carotene",
@@ -9332,7 +9386,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Acrylamide",
@@ -9359,7 +9414,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "NADH",
@@ -9378,7 +9434,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Resveratrol",
@@ -9397,7 +9454,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Dibenzothiophene",
@@ -9416,7 +9474,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Gamma-aminobutyric acid (GABA)",
@@ -9435,7 +9494,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Uridine diphosphate (UDP)",
@@ -9454,7 +9514,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Epicatechin",
@@ -9473,7 +9534,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Furan",
@@ -9500,7 +9562,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Vanillin",
@@ -9519,7 +9582,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Caffeic acid",
@@ -9538,7 +9602,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Rutin",
@@ -9557,7 +9622,8 @@
         }
       ],
       "batch": 7,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "p-Coumaric acid",
@@ -9576,7 +9642,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Isoleucine",
@@ -9595,7 +9662,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Propionate",
@@ -9614,7 +9682,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Lactose",
@@ -9633,7 +9702,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Bisulfite",
@@ -9652,7 +9722,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Alpha-linolenic acid",
@@ -9675,7 +9746,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Guanine",
@@ -9694,7 +9766,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Acetyl-CoA",
@@ -9713,7 +9786,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Serotonin",
@@ -9732,7 +9806,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Imidazole",
@@ -9751,7 +9826,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Stearic acid",
@@ -9770,7 +9846,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Dodecane",
@@ -9789,7 +9866,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Acrylic acid",
@@ -9808,7 +9886,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Beta-cyclodextrin",
@@ -9827,7 +9906,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Decane",
@@ -9846,7 +9926,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Docosahexaenoic acid (DHA)",
@@ -9869,7 +9950,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Cisplatin",
@@ -9892,7 +9974,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Asparagine",
@@ -9915,7 +9998,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Genistein",
@@ -9934,7 +10018,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Hexanal",
@@ -9953,7 +10038,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Coumarin",
@@ -9972,7 +10058,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Melamine",
@@ -9995,7 +10082,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Arabinose",
@@ -10014,7 +10102,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Dimethyl ether",
@@ -10033,7 +10122,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Uric acid",
@@ -10052,7 +10142,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Tannic acid",
@@ -10071,8 +10162,9 @@
         }
       ],
       "batch": 8,
-      "review": "draft",
-      "structure": "mixture"
+      "review": "approved",
+      "structure": "mixture",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Quinoline",
@@ -10091,7 +10183,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Piperazine",
@@ -10110,7 +10203,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Methicillin",
@@ -10129,7 +10223,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Linalool",
@@ -10148,7 +10243,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Phytic acid",
@@ -10167,7 +10263,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Abscisic acid",
@@ -10186,7 +10283,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Epoxy resin",
@@ -10205,8 +10303,9 @@
         }
       ],
       "batch": 8,
-      "review": "draft",
-      "structure": "polymer"
+      "review": "approved",
+      "structure": "polymer",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Deoxynivalenol (DON)",
@@ -10229,7 +10328,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Acetylcholine",
@@ -10248,7 +10348,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Congo red",
@@ -10271,7 +10372,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Lycopene",
@@ -10290,7 +10392,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Isooctane",
@@ -10309,7 +10412,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "8-Hydroxy-2'-deoxyguanosine (8-OHdG)",
@@ -10328,7 +10432,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Pentane",
@@ -10347,7 +10452,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Sodium hypochlorite",
@@ -10366,7 +10472,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Folic acid",
@@ -10390,7 +10497,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Purine",
@@ -10409,7 +10517,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Luteolin",
@@ -10428,7 +10537,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Pyrimidine",
@@ -10447,7 +10557,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Kaempferol",
@@ -10466,7 +10577,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Squalene",
@@ -10485,7 +10597,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Mannose",
@@ -10504,7 +10617,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Arachidonic acid",
@@ -10523,7 +10637,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Aflatoxin B1",
@@ -10550,7 +10665,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Malic acid",
@@ -10569,7 +10685,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Propylene glycol",
@@ -10592,7 +10709,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Histamine",
@@ -10611,7 +10729,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Naringenin",
@@ -10630,7 +10749,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Azoxystrobin",
@@ -10649,7 +10769,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Ochratoxin A",
@@ -10676,7 +10797,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "1-Propanol",
@@ -10695,7 +10817,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Sorbate",
@@ -10714,7 +10837,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Ningnanmycin",
@@ -10733,7 +10857,8 @@
         }
       ],
       "batch": 8,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Ethylenediamine",
@@ -10752,7 +10877,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "4-Hydroxybenzoic acid",
@@ -10771,7 +10897,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Carbendazim",
@@ -10790,7 +10917,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Adenine",
@@ -10809,7 +10937,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Choline",
@@ -10832,7 +10961,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Triiodothyronine (T3)",
@@ -10851,7 +10981,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Cyclic AMP (cAMP)",
@@ -10870,7 +11001,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Cyanidin-3-O-glucoside",
@@ -10889,7 +11021,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Riboflavin (vitamin B2)",
@@ -10912,7 +11045,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Rapamycin (sirolimus)",
@@ -10931,7 +11065,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Benzyl alcohol",
@@ -10950,7 +11085,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Crystal violet",
@@ -10969,7 +11105,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Anthraquinone",
@@ -10992,7 +11129,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Apigenin",
@@ -11011,7 +11149,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Zearalenone",
@@ -11034,7 +11173,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Boscalid",
@@ -11053,7 +11193,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Choline chloride",
@@ -11072,7 +11213,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Pyrazole",
@@ -11091,7 +11233,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Chalcone",
@@ -11110,7 +11253,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Hydroxytyrosol",
@@ -11129,7 +11273,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Retinal",
@@ -11148,7 +11293,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Astaxanthin",
@@ -11167,7 +11313,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Ellagic acid",
@@ -11186,7 +11333,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Acarbose",
@@ -11205,7 +11353,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Levulinic acid",
@@ -11224,7 +11373,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Jasmonic acid",
@@ -11243,7 +11393,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Biotin (vitamin B7)",
@@ -11266,7 +11417,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Ergosterol",
@@ -11285,7 +11437,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Lutein",
@@ -11304,7 +11457,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "5-Fluorouracil",
@@ -11323,7 +11477,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Epichlorohydrin",
@@ -11350,7 +11505,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Diacetyl",
@@ -11369,7 +11525,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Butane",
@@ -11388,7 +11545,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Xanthine",
@@ -11407,7 +11565,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Cinnamaldehyde",
@@ -11426,7 +11585,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Carbon disulfide",
@@ -11449,7 +11609,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Trehalose",
@@ -11468,7 +11629,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Maltose",
@@ -11487,7 +11649,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Cinnamic acid",
@@ -11506,7 +11669,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Eicosapentaenoic acid (EPA)",
@@ -11529,7 +11693,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Paclitaxel",
@@ -11548,7 +11713,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Terephthalic acid",
@@ -11567,7 +11733,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Taurine",
@@ -11586,7 +11753,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Carbazole",
@@ -11605,7 +11773,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "2-Phenylethanol",
@@ -11624,7 +11793,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Theanine",
@@ -11643,7 +11813,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Alpha-tocopherol (vitamin E)",
@@ -11666,7 +11837,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Methacrylic acid",
@@ -11685,7 +11857,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Daidzein",
@@ -11704,7 +11877,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Metformin",
@@ -11723,7 +11897,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     },
     {
       "name": "Melatonin",
@@ -11742,7 +11917,8 @@
         }
       ],
       "batch": 9,
-      "review": "draft"
+      "review": "approved",
+      "last_reviewed": "2027-01-02"
     }
   ]
 }
